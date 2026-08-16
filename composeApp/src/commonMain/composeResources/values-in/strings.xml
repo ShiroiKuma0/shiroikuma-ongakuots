@@ -284,7 +284,7 @@
     <string name="email">Email</string>
     <string name="password">Kata Sandi</string>
     <string name="please_enter_your_email_and_password">Silakan masukkan email dan kata sandi Anda</string>
-    <string name="translation_language_message">Ketik kode bahasa (Misalnya: en) (2 huruf). Jika Anda ingin mengatur bahasa yang sama dengan bahasa SimpMusic, silakan kosongkan kotak edit.</string>
+    <string name="translation_language_message">Ketik kode bahasa (Misalnya: en) (2 huruf). Jika Anda ingin mengatur bahasa yang sama dengan bahasa 白い熊 音楽乙, silakan kosongkan kotak edit.</string>
     <string name="invalid_language_code">Kode bahasa tidak sah</string>
     <string name="lyrics_provider_youtube">Lirik disediakan oleh YouTube</string>
     <string name="lyrics_provider_betterlyrics">Lirik disediakan oleh BetterLyrics</string>
@@ -303,7 +303,7 @@
     <string name="older_first">Terlama dulu</string>
     <string name="newer_first">Terbaru dulu</string>
     <string name="added_date">Tanggal ditambahkan</string>
-    <string name="credit_app">Aplikasi musik sederhana yang menggunakan YouTube Music untuk backend \n\nSimpMusic adalah proyek sumber terbuka untuk streaming musik dari YouTube dan YouTube Music tanpa iklan dan pelacakan. SimpMusic menyediakan banyak fitur:\n\n - Streaming musik\n - Lirik yang disinkronkan\n - Personalisasi data\n - dll... \n\nSimpMusic selalu gratis dan tidak ada iklan\n\nDibangun dengan ❤️ oleh Tuan Minh Nguyen Duc (maxrave-dev)</string>
+    <string name="credit_app">Aplikasi musik sederhana yang menggunakan YouTube Music untuk backend \n\n白い熊 音楽乙 adalah proyek sumber terbuka untuk streaming musik dari YouTube dan YouTube Music tanpa iklan dan pelacakan. 白い熊 音楽乙 menyediakan banyak fitur:\n\n - Streaming musik\n - Lirik yang disinkronkan\n - Personalisasi data\n - dll... \n\n白い熊 音楽乙 selalu gratis dan tidak ada iklan\n\nDibangun dengan ❤️ oleh Tuan Minh Nguyen Duc (maxrave-dev)</string>
     <string name="issue_tracker">Pelacakan Masalah</string>
     <string name="featured_playlists">Daftar Putar Unggulan</string>
     <string name="featured_inArtist">Termasuk di</string>
@@ -404,7 +404,7 @@
     <string name="enable_spotify_lyrics">Aktifkan Lirik Spotify</string>
     <string name="spotify_lyrícs_info">Lirik lainnya tanpa terjemahan</string>
     <string name="enable_canvas">Aktifkan Kanvas</string>
-    <string name="canvas_info">Tampilkan Kanvas Spotify di SimpMusic</string>
+    <string name="canvas_info">Tampilkan Kanvas Spotify di 白い熊 音楽乙</string>
     <string name="enable_animated_artwork">Sampul animasi</string>
     <string name="animated_artwork_info">Putar sampul animasi album, bukan Canvas. Tidak perlu akun. Album yang tidak punya sampul animasi tetap memakai sampul diam.</string>
     <string name="spotify_lyrics_provider">Lirik disediakan oleh Spotify</string>
