@@ -5,12 +5,14 @@ import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
+import com.maxrave.simpmusic.shiroikuma.OngakuUiScreen
 import com.maxrave.simpmusic.ui.navigation.destination.home.AppLogDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.CreditDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.ListenTogetherDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.ListenTogetherSettingsDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.MoodDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.NotificationDestination
+import com.maxrave.simpmusic.ui.navigation.destination.home.OngakuUiDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.RadioBuilderDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.SettingsDestination
 import com.maxrave.simpmusic.ui.screen.home.ListenTogetherScreen
@@ -70,6 +72,12 @@ fun NavGraphBuilder.homeScreenGraph(
     }
     composable<SettingsDestination> {
         SettingScreen(
+            navController = navController,
+            innerPadding = innerPadding,
+        )
+    }
+    composable<OngakuUiDestination> {
+        OngakuUiScreen(
             navController = navController,
             innerPadding = innerPadding,
         )
