@@ -43,7 +43,7 @@ fun ReviewDialog(
         confirmButton = {
             TextButton(onClick = {
                 onDoneReview.invoke()
-                uriHandler.openUri("https://github.com/maxrave-dev/SimpMusic")
+                uriHandler.openUri("https://github.com/ShiroiKuma0/shiroikuma-ongakuots")
             }) {
                 Text(
                     stringResource(Res.string.give_a_star),
@@ -71,57 +71,26 @@ fun ReviewDialog(
             )
         },
         text = {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(
-                    buildAnnotatedString {
-                        append(stringResource(Res.string.if_you_enjoy_using_simpmusic_star_simpmusic_on_github_or_leave_a_review_on))
-                        withLink(
-                            LinkAnnotation.Url(
-                                "https://www.producthunt.com/products/simpmusic",
-                                TextLinkStyles(style = SpanStyle(textDecoration = TextDecoration.Underline, color = seed)),
-                            ) {
-                                onDoneReview.invoke()
-                                onDismissRequest.invoke()
-                                uriHandler.openUri("https://www.producthunt.com/products/simpmusic")
-                            },
+            // Fork: upstream's ProductHunt review link and buymeacoffee.com/maxrave donation link
+            // are gone — the star link above points at our own repo, and that is the whole dialog.
+            Text(
+                buildAnnotatedString {
+                    withLink(
+                        LinkAnnotation.Url(
+                            "https://github.com/ShiroiKuma0/shiroikuma-ongakuots",
+                            TextLinkStyles(style = SpanStyle(textDecoration = TextDecoration.Underline, color = seed)),
                         ) {
-                            append(" ProductHunt")
-                        }
-                        append("\n")
-                        // Every locale wraps this in quotes to keep the trailing space, Android style, and Compose
-                        // Resources prints them as text. Strip them and add the space here, like " ProductHunt" above.
-                        append(stringResource(Res.string.if_you_love_my_work_consider).removeSurrounding("\"").trimEnd() + " ")
-                        withLink(
-                            LinkAnnotation.Url(
-                                "https://buymeacoffee.com/maxrave",
-                                TextLinkStyles(style = SpanStyle(textDecoration = TextDecoration.Underline, color = seed)),
-                            ) {
-                                onDoneReview.invoke()
-                                onDismissRequest.invoke()
-                                uriHandler.openUri("https://buymeacoffee.com/maxrave")
-                            },
-                        ) {
-                            append(stringResource(Res.string.buying_me_a_coffee))
-                        }
-                        append("\n")
-                        withLink(
-                            LinkAnnotation.Url(
-                                "https://x.com/maxrave_dev",
-                                TextLinkStyles(style = SpanStyle(textDecoration = TextDecoration.Underline, color = seed)),
-                            ) {
-                                onDoneReview.invoke()
-                                onDismissRequest.invoke()
-                                // openUrl rather than the uri handler, which throws where no browser answers.
-                                runCatching { openUrl("https://x.com/maxrave_dev") }
-                            },
-                        ) {
-                            append(stringResource(Res.string.follow_me_on_x))
-                        }
-                    },
-                    textAlign = TextAlign.Center,
-                    style = typo().bodySmall,
-                )
-            }
+                            onDoneReview.invoke()
+                            onDismissRequest.invoke()
+                            uriHandler.openUri("https://github.com/ShiroiKuma0/shiroikuma-ongakuots")
+                        },
+                    ) {
+                        append(stringResource(Res.string.star_us_on_github))
+                    }
+                },
+                textAlign = TextAlign.Center,
+                style = typo().bodySmall,
+            )
         },
     )
 }
