@@ -167,7 +167,7 @@
     <string name="albums_inArtist">Albums</string>
     <string name="singles_inArtist">Singles</string>
     <string name="fans_might_also_like_inArtist">Vous aimeriez peut-être aussi</string>
-    <string name="crash_log">SimpMusic a planté. Nous sommes désolés pour ce problème.\nEnvoyez le journal d'erreur au développeur.</string>
+    <string name="crash_log">白い熊 音楽乙 a planté. Nous sommes désolés pour ce problème.\nEnvoyez le journal d'erreur au développeur.</string>
     <string name="crash">Plantage</string>
     <string name="send">Envoyer</string>
     <string name="mail_subject">Signaler un plantage</string>
@@ -228,7 +228,7 @@
     <string name="save">Enregistrer</string>
     <string name="crop_cover">Couverture végétale</string>
     <string name="saved">Enregistré</string>
-    <string name="sponsor_block_intro">SponsorBlock est un système collaboratif permettant de passer les passages ennuyeux des vidéos YouTube.\nPour plus d'informations : https://sponsor.ajay.app/\nDans SimpMusic, SponsorBlock n'est disponible que lorsque l'appareil est connecté à Internet</string>
+    <string name="sponsor_block_intro">SponsorBlock est un système collaboratif permettant de passer les passages ennuyeux des vidéos YouTube.\nPour plus d'informations : https://sponsor.ajay.app/\nDans 白い熊 音楽乙, SponsorBlock n'est disponible que lorsque l'appareil est connecté à Internet</string>
     <string name="skip_sponsor_part_of_video">Ignorer la partie sponsorisée de la vidéo</string>
     <string name="customactivityoncrash_error_activity_error_occurred_explanation">Une erreur inattendue s'est produite. Veuillez nous excuser pour ce désagrément.</string>
     <string name="customactivityoncrash_error_activity_restart_app">Redémarrer l'application</string>
@@ -269,7 +269,7 @@
     <string name="saved_to_local_playlist">Ajouté à la playlist locale</string>
     <string name="if_you_want_to_unsync_this_playlist_please_go_to_local_playlist">si vous souhaitez désynchroniser cette playlist, veuillez accéder à la playlist locale.</string>
     <string name="log_in_to_get_YouTube_playlist">Connectez-vous pour accéder à la playlist YouTube</string>
-    <string name="sync_playlist_warning">SimpMusic va créer automatiquement une playlist YouTube Music. Êtes-vous sûr ?</string>
+    <string name="sync_playlist_warning">白い熊 音楽乙 va créer automatiquement une playlist YouTube Music. Êtes-vous sûr ?</string>
     <string name="syncing">Synchronisation</string>
     <string name="unsync_playlist_warning">"Désynchroniser cette playlist ? Cette playlist ne sera pas supprimée de YouTube Music."</string>
     <string name="unsyncing">Désynchronisation</string>
@@ -286,7 +286,7 @@
     <string name="email">E-mail</string>
     <string name="password">Mot de passe</string>
     <string name="please_enter_your_email_and_password">Veuillez entrer votre e-mail et votre mot de passe.</string>
-    <string name="translation_language_message">Saisissez le code de la langue (par exemple : en) (2 lettres). Si vous souhaitez que cette langue corresponde à celle de SimpMusic, veuillez laisser le champ de saisie vide.</string>
+    <string name="translation_language_message">Saisissez le code de la langue (par exemple : en) (2 lettres). Si vous souhaitez que cette langue corresponde à celle de 白い熊 音楽乙, veuillez laisser le champ de saisie vide.</string>
     <string name="invalid_language_code">Code de langue invalide</string>
     <string name="lyrics_provider_youtube">Paroles fournies par YouTube</string>
     <string name="lyrics_provider_betterlyrics">Paroles fournies par BetterLyrics</string>
@@ -305,7 +305,7 @@
     <string name="older_first">Les plus anciens en premier</string>
     <string name="newer_first">Les plus récents en premier</string>
     <string name="added_date">Date d'ajout</string>
-    <string name="credit_app">Une application musicale simple utilisant YouTube Music pour le backend \n\nSimpMusic est un projet open source pour diffuser de la musique à partir de YouTube et YouTube Music sans publicité ni suivi. SimpMusic offre de nombreuses fonctionnalités :\n\n - Streaming de musique \n - Paroles synchronisées\n - Personnaliser les données\n - etc… \n\nSimpMusic est toujours gratuit et sans publicité\n\nConstruit avec ❤️ de Tuan Minh Nguyen Duc (maxrave-dev)</string>
+    <string name="credit_app">Une application musicale simple utilisant YouTube Music pour le backend \n\n白い熊 音楽乙 est un projet open source pour diffuser de la musique à partir de YouTube et YouTube Music sans publicité ni suivi. 白い熊 音楽乙 offre de nombreuses fonctionnalités :\n\n - Streaming de musique \n - Paroles synchronisées\n - Personnaliser les données\n - etc… \n\n白い熊 音楽乙 est toujours gratuit et sans publicité\n\nConstruit avec ❤️ de Tuan Minh Nguyen Duc (maxrave-dev)</string>
     <string name="issue_tracker">Suivi des problèmes</string>
     <string name="featured_playlists">Playlists à la une</string>
     <string name="featured_inArtist">Présenté sur</string>
@@ -405,7 +405,7 @@
     <string name="enable_spotify_lyrics">Activer les paroles Spotify</string>
     <string name="spotify_lyrícs_info">Plus de paroles sans traduction</string>
     <string name="enable_canvas">Activer la toile</string>
-    <string name="canvas_info">Afficher Spotify Canvas dans SimpMusic</string>
+    <string name="canvas_info">Afficher Spotify Canvas dans 白い熊 音楽乙</string>
     <string name="enable_animated_artwork">Illustrations animées</string>
     <string name="animated_artwork_info">Lancez la pochette animée de l'album à la place d'un Canvas. Aucun compte n'est nécessaire. Les albums qui n'en ont pas conservent leur pochette statique.</string>
     <string name="spotify_lyrics_provider">Paroles fournies par Spotify</string>
@@ -486,7 +486,7 @@
     <string name="loading">Chargement</string>
     <string name="updating">Mise à jour</string>
     <string name="go_to_log_in_page">Accéder à la page de connexion</string>
-    <string name="log_in_warning">YouTube Music vous demande désormais de vous connecter pour écouter de la musique en streaming ; il arrive également que Piped Instance ne fonctionne pas. Nous vous recommandons de vous connecter à YouTube pour profiter pleinement de SimpMusic.</string>
+    <string name="log_in_warning">YouTube Music vous demande désormais de vous connecter pour écouter de la musique en streaming ; il arrive également que Piped Instance ne fonctionne pas. Nous vous recommandons de vous connecter à YouTube pour profiter pleinement de 白い熊 音楽乙.</string>
     <string name="spotify_canvas_cache">Cache de Spotify Canvas</string>
     <string name="clear_canvas_cache">Vider le cache de Canvas</string>
     <string name="listening_history">Historique d'écoute</string>
@@ -534,8 +534,8 @@
     <string name="other_version">Autre version</string>
     <string name="later">Plus tard</string>
     <string name="give_a_star">Donner une étoile</string>
-    <string name="enjoying_simpmusic">Profiter de SimpMusic</string>
-    <string name="if_you_enjoy_using_simpmusic_star_simpmusic_on_github_or_leave_a_review_on">Si vous appréciez SimpMusic, ajoutez-le à vos favoris sur GitHub ou laissez un avis sur</string>
+    <string name="enjoying_simpmusic">Profiter de 白い熊 音楽乙</string>
+    <string name="if_you_enjoy_using_simpmusic_star_simpmusic_on_github_or_leave_a_review_on">Si vous appréciez 白い熊 音楽乙, ajoutez-le à vos favoris sur GitHub ou laissez un avis sur</string>
     <string name="if_you_love_my_work_consider">"Si vous appréciez mon travail, pensez à "</string>
     <string name="buying_me_a_coffee">m'offrir un café.</string>
     <string name="footguns_promo_title">Tous les pièges dans lesquels je suis tombé</string>
@@ -618,7 +618,7 @@
     <string name="backup_downloaded">Sauvegarder les données téléchargées</string>
     <string name="backup_downloaded_description">Sauvegarder toutes les données relatives aux morceaux téléchargés</string>
     <string name="auto_backup">Sauvegarde automatique</string>
-    <string name="auto_backup_description">Sauvegardez automatiquement vos données dans le dossier « Téléchargements/SimpMusic »</string>
+    <string name="auto_backup_description">Sauvegardez automatiquement vos données dans le dossier « Téléchargements/白い熊 音楽乙 »</string>
     <string name="backup_frequency">Fréquence des sauvegardes</string>
     <string name="daily">Quotidienne</string>
     <string name="weekly">Hebdomadaire</string>
@@ -660,8 +660,8 @@
     <string name="intro_login_to_lastfm">Connectez-vous pour enregistrer ce que vous écoutez</string>
     <string name="enable_scrobbling">Activer le scrobbling</string>
     <string name="scrobbling_info">Envoyez ce que vous écoutez sur votre profil Last.fm</string>
-    <string name="lastfm_login_step_1">Ouvrez la page Last.fm et autorisez SimpMusic à accéder à votre compte.</string>
-    <string name="lastfm_login_step_2">SimpMusic se relance automatiquement dès que vous lui avez accordé l'accès.</string>
+    <string name="lastfm_login_step_1">Ouvrez la page Last.fm et autorisez 白い熊 音楽乙 à accéder à votre compte.</string>
+    <string name="lastfm_login_step_2">白い熊 音楽乙 se relance automatiquement dès que vous lui avez accordé l'accès.</string>
     <string name="lastfm_open_authorize_page">Ouvrir Last.fm</string>
     <string name="lastfm_login_failed">Impossible de se connecter à Last.fm. Veuillez réessayer.</string>
     <string name="lastfm_paste_callback_title">Ça n'est pas revenu tout seul ?</string>
@@ -738,7 +738,7 @@
     <string name="downvote">Vote négatif</string>
     <string name="vote_submitted">Merci d'avoir voté pour ces paroles !</string>
     <string name="vote_error">Échec de la soumission</string>
-    <string name="open_app">Ouvrir SimpMusic</string>
+    <string name="open_app">Ouvrir 白い熊 音楽乙</string>
     <string name="close_miniplayer">Fermer le mini-lecteur</string>
     <string name="open_miniplayer">Ouvrir le mini-lecteur</string>
     <string name="quit_app">Quitter l'application</string>
@@ -778,7 +778,7 @@
     <string name="import_result">%1$d playlists ont été créées et %2$d titres ont été importés.</string>
     <string name="import_result_skipped">%1$d entrées ont été ignorées car le titre correspondant était absente du fichier.</string>
     <string name="import_failed">Échec de l'importation</string>
-    <string name="import_invalid_file">Ce fichier n'est pas un fichier d'importation SimpMusic valide. Commencez par convertir votre bibliothèque sur simpmusic.org.</string>
+    <string name="import_invalid_file">Ce fichier n'est pas un fichier d'importation 白い熊 音楽乙 valide. Commencez par convertir votre bibliothèque sur simpmusic.org.</string>
     <string name="analytics">Analyse</string>
     <string name="select_all">Tout sélectionner</string>
     <string name="n_selected">%1$d sélectionnés</string>
