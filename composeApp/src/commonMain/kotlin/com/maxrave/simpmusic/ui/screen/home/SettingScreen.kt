@@ -156,6 +156,7 @@ import com.maxrave.simpmusic.ui.icon.PlaylistAdd
 import com.maxrave.simpmusic.ui.icon.SimpIcons
 import com.maxrave.simpmusic.ui.navigation.destination.home.AppLogDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.CreditDestination
+import com.maxrave.simpmusic.ui.navigation.destination.home.OngakuUiDestination
 import com.maxrave.simpmusic.ui.navigation.destination.login.DiscordLoginDestination
 import com.maxrave.simpmusic.ui.navigation.destination.login.LastfmLoginDestination
 import com.maxrave.simpmusic.ui.navigation.destination.login.LoginDestination
@@ -778,6 +779,17 @@ fun SettingScreen(
                         shape = SettingGroupShape,
                         containerColor = settingGroupBackground(),
                     )
+                    // shiroikuma fork: the UI page is the fork's own configuration hub, so it leads the
+                    // list — above upstream's own appearance rows, which it supersedes. Also reachable
+                    // by long-pressing the settings cog on the home screen. Inside item 0, like the
+                    // group below it, for the glow reason above.
+                    SettingGroup(title = "白い熊 音楽乙") {
+                        SettingItem(
+                            title = "白い熊 音楽乙 UI",
+                            subtitle = "Colours, fonts, sizes, shapes — and Export / Import",
+                            onClick = { navController.navigate(OngakuUiDestination) },
+                        )
+                    }
                     // Above every section, and inside item 0 rather than an item of its own, for the
                     // glow reason above.
                     SettingGroup(

@@ -3,6 +3,7 @@ package com.maxrave.simpmusic.ui.component
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -90,6 +91,7 @@ fun CreateActions(
     backdrop: PlatformBackdrop,
     navController: NavController,
     onSettings: (() -> Unit)? = null,
+    onSettingsLongClick: (() -> Unit)? = null,
     sharedViewModel: SharedViewModel = koinInject(),
 ) {
     val room by koinInject<ListenTogetherRepository>().room.collectAsStateWithLifecycle()
@@ -123,7 +125,20 @@ fun CreateActions(
     }
     val settingsButton: @Composable () -> Unit = {
         if (onSettings != null) {
-            IconButton(onClick = onSettings, modifier = Modifier.size(44.dp)) {
+            // shiroikuma fork: tap opens Settings; LONG-PRESS opens the 白い熊 音楽乙 UI page
+            // directly. The house convention — the look is tuned often enough that it should not
+            // need walking through Settings first. Hand-rolled rather than IconButton, which has
+            // no long-press.
+            Box(
+                Modifier
+                    .size(44.dp)
+                    .clip(CircleShape)
+                    .combinedClickable(
+                        onClick = onSettings,
+                        onLongClick = onSettingsLongClick,
+                    ),
+                contentAlignment = Alignment.Center,
+            ) {
                 Icon(SimpIcons.Settings, contentDescription = stringResource(Res.string.settings), tint = tint)
             }
         }
