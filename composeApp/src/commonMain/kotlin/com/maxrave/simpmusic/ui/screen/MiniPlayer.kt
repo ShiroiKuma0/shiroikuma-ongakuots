@@ -23,6 +23,7 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.MarqueeAnimationMode
 import androidx.compose.foundation.background
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -137,6 +138,8 @@ import com.maxrave.simpmusic.ui.icon.VolumeUp
 import com.maxrave.simpmusic.ui.screen.player.content.toAudioQualityLabel
 import com.maxrave.simpmusic.ui.theme.ArtworkShape
 import com.maxrave.simpmusic.ui.theme.LocalIsDarkTheme
+import com.maxrave.simpmusic.shiroikuma.ColorSlot
+import com.maxrave.simpmusic.shiroikuma.LocalOngakuUi
 import com.maxrave.simpmusic.ui.theme.typo
 import com.maxrave.simpmusic.viewModel.SharedViewModel
 import com.maxrave.simpmusic.viewModel.UIEvent
@@ -183,11 +186,18 @@ fun MiniPlayer(
     val luminance = rememberGlassLuminance(layer, enabled = useGlassSurface && isVisible)
 
     val isDarkTheme = LocalIsDarkTheme.current
+    // shiroikuma fork: with our theme on the pill is ours — black, yellow border, yellow text and
+    // icons — instead of following the artwork palette and its luminance. The artwork colour is a
+    // fine default and a poor one here: it is whatever the cover happens to be, so the pill was the
+    // one grey thing left on a black screen.
+    val skUi = LocalOngakuUi.current
     val textColor by animateColorAsState(
         // With liquid glass the surface follows the theme (light = frosted white → black text);
         // without it, the card is a theme surface, so its foreground token.
         targetValue =
-            if (useGlassSurface) {
+            if (skUi.enabled) {
+                skUi.c(ColorSlot.TEXT)
+            } else if (useGlassSurface) {
                 if (isDarkTheme) Color.White else Color.Black
             } else {
                 MaterialTheme.colorScheme.onSurface
@@ -271,10 +281,12 @@ fun MiniPlayer(
         // One shape for both the Card and the clip below. They must not diverge: the clip wraps
         // the Card's own background draw, so the larger radius wins and silently becomes the
         // visible one.
-        val miniPlayerShape = CircleShape
+        val miniPlayerShape = if (skUi.enabled) RoundedCornerShape(skUi.cornerRadiusDp.dp) else CircleShape
         // Without glass the card follows the theme, not the playing artwork.
         val cardColor =
-            if (isLiquidGlassEnabled == DataStoreManager.TRUE) {
+            if (skUi.enabled) {
+                skUi.c(ColorSlot.PLAYER_BG)
+            } else if (isLiquidGlassEnabled == DataStoreManager.TRUE) {
                 Color.Transparent
             } else {
                 // Same opaque surface as the bottom bar capsule, so the two floating surfaces read as one set.
@@ -284,6 +296,12 @@ fun MiniPlayer(
         val isFlat = isLiquidGlassEnabled != DataStoreManager.TRUE
         Card(
             shape = miniPlayerShape,
+            border =
+                if (skUi.enabled && skUi.borderWidthDp > 0) {
+                    BorderStroke(skUi.borderWidthDp.dp, skUi.c(ColorSlot.BORDER))
+                } else {
+                    null
+                },
             colors =
                 CardDefaults.cardColors(
                     containerColor = cardColor,

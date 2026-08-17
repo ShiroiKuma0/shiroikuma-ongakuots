@@ -113,6 +113,7 @@ import com.maxrave.simpmusic.extension.getStringBlocking
 import com.maxrave.simpmusic.extension.mouseDragScroll
 import com.maxrave.simpmusic.extension.titleMarquee
 import com.maxrave.simpmusic.getPlatform
+import com.maxrave.simpmusic.shiroikuma.skContentColor
 import com.maxrave.simpmusic.ui.navigation.destination.list.AlbumDestination
 import com.maxrave.simpmusic.ui.navigation.destination.list.ArtistDestination
 import com.maxrave.simpmusic.ui.navigation.destination.list.BrowseDestination
@@ -611,7 +612,7 @@ fun HomeItemContentPlaylist(
     onPlay: (() -> Unit)? = null,
     onLongClick: (() -> Unit)? = null,
 ) {
-    val titleColor = if (forceDark) Color.White else MaterialTheme.colorScheme.onSurface
+    val titleColor = skContentColor(forceDark)
     val textWidth = if (fillMaxWidth) Modifier.fillMaxWidth() else Modifier.width(thumbSize)
     val (hoverModifier, hovered) = rememberCardHover(enabled = onPlay != null)
     Box(
@@ -1110,7 +1111,7 @@ fun HomeItemVideo(
     // Home's hover play button; null leaves the card exactly as it was.
     onPlay: (() -> Unit)? = null,
 ) {
-    val titleColor = if (forceDark) Color.White else MaterialTheme.colorScheme.onSurface
+    val titleColor = skContentColor(forceDark)
     val textWidth = if (fillMaxWidth) Modifier.fillMaxWidth() else Modifier.width(284.5.dp)
     val (hoverModifier, hovered) = rememberCardHover(enabled = onPlay != null)
     Box(
@@ -1231,7 +1232,7 @@ fun HomeItemArtist(
     // Fill a grid cell instead of the fixed 160dp, as Metrolist's browse grid does.
     fillMaxWidth: Boolean = false,
 ) {
-    val titleColor = if (forceDark) Color.White else MaterialTheme.colorScheme.onSurface
+    val titleColor = skContentColor(forceDark)
     val textWidth = if (fillMaxWidth) Modifier.fillMaxWidth() else Modifier.width(160.dp)
     Box(
         Modifier
