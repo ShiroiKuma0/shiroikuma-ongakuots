@@ -104,6 +104,7 @@ import coil3.request.CachePolicy
 import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.kyant.backdrop.highlight.Highlight
+import com.maxrave.simpmusic.shiroikuma.skOnPlayer
 import com.maxrave.common.Config
 import com.maxrave.domain.data.model.browse.album.Track
 import com.maxrave.domain.data.model.home.Content
@@ -306,7 +307,7 @@ fun ArtistScreen(
                     val accent = it.luminance()
                     val page = mutedPaletteBg.luminance()
                     (maxOf(accent, page) + 0.05f) / (minOf(accent, page) + 0.05f) >= 3f
-                } ?: Color.White,
+                } ?: skOnPlayer(),
         animationSpec = tween(500),
         label = "artistAccent",
     )
@@ -958,7 +959,7 @@ private fun ArtistSections(
                     Text(
                         text = stringResource(Res.string.popular),
                         style = typo().labelMedium,
-                        color = Color.White,
+                        color = skOnPlayer(),
                         modifier = Modifier.weight(1f),
                     )
                     TextButton(
@@ -974,7 +975,7 @@ private fun ArtistSections(
                             ButtonDefaults
                                 .textButtonColors()
                                 .copy(
-                                    contentColor = Color.White,
+                                    contentColor = skOnPlayer(),
                                 ),
                     ) {
                         Text(stringResource(Res.string.more), style = typo().bodySmall)
@@ -1034,7 +1035,7 @@ private fun ArtistSections(
                     Text(
                         text = stringResource(Res.string.singles),
                         style = typo().labelMedium,
-                        color = Color.White,
+                        color = skOnPlayer(),
                         modifier = Modifier.weight(1f),
                     )
                     TextButton(
@@ -1055,7 +1056,7 @@ private fun ArtistSections(
                             ButtonDefaults
                                 .textButtonColors()
                                 .copy(
-                                    contentColor = Color.White,
+                                    contentColor = skOnPlayer(),
                                 ),
                     ) {
                         Text(stringResource(Res.string.more), style = typo().bodySmall)
@@ -1105,7 +1106,7 @@ private fun ArtistSections(
                     Text(
                         text = stringResource(Res.string.albums),
                         style = typo().labelMedium,
-                        color = Color.White,
+                        color = skOnPlayer(),
                         modifier = Modifier.weight(1f),
                     )
                     TextButton(
@@ -1126,7 +1127,7 @@ private fun ArtistSections(
                             ButtonDefaults
                                 .textButtonColors()
                                 .copy(
-                                    contentColor = Color.White,
+                                    contentColor = skOnPlayer(),
                                 ),
                     ) {
                         Text(stringResource(Res.string.more), style = typo().bodySmall)
@@ -1176,7 +1177,7 @@ private fun ArtistSections(
                     Text(
                         text = stringResource(Res.string.videos),
                         style = typo().labelMedium,
-                        color = Color.White,
+                        color = skOnPlayer(),
                         modifier = Modifier.weight(1f),
                     )
                     TextButton(
@@ -1196,7 +1197,7 @@ private fun ArtistSections(
                             ButtonDefaults
                                 .textButtonColors()
                                 .copy(
-                                    contentColor = Color.White,
+                                    contentColor = skOnPlayer(),
                                 ),
                     ) {
                         Text(stringResource(Res.string.more), style = typo().bodySmall)
@@ -1265,7 +1266,7 @@ private fun ArtistSections(
                     Text(
                         text = stringResource(Res.string.featured_inArtist),
                         style = typo().labelMedium,
-                        color = Color.White,
+                        color = skOnPlayer(),
                         modifier =
                             Modifier
                                 .weight(1f)
@@ -1316,7 +1317,7 @@ private fun ArtistSections(
                     Text(
                         text = stringResource(Res.string.related_artists),
                         style = typo().labelMedium,
-                        color = Color.White,
+                        color = skOnPlayer(),
                         modifier =
                             Modifier
                                 .weight(1f)
@@ -1378,7 +1379,7 @@ private fun ArtistSections(
             Text(
                 text = stringResource(Res.string.description),
                 style = typo().labelMedium,
-                color = Color.White,
+                color = skOnPlayer(),
                 modifier =
                     Modifier
                         .weight(1f)
