@@ -113,6 +113,7 @@ import com.maxrave.domain.utils.connectArtists
 import com.maxrave.domain.utils.isLive
 import com.maxrave.domain.utils.toListName
 import com.maxrave.simpmusic.extension.titleMarquee
+import com.maxrave.simpmusic.shiroikuma.skContentColor
 import com.maxrave.simpmusic.ui.icon.Add
 import com.maxrave.simpmusic.ui.icon.Check
 import com.maxrave.simpmusic.ui.icon.Delete
@@ -172,7 +173,7 @@ fun SongFullWidthItems(
     dragHandleDescription: String? = null,
     pinnedPlayingRow: Boolean = false,
 ) {
-    val contentColor = if (forceDark) Color.White else MaterialTheme.colorScheme.onSurface
+    val contentColor = skContentColor(forceDark)
     val subtitleColor = if (forceDark) Color(0xC4FFFFFF) else MaterialTheme.colorScheme.onSurfaceVariant
     val maxOffset = 360f
     val coroutineScope = rememberCoroutineScope()
@@ -495,7 +496,7 @@ fun SuggestItems(
     onAddClickListener: (() -> Unit)? = null,
     forceDark: Boolean = LocalForceDarkText.current,
 ) {
-    val contentColor = if (forceDark) Color.White else MaterialTheme.colorScheme.onSurface
+    val contentColor = skContentColor(forceDark)
     val subtitleColor = if (forceDark) Color(0xC4FFFFFF) else MaterialTheme.colorScheme.onSurfaceVariant
     Box(
         modifier =
@@ -603,7 +604,7 @@ fun PlaylistFullWidthItems(
     modifier: Modifier = Modifier,
     forceDark: Boolean = LocalForceDarkText.current,
 ) {
-    val contentColor = if (forceDark) Color.White else MaterialTheme.colorScheme.onSurface
+    val contentColor = skContentColor(forceDark)
     // Playlists and radios get Like and Share behind a ⋯, as a song row does; albums, podcasts
     // and local playlists keep the row as it was. The id is the one the row opens, which is also the
     // id the playlist page saves under.
@@ -818,7 +819,7 @@ fun ArtistFullWidthItems(
     modifier: Modifier = Modifier,
     forceDark: Boolean = LocalForceDarkText.current,
 ) {
-    val contentColor = if (forceDark) Color.White else MaterialTheme.colorScheme.onSurface
+    val contentColor = skContentColor(forceDark)
     val subtitleColor = if (forceDark) Color(0xC4FFFFFF) else MaterialTheme.colorScheme.onSurfaceVariant
     val (name: String, thumbnails: String?) =
         when (data) {

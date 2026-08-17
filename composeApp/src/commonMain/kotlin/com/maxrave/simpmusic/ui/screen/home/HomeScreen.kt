@@ -127,6 +127,7 @@ import coil3.request.crossfade
 import com.eygraber.uri.Uri
 import com.kmpalette.loader.rememberNetworkLoader
 import com.kmpalette.rememberDominantColorState
+import com.maxrave.simpmusic.shiroikuma.skDialogFrame
 import com.maxrave.common.CHART_SUPPORTED_COUNTRY
 import com.maxrave.domain.data.model.browse.album.Track
 import com.maxrave.domain.utils.Telemetry
@@ -676,6 +677,7 @@ fun HomeScreen(
             mutableStateOf(false)
         }
         AlertDialog(
+            modifier = Modifier.skDialogFrame(),
             title = {
                 Text(stringResource(Res.string.warning))
             },

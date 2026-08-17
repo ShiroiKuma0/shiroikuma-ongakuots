@@ -68,6 +68,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
+import com.maxrave.simpmusic.shiroikuma.skOnPlayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.style.TextAlign
@@ -256,7 +257,7 @@ fun PodcastScreen(
                                             Text(
                                                 text = data.title,
                                                 style = typo().titleLarge,
-                                                color = Color.White,
+                                                color = skOnPlayer(),
                                                 maxLines = 2,
                                                 textAlign = TextAlign.Center,
                                             )
@@ -264,7 +265,7 @@ fun PodcastScreen(
                                             Text(
                                                 text = data.author.name,
                                                 style = typo().titleSmall,
-                                                color = Color.White,
+                                                color = skOnPlayer(),
                                                 textAlign = TextAlign.Center,
                                                 modifier = Modifier.clickable(onClick = onAuthorClick),
                                             )
@@ -412,7 +413,7 @@ fun PodcastScreen(
                                             data.listEpisode.size.toString(),
                                             "",
                                         ),
-                                    color = Color.White,
+                                    color = skOnPlayer(),
                                     style = typo().bodyMedium,
                                     modifier = Modifier.padding(vertical = 8.dp),
                                 )
