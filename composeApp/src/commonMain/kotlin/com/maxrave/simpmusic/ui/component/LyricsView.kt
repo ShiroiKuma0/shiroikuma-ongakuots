@@ -83,6 +83,9 @@ import com.maxrave.simpmusic.extension.ParsedRichSyncLine
 import com.maxrave.simpmusic.extension.animateScrollAndAnchorItemTop
 import com.maxrave.simpmusic.extension.animateScrollAndCentralizeItem
 import com.maxrave.simpmusic.extension.getScreenSizeInfo
+import com.maxrave.simpmusic.shiroikuma.ColorSlot
+import com.maxrave.simpmusic.shiroikuma.LocalOngakuUi
+import com.maxrave.simpmusic.shiroikuma.skLyricsBackground
 import com.maxrave.simpmusic.extension.parseRichSyncWords
 import com.maxrave.simpmusic.ui.theme.typo
 import com.maxrave.simpmusic.viewModel.NowPlayingScreenData
@@ -223,6 +226,36 @@ private val DimTranslatedColor = Color(0xFF97971A).copy(alpha = 0.3f)
 private val DimRomanizedCurrentColor = Color.White.copy(alpha = 0.7f)
 private val DimRomanizedColor = Color.LightGray.copy(alpha = 0.3f)
 private val DimRichPendingColor = Color.LightGray.copy(alpha = 0.6f)
+
+// shiroikuma fork: the three dim colours above are module-level literals, so no colour scheme ever
+// reached them — the lyrics stayed grey on a black sheet. With our theme on, a line that is NOT
+// being sung is the house yellow and the line that IS stays white: white against yellow is what
+// marks the current line, rather than bright against faint. 白い熊, 2026-08-16.
+@Composable
+private fun dimOriginal(): Color {
+    val ui = LocalOngakuUi.current
+    return if (ui.enabled) ui.c(ColorSlot.TEXT) else DimOriginalColor
+}
+
+@Composable
+private fun dimTranslated(): Color {
+    val ui = LocalOngakuUi.current
+    return if (ui.enabled) ui.c(ColorSlot.TEXT_DIM) else DimTranslatedColor
+}
+
+/** The not-yet-sung tail of the line being sung, in a word-by-word lyric. */
+@Composable
+private fun dimRichPending(): Color {
+    val ui = LocalOngakuUi.current
+    return if (ui.enabled) ui.c(ColorSlot.TEXT) else DimRichPendingColor
+}
+
+/** The sung line, and the sung words within it. Deliberately white even in the house theme. */
+@Composable
+private fun lyricCurrent(): Color {
+    val ui = LocalOngakuUi.current
+    return if (ui.enabled) ui.c(ColorSlot.LYRIC_ACTIVE) else Color.White
+}
 
 /**
  * The sheet's lines as they are RENDERED, plus the indices of the dots lines that were inserted
@@ -428,7 +461,7 @@ fun LyricsView(
     onLineClick: (Float) -> Unit,
     modifier: Modifier = Modifier,
     showScrollShadows: Boolean = false,
-    backgroundColor: Color = Color(0xFF242424),
+    backgroundColor: Color = skLyricsBackground(),
     // Optional trailing slot rendered as the LAST list item, so a caller's caption scrolls with
     // the lyrics instead of sitting anchored below them. Null by default: every existing caller
     // renders exactly as before.
@@ -864,7 +897,7 @@ fun LyricsLineItem(
                 text = originalWords,
                 modifier = Modifier.fillMaxWidth(),
                 style = if (bold) typo().headlineLarge else typo().headlineMedium,
-                color = if (bold && isCurrent) Color.White else DimOriginalColor,
+                color = if (bold && isCurrent) lyricCurrent() else dimOriginal(),
             )
             if (romanizedWords != null) {
                 LyricText(
@@ -884,7 +917,7 @@ fun LyricsLineItem(
                     alignmentText = originalWords,
                     modifier = Modifier.fillMaxWidth(),
                     style = typo().bodyMedium,
-                    color = if (bold && isCurrent) Color.Yellow else DimTranslatedColor,
+                    color = if (bold && isCurrent) Color.Yellow else dimTranslated(),
                 )
             }
             Spacer(modifier = Modifier.height(12.dp))
@@ -1048,7 +1081,7 @@ fun RichSyncLyricsLineItem(
                 alignmentText = originalWords,
                 modifier = Modifier.fillMaxWidth(),
                 style = translatedStyleOverride ?: typo().bodyMedium,
-                color = translatedColorOverride ?: if (isCurrent) Color.Yellow else DimTranslatedColor,
+                color = translatedColorOverride ?: if (isCurrent) Color.Yellow else dimTranslated(),
             )
         }
 
@@ -1092,7 +1125,7 @@ private fun AnimatedWord(
         )
 
     if (!isCurrent) {
-        Text(text = word, style = style, color = pendingColorOverride ?: DimOriginalColor)
+        Text(text = word, style = style, color = pendingColorOverride ?: dimOriginal())
         return
     }
 
@@ -1312,8 +1345,8 @@ private fun AnimatedWord(
                                 style = style,
                                 color =
                                     when {
-                                        charPast -> Color.White
-                                        charActive -> lerp(restingColor, Color.White, charProgress)
+                                        charPast -> lyricCurrent()
+                                        charActive -> lerp(restingColor, lyricCurrent(), charProgress)
                                         else -> restingColor
                                     },
                             )
@@ -1354,7 +1387,7 @@ private fun ShapedLyricsWord(
         Text(
             text = word,
             style = style,
-            color = Color.White,
+            color = lyricCurrent(),
             modifier =
                 Modifier
                     .clearAndSetSemantics {}
@@ -1382,7 +1415,7 @@ private fun ShapedLyricsWord(
 fun FullscreenLyricsSheet(
     sharedViewModel: SharedViewModel,
     navController: NavController,
-    color: Color = Color(0xFF242424),
+    color: Color = skLyricsBackground(),
     state: NowPlayingContentState,
     actions: NowPlayingContentActions,
     nowPlayingStyle: String,

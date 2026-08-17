@@ -65,6 +65,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.window.core.layout.WindowSizeClass.Companion.WIDTH_DP_MEDIUM_LOWER_BOUND
 import com.maxrave.common.LibraryChipType
+import com.maxrave.simpmusic.shiroikuma.skDialogFrame
 import com.maxrave.domain.data.player.GenericMediaItem
 import com.maxrave.domain.manager.DataStoreManager
 import com.maxrave.domain.manager.DataStoreManager.Values.TRUE
@@ -103,6 +104,7 @@ import com.maxrave.simpmusic.ui.screen.MiniPlayer
 import com.maxrave.simpmusic.ui.screen.other.UnofficialBuildScreen
 import com.maxrave.simpmusic.ui.screen.player.NowPlayingScreen
 import com.maxrave.simpmusic.ui.screen.player.NowPlayingScreenContent
+import com.maxrave.simpmusic.shiroikuma.skSideBorders
 import com.maxrave.simpmusic.ui.theme.AppTheme
 import com.maxrave.simpmusic.ui.theme.ForceDarkContent
 import com.maxrave.simpmusic.ui.theme.desktopPanelDark
@@ -752,7 +754,12 @@ fun App(
                                             } else {
                                                 Modifier
                                             },
-                                        ),
+                                        )
+                                        // shiroikuma fork: the content strip beside the navigation rail is
+                                        // a panel over black, and on a black theme it had no edges at all.
+                                        // Put here rather than on each screen so every destination gets
+                                        // them, and a screen added later cannot forget.
+                                        .skSideBorders(),
                                 ) {
                                     Box(
                                         Modifier
@@ -895,6 +902,7 @@ fun App(
                 if (sleepTimerState.isDone) {
                     Logger.w("MainActivity", "Sleep Timer Done: $sleepTimerState")
                     AlertDialog(
+                        modifier = Modifier.skDialogFrame(),
                         properties =
                             DialogProperties(
                                 dismissOnBackPress = false,
@@ -931,6 +939,7 @@ fun App(
                 if (shouldShowUpdateDialog) {
                     val response = updateData ?: return@Scaffold
                     AlertDialog(
+                        modifier = Modifier.skDialogFrame(),
                         properties =
                             DialogProperties(
                                 dismissOnBackPress = false,
@@ -1062,6 +1071,7 @@ fun App(
                         }
                     }
                     AlertDialog(
+                        modifier = Modifier.skDialogFrame(),
                         onDismissRequest = {
                             dismissPermissionDialog()
                         },
