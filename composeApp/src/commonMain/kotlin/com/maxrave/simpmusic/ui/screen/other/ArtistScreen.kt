@@ -87,6 +87,9 @@ import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.kyant.backdrop.highlight.Highlight
 import com.maxrave.simpmusic.shiroikuma.skOnPlayer
+import com.maxrave.simpmusic.shiroikuma.skTracedAction
+import com.maxrave.simpmusic.shiroikuma.LocalOngakuUi
+import com.maxrave.simpmusic.shiroikuma.ColorSlot
 import com.maxrave.common.Config
 import com.maxrave.domain.data.model.browse.album.Track
 import com.maxrave.domain.data.model.home.Content
@@ -264,16 +267,24 @@ fun ArtistScreen(
     // fades to the logo's colour instead of snapping when it does. A logo colour without WCAG's 3:1
     // contrast against the page also falls back to white: Ariana Grande's is near-black on a
     // near-black page, which hid all three buttons.
+    val skUiArtist = LocalOngakuUi.current
+    // shiroikuma fork: upstream takes the action-button accent from the artist's name-logo image,
+    // so the three circles came out in whatever colour that artwork happened to be. With our theme
+    // on they are traced in the house border colour like every other action in the fork.
     val artistAccent by animateColorAsState(
         targetValue =
-            artistLogo
+            if (skUiArtist.enabled) {
+                skUiArtist.c(ColorSlot.BORDER)
+            } else {
+                artistLogo
                 ?.bgColorHex
                 ?.hexToColorOrNull()
                 ?.takeIf {
                     val accent = it.luminance()
                     val page = mutedPaletteBg.luminance()
                     (maxOf(accent, page) + 0.05f) / (minOf(accent, page) + 0.05f) >= 3f
-                } ?: skOnPlayer(),
+                    } ?: Color.White // sk-stock-fallback
+            },
         animationSpec = tween(500),
         label = "artistAccent",
     )
