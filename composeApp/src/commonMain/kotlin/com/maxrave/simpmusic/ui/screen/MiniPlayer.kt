@@ -204,7 +204,7 @@ fun MiniPlayer(
         // With liquid glass the surface follows the theme (light = frosted white → black text);
         // without it, the card is a theme surface, so its foreground token.
         targetValue =
-            if (skUi.enabled) {
+            if (skUi.enabled && skUi.housePill) {
                 skUi.c(ColorSlot.TEXT)
             } else if (useGlassSurface) {
                 if (isDarkTheme) Color.White else Color.Black
@@ -290,10 +290,10 @@ fun MiniPlayer(
         // One shape for both the Card and the clip below. They must not diverge: the clip wraps
         // the Card's own background draw, so the larger radius wins and silently becomes the
         // visible one.
-        val miniPlayerShape = if (skUi.enabled) RoundedCornerShape(skUi.cornerRadiusDp.dp) else CircleShape
+        val miniPlayerShape = if (skUi.enabled && skUi.housePill) RoundedCornerShape(skUi.cornerRadiusDp.dp) else CircleShape
         // Without glass the card follows the theme, not the playing artwork.
         val cardColor =
-            if (skUi.enabled) {
+            if (skUi.enabled && skUi.housePill) {
                 skUi.c(ColorSlot.PLAYER_BG)
             } else if (isLiquidGlassEnabled == DataStoreManager.TRUE) {
                 Color.Transparent
@@ -306,7 +306,7 @@ fun MiniPlayer(
         Card(
             shape = miniPlayerShape,
             border =
-                if (skUi.enabled && skUi.borderWidthDp > 0) {
+                if (skUi.enabled && skUi.housePill && skUi.frames && skUi.borderWidthDp > 0) {
                     BorderStroke(skUi.borderWidthDp.dp, skUi.c(ColorSlot.BORDER))
                 } else {
                     null
