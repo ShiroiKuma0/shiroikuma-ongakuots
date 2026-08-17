@@ -52,6 +52,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import com.maxrave.simpmusic.expect.ui.DesktopMiniPlayerClearance
 import com.maxrave.simpmusic.expect.ui.VerticalScrollBar
 import com.maxrave.simpmusic.extension.titleMarquee
+import com.maxrave.simpmusic.shiroikuma.skOnPlayer
 import com.maxrave.simpmusic.ui.component.rememberHolderPainter
 import com.maxrave.simpmusic.expect.ui.toImageBitmap
 import androidx.compose.ui.layout.ContentScale
@@ -242,7 +243,7 @@ fun PodcastScreen(
                                             Text(
                                                 text = data.title,
                                                 style = typo().titleLarge,
-                                                color = Color.White,
+                                                color = skOnPlayer(),
                                                 maxLines = 2,
                                             )
                                             Column(
@@ -292,7 +293,7 @@ fun PodcastScreen(
                                                             Text(
                                                                 text = data.author.name,
                                                                 style = typo().labelSmall,
-                                                                color = Color.White,
+                                                                color = skOnPlayer(),
                                                             )
                                                         }
                                                     }
@@ -372,7 +373,7 @@ fun PodcastScreen(
                                                         data.listEpisode.size.toString(),
                                                         "",
                                                     ),
-                                                color = Color.White,
+                                                color = skOnPlayer(),
                                                 style = typo().bodyMedium,
                                                 modifier = Modifier.padding(vertical = 8.dp),
                                             )
