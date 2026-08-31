@@ -517,7 +517,7 @@ fun ArtistScreen(
                                                     Text(
                                                         text = state.data.title ?: stringResource(Res.string.unknown),
                                                         style = typo().titleLarge,
-                                                        color = Color.White,
+                                                        color = skOnPlayer(),
                                                         maxLines = 2,
                                                         textAlign = TextAlign.Center,
                                                         modifier = Modifier.graphicsLayer { alpha = 1f - logoAlpha },
@@ -765,7 +765,7 @@ fun ArtistScreen(
                                         Icon(
                                             imageVector = SimpIcons.ArrowBackIosNew,
                                             contentDescription = "Back",
-                                            tint = Color.White,
+                                            tint = skOnPlayer(),
                                             modifier = Modifier.size(20.dp),
                                         )
                                     }
