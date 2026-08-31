@@ -56,6 +56,7 @@ import androidx.compose.ui.unit.Dp
 import com.maxrave.simpmusic.expect.ui.DesktopMiniPlayerClearance
 import com.maxrave.simpmusic.expect.ui.VerticalScrollBar
 import com.maxrave.simpmusic.extension.LeftToRight
+import com.maxrave.simpmusic.shiroikuma.skOnPlayer
 import com.maxrave.simpmusic.ui.icon.ArrowForwardIos
 import com.maxrave.simpmusic.ui.theme.ArtworkShape
 import simpmusic.composeapp.generated.resources.analytics_avg_per_day
@@ -103,6 +104,9 @@ import com.maxrave.simpmusic.extension.getScreenSizeInfo
 import com.maxrave.simpmusic.extension.getStringBlocking
 import com.maxrave.simpmusic.extension.smoothScrimBrush
 import com.maxrave.simpmusic.extension.rememberPaletteColor
+import com.maxrave.simpmusic.extension.immersiveBackgroundOf
+import com.maxrave.simpmusic.shiroikuma.ColorSlot
+import com.maxrave.simpmusic.shiroikuma.LocalOngakuUi
 import com.maxrave.simpmusic.ui.component.AddToPlaylistModalBottomSheet
 import com.maxrave.simpmusic.ui.component.CenterLoadingBox
 import com.maxrave.simpmusic.ui.component.EndOfPage
@@ -321,7 +325,7 @@ fun AnalyticsScreen(
     // The glass buttons refract whatever the list has drawn, so the LIST is the backdrop source
     // and the buttons are its SIBLINGS. Nesting them inside the source is the render-feedback
     // loop that kills the RuntimeShader — see the note in AlbumScreen.
-    val headerBackdrop = rememberBackdrop(Color.Black)
+    val headerBackdrop = rememberBackdrop(skFlatPage ?: Color.Black)
 
     BoxWithConstraints(
         modifier =
@@ -499,7 +503,7 @@ fun AnalyticsScreen(
                 },
                 onOpenActions = { showSelectionSheet = true },
                 modifier = Modifier.align(Alignment.TopCenter),
-                containerColor = Color.Black,
+                containerColor = skFlatPage ?: Color.Black,
             )
         }
 
@@ -620,11 +624,11 @@ private fun DayRangePill(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            Text(text = label, style = typo().labelSmall, color = Color.White, maxLines = 1)
+            Text(text = label, style = typo().labelSmall, color = skOnPlayer(), maxLines = 1)
             Icon(
                 imageVector = SimpIcons.KeyboardArrowDown,
                 contentDescription = null,
-                tint = Color.White,
+                tint = skOnPlayer(),
                 modifier = Modifier.size(18.dp),
             )
         }
@@ -879,7 +883,7 @@ private fun LandscapeHeader(
                 Text(
                     text = stringResource(Res.string.top_song),
                     style = typo().titleLarge,
-                    color = Color.White,
+                    color = skOnPlayer(),
                     maxLines = 1,
                 )
                 Spacer(Modifier.height(6.dp))
@@ -994,7 +998,7 @@ private fun StepArrow(
         Icon(
             imageVector = icon,
             contentDescription = null,
-            tint = if (enabled) Color.White else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f),
+            tint = if (enabled) skOnPlayer() else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f),
             modifier = Modifier.size(16.dp),
         )
     }
@@ -1020,7 +1024,7 @@ private fun HeadlineCount(
         horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text("${stats.plays}", style = typo().titleLarge, color = Color.White, maxLines = 1)
+            Text("${stats.plays}", style = typo().titleLarge, color = skOnPlayer(), maxLines = 1)
             Text(stringResource(Res.string.songs_played), style = typo().bodyMedium, maxLines = 1)
         }
         if (delta != null) {
@@ -1112,7 +1116,7 @@ private fun QuickFactsSection(
                                 verticalAlignment = Alignment.Bottom,
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                             ) {
-                                Text(value, style = typo().labelMedium, color = Color.White, maxLines = 2)
+                                Text(value, style = typo().labelMedium, color = skOnPlayer(), maxLines = 2)
                                 if (delta != null) {
                                     Text(
                                         text = if (delta >= 0) "+$delta%" else "$delta%",
@@ -1464,7 +1468,7 @@ private fun TopTracksSection(
                         Text(
                             text = "${pair.first.playCount} ${stringResource(Res.string.lower_plays)}",
                             style = typo().bodySmall,
-                            color = Color.White,
+                            color = skOnPlayer(),
                             maxLines = 1,
                         )
                         Text(
