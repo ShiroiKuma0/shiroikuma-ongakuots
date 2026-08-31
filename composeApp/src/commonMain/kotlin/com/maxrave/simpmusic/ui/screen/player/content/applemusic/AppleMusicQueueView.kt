@@ -54,6 +54,7 @@ import com.maxrave.domain.data.model.mediaService.QueueSource
 import com.maxrave.domain.manager.DataStoreManager
 import com.maxrave.domain.mediaservice.handler.MediaPlayerHandler
 import com.maxrave.domain.mediaservice.handler.RepeatState
+import com.maxrave.simpmusic.shiroikuma.skOnPlayer
 import com.maxrave.simpmusic.expect.ui.DeviceVolumeController
 import com.maxrave.simpmusic.extension.LeftToRight
 import com.maxrave.simpmusic.ui.component.queue.QUEUE_SWAP
@@ -234,7 +235,7 @@ private fun AppleMusicQueuePill(
     enabled: Boolean = true,
 ) {
     val container by animateColorAsState(if (active) activeContainer else AppleMusicPillInactive, tween(QUEUE_SWAP))
-    val content by animateColorAsState(if (active) activeContent else Color.White, tween(QUEUE_SWAP))
+    val content by animateColorAsState(if (active) activeContent else skOnPlayer(), tween(QUEUE_SWAP))
     Box(
         modifier = modifier
             .then(if (enabled) Modifier.appleMusicPressInflate(pressedScale = 1.08f) else Modifier)

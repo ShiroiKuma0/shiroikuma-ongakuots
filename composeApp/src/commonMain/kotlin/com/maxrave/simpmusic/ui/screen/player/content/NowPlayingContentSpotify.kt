@@ -123,6 +123,12 @@ import coil3.request.crossfade
 import com.kmpalette.rememberPaletteState
 import com.maxrave.common.Config.MAIN_PLAYER
 import com.maxrave.domain.mediaservice.handler.RepeatState
+import com.maxrave.simpmusic.shiroikuma.skPlayerBackdrop
+import com.maxrave.simpmusic.shiroikuma.skSurface
+import com.maxrave.simpmusic.shiroikuma.skProgressTrack
+import com.maxrave.simpmusic.shiroikuma.skProgress
+import com.maxrave.simpmusic.shiroikuma.skTranslatedLyric
+import com.maxrave.simpmusic.shiroikuma.skOnPlayer
 import com.maxrave.simpmusic.Platform
 import com.maxrave.simpmusic.expect.ui.MediaPlayerView
 import com.maxrave.simpmusic.expect.ui.MediaPlayerViewWithSubtitle
@@ -336,7 +342,7 @@ fun NowPlayingContentSpotify(
                                 )
                             }
                     } else {
-                        Modifier.background(Color.Black)
+                        Modifier.background(skPlayerBackdrop(Color.Black))
                     },
                 ),
         ) {
@@ -371,9 +377,13 @@ fun NowPlayingContentSpotify(
                         // (onSuccess), so we use the SAME bitmap that's painted on screen —
                         // matches the outer Column's palette extraction characteristics.
                         val pagePaletteState = rememberPaletteState()
+                        // shiroikuma fork: the page gradient starts on the player backdrop slot rather
+                        // than raw black, so a PLAYER_BG that is not black does not flash black first.
+                        // Read out here — remember{} is not composable scope.
+                        val pageBackdrop = skPlayerBackdrop(Color.Black)
                         val pageStartColor =
                             remember(pageTrack?.videoId) {
-                                Animatable(Color.Black)
+                                Animatable(pageBackdrop)
                             }
                         LaunchedEffect(pagePaletteState, pageTrack?.videoId) {
                             snapshotFlow { pagePaletteState.palette }
@@ -772,7 +782,7 @@ fun NowPlayingContentSpotify(
                                                                                     SimpIcons.Subtitles
                                                                                 },
                                                                             contentDescription = "",
-                                                                            tint = Color.White,
+                                                                            tint = skOnPlayer(),
                                                                         )
                                                                     }
                                                                 }
@@ -889,12 +899,12 @@ fun NowPlayingContentSpotify(
                                         if (state.screenData.isRadioQueue) Res.string.radio_mix_upper else Res.string.now_playing_upper,
                                     ),
                                 style = typo().bodyMedium,
-                                color = Color.White,
+                                color = skOnPlayer(),
                             )
                             Text(
                                 text = state.screenData.playlistName,
                                 style = typo().labelMedium,
-                                color = Color.White,
+                                color = skOnPlayer(),
                                 textAlign = TextAlign.Center,
                                 maxLines = 1,
                                 modifier =
@@ -915,7 +925,7 @@ fun NowPlayingContentSpotify(
                             Icon(
                                 imageVector = state.dismissIcon,
                                 contentDescription = "",
-                                tint = Color.White,
+                                tint = skOnPlayer(),
                             )
                         }
                     },
@@ -926,7 +936,7 @@ fun NowPlayingContentSpotify(
                             Icon(
                                 imageVector = SimpIcons.MoreVert,
                                 contentDescription = "",
-                                tint = Color.White,
+                                tint = skOnPlayer(),
                             )
                         }
                     },
@@ -1014,7 +1024,7 @@ fun NowPlayingContentSpotify(
                                     LyricText(
                                         text = lineText,
                                         style = typo().labelSmall,
-                                        color = Color.White,
+                                        color = skOnPlayer(),
                                         maxLines = 1,
                                         modifier =
                                             Modifier
@@ -1088,7 +1098,7 @@ fun NowPlayingContentSpotify(
                                                         actions.onShowInfo()
                                                     },
                                                 ) {
-                                                    Icon(imageVector = SimpIcons.Info, tint = Color.White, contentDescription = "")
+                                                    Icon(imageVector = SimpIcons.Info, tint = skOnPlayer(), contentDescription = "")
                                                 }
                                                 // Where the sound goes: the phone's own outputs and the Cast
                                                 // receivers in one sheet, the same one the Apple Music style opens.
@@ -1106,7 +1116,7 @@ fun NowPlayingContentSpotify(
                                                     ) {
                                                         Icon(
                                                             imageVector = SimpIcons.Headphones,
-                                                            tint = if (state.castState.isRemote) Color.Cyan else Color.White,
+                                                            tint = if (state.castState.isRemote) Color.Cyan else skOnPlayer(),
                                                             contentDescription = stringResource(Res.string.audio_output),
                                                         )
                                                     }
@@ -1168,7 +1178,7 @@ fun NowPlayingContentSpotify(
                                                 ) {
                                                     Icon(
                                                         imageVector = SimpIcons.PlaylistAdd,
-                                                        tint = Color.White,
+                                                        tint = skOnPlayer(),
                                                         contentDescription = "Add to Playlist",
                                                     )
                                                 }
@@ -1187,7 +1197,7 @@ fun NowPlayingContentSpotify(
                                                     ) {
                                                         Icon(
                                                             imageVector = SimpIcons.QueueMusic,
-                                                            tint = Color.White,
+                                                            tint = skOnPlayer(),
                                                             contentDescription = "",
                                                         )
                                                     }
@@ -1271,7 +1281,7 @@ fun NowPlayingContentSpotify(
                                                                     ).focusable(),
                                                             text = lineText,
                                                             style = typo().bodyMedium,
-                                                            color = Color.White,
+                                                            color = skOnPlayer(),
                                                             maxLines = 1,
                                                         )
                                                         val translatedLineText =
@@ -1296,7 +1306,7 @@ fun NowPlayingContentSpotify(
                                                                 text = translatedLineText,
                                                                 alignmentText = lineText,
                                                                 style = typo().bodyMedium,
-                                                                color = Color.Yellow,
+                                                                color = skTranslatedLyric(),
                                                                 maxLines = 1,
                                                             )
                                                         }
@@ -1337,7 +1347,7 @@ fun NowPlayingContentSpotify(
                                         Text(
                                             text = stringResource(Res.string.lyrics),
                                             style = typo().labelMedium,
-                                            color = Color.White,
+                                            color = skOnPlayer(),
                                         )
                                         if (state.screenData.lyricsData?.translatedLyrics?.second == LyricsProvider.AI) {
                                             Spacer(modifier = Modifier.width(8.dp))
@@ -1358,7 +1368,7 @@ fun NowPlayingContentSpotify(
                                                     Icon(
                                                         imageVector = SimpIcons.ThumbsUpDown,
                                                         contentDescription = stringResource(Res.string.rate_lyrics),
-                                                        tint = Color.White,
+                                                        tint = skOnPlayer(),
                                                         modifier = Modifier.size(16.dp),
                                                     )
                                                 }
@@ -1388,7 +1398,7 @@ fun NowPlayingContentSpotify(
                                                     Icon(
                                                         imageVector = SimpIcons.Share,
                                                         contentDescription = stringResource(Res.string.share_lyrics),
-                                                        tint = Color.White,
+                                                        tint = skOnPlayer(),
                                                         modifier = Modifier.size(16.dp),
                                                     )
                                                 }
@@ -1406,7 +1416,7 @@ fun NowPlayingContentSpotify(
                                                         .height(20.dp)
                                                         .wrapContentWidth(),
                                             ) {
-                                                Text(text = stringResource(Res.string.show), color = Color.White)
+                                                Text(text = stringResource(Res.string.show), color = skOnPlayer())
                                             }
                                         }
                                     }
@@ -1519,7 +1529,7 @@ fun NowPlayingContentSpotify(
                                 shape = RoundedCornerShape(8.dp),
                                 colors =
                                     CardDefaults.elevatedCardColors().copy(
-                                        containerColor = Color(0xFF212121),
+                                        containerColor = skSurface(Color(0xFF212121)),
                                     ),
                             ) {
                                 Column(modifier = Modifier.fillMaxWidth()) {
@@ -1569,7 +1579,7 @@ fun NowPlayingContentSpotify(
                                         Text(
                                             text = stringResource(Res.string.artists),
                                             style = typo().labelMedium,
-                                            color = Color.White,
+                                            color = skOnPlayer(),
                                             modifier =
                                                 Modifier
                                                     .align(Alignment.TopStart)
@@ -1585,13 +1595,13 @@ fun NowPlayingContentSpotify(
                                         Text(
                                             text = state.screenData.songInfoData?.author ?: "",
                                             style = typo().titleMedium,
-                                            color = Color.White,
+                                            color = skOnPlayer(),
                                         )
                                         Spacer(modifier = Modifier.height(4.dp))
                                         Text(
                                             text = state.screenData.songInfoData?.subscribers ?: "",
                                             style = typo().bodySmall,
-                                            color = Color.White.copy(alpha = 0.7f),
+                                            color = skOnPlayer().copy(alpha = 0.7f),
                                         )
                                     }
                                 }
@@ -1616,7 +1626,7 @@ fun NowPlayingContentSpotify(
                                     Text(
                                         text = stringResource(Res.string.published_at, state.screenData.songInfoData?.uploadDate ?: ""),
                                         style = typo().labelSmall,
-                                        color = Color.White,
+                                        color = skOnPlayer(),
                                     )
                                     Spacer(modifier = Modifier.height(10.dp))
                                     Text(
@@ -1626,7 +1636,7 @@ fun NowPlayingContentSpotify(
                                                 com.maxrave.simpmusic.extension.formatGroupedNumber(state.screenData.songInfoData?.viewCount),
                                             ),
                                         style = typo().labelMedium,
-                                        color = Color.White,
+                                        color = skOnPlayer(),
                                     )
                                     Spacer(modifier = Modifier.height(10.dp))
                                     Text(
@@ -1642,7 +1652,7 @@ fun NowPlayingContentSpotify(
                                     Text(
                                         text = stringResource(Res.string.description),
                                         style = typo().labelSmall,
-                                        color = Color.White,
+                                        color = skOnPlayer(),
                                     )
                                     Spacer(modifier = Modifier.height(10.dp))
                                     DescriptionView(
@@ -1726,7 +1736,7 @@ fun NowPlayingContentSpotify(
                                 Text(
                                     text = state.screenData.nowPlayingTitle,
                                     style = typo().bodyMedium,
-                                    color = Color.White,
+                                    color = skOnPlayer(),
                                     maxLines = 1,
                                     modifier =
                                         Modifier
@@ -1786,7 +1796,7 @@ fun NowPlayingContentSpotify(
                                 Box(modifier = Modifier.size(48.dp), contentAlignment = Alignment.Center) {
                                     CircularProgressIndicator(
                                         modifier = Modifier.size(18.dp),
-                                        color = Color.LightGray,
+                                        color = skProgress(Color.LightGray),
                                         strokeWidth = 3.dp,
                                     )
                                 }
@@ -1813,8 +1823,8 @@ fun NowPlayingContentSpotify(
                                         color = Color.Transparent,
                                         shape = RoundedCornerShape(4.dp),
                                     ),
-                            color = Color.White,
-                            trackColor = Color.Gray.copy(alpha = 0.4f),
+                            color = skOnPlayer(),
+                            trackColor = skProgressTrack(Color.Gray.copy(alpha = 0.4f)),
                             strokeCap = StrokeCap.Round,
                             drawStopIndicator = {},
                         )
@@ -1895,7 +1905,7 @@ internal fun NowPlayingTrackInfoRow(
                 text = state.screenData.nowPlayingTitle,
                 style = typo().titleMedium,
                 maxLines = 1,
-                color = Color.White,
+                color = skOnPlayer(),
                 modifier =
                     Modifier
                         .fillMaxWidth()
@@ -1958,7 +1968,7 @@ internal fun NowPlayingTrackInfoRow(
                     actions.onAddToYouTubeLiked()
                 },
             ) {
-                YouTubeLikedGlyph(liked = state.likeStatus, pending = state.youTubeLikePending, videoId = state.videoId, tint = Color.White)
+                YouTubeLikedGlyph(liked = state.likeStatus, pending = state.youTubeLikePending, videoId = state.videoId, tint = skOnPlayer())
             }
         }
         Spacer(modifier = Modifier.size(12.dp))
