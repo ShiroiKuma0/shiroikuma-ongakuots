@@ -703,6 +703,16 @@ fun Palette?.toImmersiveBackground(): Color {
     // sleeve gives a grey-blue page. With our theme on the page is flat black, like everywhere else.
     val sk = LocalOngakuUi.current
     if (sk.enabled && sk.flatPageBackground) return sk.c(ColorSlot.BG)
+    return immersiveBackgroundOf()
+}
+
+/**
+ * The stock derivation on its own, with no fork override and no composable context — for callers
+ * that run outside composition, such as inside a `LaunchedEffect`. Anything reachable from a
+ * composable should call [toImmersiveBackground] instead, which applies the fork's flat page
+ * background; a caller using this one must resolve that itself, in composable scope.
+ */
+fun Palette?.immersiveBackgroundOf(): Color {
     val p = this ?: return Color.Black
     val rgb =
         p.getDominantColor(0).takeIf { it != 0 }
@@ -730,10 +740,17 @@ fun Palette?.toImmersiveBackground(): Color {
 fun rememberPaletteColor(
     palette: Palette?,
     fallback: Color = Color.Black,
-    pick: (Palette) -> Color = { it.toImmersiveBackground() },
+    pick: ((Palette) -> Color)? = null,
 ): Color {
+    // shiroikuma fork: with no [pick] this is a page background, and with our theme on a page is
+    // flat — the same decision [toImmersiveBackground] makes, taken here because the default pick
+    // runs inside a LaunchedEffect, which is not composable scope. A caller that passes its own
+    // [pick] wants an accent off the artwork, not a page colour, and is left alone.
+    val sk = LocalOngakuUi.current
+    if (pick == null && sk.enabled && sk.flatPageBackground) return sk.c(ColorSlot.BG)
+    val resolve = pick ?: { it.immersiveBackgroundOf() }
     var held by rememberSaveable { mutableStateOf<Int?>(null) }
-    LaunchedEffect(palette) { palette?.let { held = pick(it).toArgb() } }
+    LaunchedEffect(palette) { palette?.let { held = resolve(it).toArgb() } }
     return animateColorAsState(held?.let { Color(it) } ?: fallback, tween(500), label = "paletteColor").value
 }
 

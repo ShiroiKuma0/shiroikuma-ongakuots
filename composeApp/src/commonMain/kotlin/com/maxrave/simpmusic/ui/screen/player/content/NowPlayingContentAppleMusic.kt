@@ -73,6 +73,9 @@ import com.kyant.backdrop.highlight.Highlight
 import com.maxrave.common.Config.MAIN_PLAYER
 import com.maxrave.domain.mediaservice.handler.MediaPlayerHandler
 import com.maxrave.domain.mediaservice.handler.RepeatState
+import com.maxrave.simpmusic.shiroikuma.skPlayerBackdrop
+import com.maxrave.simpmusic.shiroikuma.skTracedAction
+import com.maxrave.simpmusic.shiroikuma.skOnPlayer
 import com.maxrave.simpmusic.Platform
 import com.maxrave.simpmusic.expect.ui.DeviceVolumeController
 import com.maxrave.simpmusic.expect.ui.MediaPlayerView
@@ -212,9 +215,9 @@ fun NowPlayingContentAppleMusic(
     // Backdrop source for the Desktop dismiss button below. The glass layers MUST be a sibling of
     // the button, never its parent: nesting the button inside the source is the render-feedback
     // loop that crashes the RuntimeShader.
-    val panelBackdrop = rememberBackdrop(Color.Black)
+    val panelBackdrop = rememberBackdrop(skPlayerBackdrop(Color.Black))
 
-    Box(modifier = Modifier.fillMaxSize().background(Color.Black)) {
+    Box(modifier = Modifier.fillMaxSize().background(skPlayerBackdrop(Color.Black))) {
         Box(modifier = Modifier.matchParentSize().layerBackdrop(panelBackdrop)) {
             // MAIN covers this with its own mesh, so the animated background turns only on LYRICS and QUEUE.
             AppleMusicArtworkBackdrop(state = state, actions = actions, seedColor = seedColor, animate = viewState != AppleMusicView.MAIN)
@@ -320,7 +323,7 @@ fun NowPlayingContentAppleMusic(
                         Modifier
                             .size(width = 36.dp, height = 5.dp)
                             .clip(RoundedCornerShape(50))
-                            .background(Color.White.copy(alpha = 0.35f)),
+                            .skTracedAction(RoundedCornerShape(50), skOnPlayer().copy(alpha = 0.35f)),
                 )
             }
         }
@@ -1144,7 +1147,7 @@ private fun AppleMusicArtworkPage(
                                                     Icon(
                                                         imageVector = SimpIcons.Forward5,
                                                         contentDescription = "",
-                                                        tint = Color.White,
+                                                        tint = skOnPlayer(),
                                                         modifier = Modifier.size(36.dp).alpha(0.8f),
                                                     )
                                                 }
@@ -1158,7 +1161,7 @@ private fun AppleMusicArtworkPage(
                                                 Icon(
                                                     imageVector = if (showSubtitle) SimpIcons.SubtitlesOff else SimpIcons.Subtitles,
                                                     contentDescription = "",
-                                                    tint = Color.White,
+                                                    tint = skOnPlayer(),
                                                 )
                                             }
                                         }

@@ -78,6 +78,8 @@ import coil3.request.crossfade
 import com.maxrave.domain.mediaservice.handler.ControlState
 import com.maxrave.domain.mediaservice.handler.RepeatState
 import com.maxrave.domain.repository.ListenTogetherRepository
+import com.maxrave.simpmusic.shiroikuma.skTracedAction
+import com.maxrave.simpmusic.shiroikuma.skOnPlayer
 import com.maxrave.simpmusic.Platform
 import com.maxrave.simpmusic.expect.ui.DeviceVolumeController
 import com.maxrave.simpmusic.extension.LeftToRight
@@ -145,13 +147,25 @@ internal fun appleMusicGradientColorAt(
     }
 }
 
-internal val AppleMusicTextSecondary = Color.White.copy(alpha = 0.72f)
+// shiroikuma fork: these were module-level `val`s holding raw white — the same shape as the
+// lyrics' module-level dim greys, and just as unreachable by any colour scheme. They are composable
+// property getters now, so every existing call site is unchanged while the colour follows our TEXT
+// slot; with the fork theme off skOnPlayer() returns the stock white, so stock renders unchanged.
+internal val AppleMusicTextSecondary: Color
+    @Composable get() = skOnPlayer().copy(alpha = 0.72f)
 
 // Artist, times and captions.
-internal val AppleMusicSecondaryText = Color.White.copy(alpha = 0.55f)
-internal val AppleMusicPillInactive = Color.White.copy(alpha = 0.24f)
-internal val AppleMusicTrackInactive = Color.White.copy(alpha = 0.26f)
-internal val AppleMusicTrackActive = Color.White.copy(alpha = 0.92f)
+internal val AppleMusicSecondaryText: Color
+    @Composable get() = skOnPlayer().copy(alpha = 0.55f)
+
+internal val AppleMusicPillInactive: Color
+    @Composable get() = skOnPlayer().copy(alpha = 0.24f)
+
+internal val AppleMusicTrackInactive: Color
+    @Composable get() = skOnPlayer().copy(alpha = 0.26f)
+
+internal val AppleMusicTrackActive: Color
+    @Composable get() = skOnPlayer().copy(alpha = 0.92f)
 
 @Immutable
 internal data class AppleMusicTypography(
@@ -197,7 +211,7 @@ internal fun rememberAppleMusicTypography(): AppleMusicTypography {
         queueSectionSubtitle = t.bodySmall.copy(color = AppleMusicSecondaryText),
         times = t.bodyMedium.copy(color = AppleMusicSecondaryText),
         footer = t.bodySmall.copy(color = AppleMusicSecondaryText),
-        idleLyric = t.bodyMedium.copy(color = Color.White),
+        idleLyric = t.bodyMedium.copy(color = skOnPlayer()),
         idleTranslated = t.bodyMedium.copy(color = Color.Yellow),
         // The line over the progress bar is the inline lyric line Classic and M3E draw under their
         // artwork: labelSmall in white, the same role and colour.
@@ -325,7 +339,7 @@ internal fun AppleMusicGlyphButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     size: Dp = 24.dp,
-    tint: Color = Color.White,
+    tint: Color = skOnPlayer(),
 ) {
     IconButton(
         onClick = onClick,
@@ -363,7 +377,7 @@ internal fun AppleMusicHeaderActions(
                         .clickable { actions.onAddToYouTubeLiked() },
                 contentAlignment = Alignment.Center,
             ) {
-                YouTubeLikedGlyph(liked = state.likeStatus, pending = state.youTubeLikePending, videoId = state.videoId, tint = Color.White)
+                YouTubeLikedGlyph(liked = state.likeStatus, pending = state.youTubeLikePending, videoId = state.videoId, tint = skOnPlayer())
             }
         }
         val likeBurst = rememberHeartBurstState()
@@ -385,7 +399,7 @@ internal fun AppleMusicHeaderActions(
                 Icon(
                     imageVector = if (liked) SimpIcons.Star else SimpIcons.StarBorder,
                     contentDescription = "",
-                    tint = Color.White,
+                    tint = skOnPlayer(),
                     modifier = Modifier.size(24.dp),
                 )
             }
@@ -670,7 +684,8 @@ internal fun AppleMusicTimesRow(
 }
 
 // The quality line sits a step below the times either side of it.
-private val AppleMusicQualityLabel = Color.White.copy(alpha = 0.45f)
+private val AppleMusicQualityLabel: Color
+    @Composable get() = skOnPlayer().copy(alpha = 0.45f)
 
 /** FastRewind(44dp) → Previous, Play/Pause(62dp, plain white — no container disc), FastForward(44dp) → Next. */
 @Composable
@@ -710,7 +725,7 @@ internal fun AppleMusicTransportRow(
             Icon(
                 imageVector = SimpIcons.FastRewind,
                 contentDescription = "",
-                tint = Color.White.copy(alpha = if (controllerState.isPreviousAvailable) 1f else 0.4f),
+                tint = skOnPlayer().copy(alpha = if (controllerState.isPreviousAvailable) 1f else 0.4f),
                 modifier = Modifier.size(46.dp),
             )
         }
@@ -730,7 +745,7 @@ internal fun AppleMusicTransportRow(
                 Icon(
                     imageVector = if (isPlaying) SimpIcons.Pause else SimpIcons.PlayArrow,
                     contentDescription = "",
-                    tint = Color.White,
+                    tint = skOnPlayer(),
                     modifier = Modifier.size(66.dp),
                 )
             }
@@ -742,7 +757,7 @@ internal fun AppleMusicTransportRow(
             Icon(
                 imageVector = SimpIcons.FastForward,
                 contentDescription = "",
-                tint = Color.White.copy(alpha = if (controllerState.isNextAvailable) 1f else 0.4f),
+                tint = skOnPlayer().copy(alpha = if (controllerState.isNextAvailable) 1f else 0.4f),
                 modifier = Modifier.size(46.dp),
             )
         }
@@ -815,9 +830,9 @@ internal fun AppleMusicDockButton(
             contentDescription = "",
             tint =
                 when {
-                    !enabled -> Color.White.copy(alpha = 0.4f)
+                    !enabled -> skOnPlayer().copy(alpha = 0.4f)
                     active -> activeContentColor
-                    else -> Color.White.copy(alpha = 0.85f)
+                    else -> skOnPlayer().copy(alpha = 0.85f)
                 },
             modifier = Modifier.size(22.dp),
         )
