@@ -85,6 +85,10 @@ import com.maxrave.simpmusic.extension.animateScrollAndCentralizeItem
 import com.maxrave.simpmusic.extension.getScreenSizeInfo
 import com.maxrave.simpmusic.shiroikuma.ColorSlot
 import com.maxrave.simpmusic.shiroikuma.LocalOngakuUi
+import com.maxrave.simpmusic.shiroikuma.skOnPlayer
+import com.maxrave.simpmusic.shiroikuma.skProgress
+import com.maxrave.simpmusic.shiroikuma.skProgressTrack
+import com.maxrave.simpmusic.shiroikuma.skTranslatedLyric
 import com.maxrave.simpmusic.shiroikuma.skLyricsBackground
 import com.maxrave.simpmusic.extension.parseRichSyncWords
 import com.maxrave.simpmusic.ui.theme.typo
@@ -255,6 +259,23 @@ private fun dimRichPending(): Color {
 private fun lyricCurrent(): Color {
     val ui = LocalOngakuUi.current
     return if (ui.enabled) ui.c(ColorSlot.LYRIC_ACTIVE) else Color.White
+}
+
+/**
+ * The romanization guide, which sits between the original and its translation in meaning and so
+ * does the same visually: it follows whichever of those two the line is currently in, dimmed. Two
+ * values because the sung line lifts everything on it.
+ */
+@Composable
+private fun romanizedCurrent(): Color {
+    val ui = LocalOngakuUi.current
+    return if (ui.enabled) ui.c(ColorSlot.LYRIC_ACTIVE).copy(alpha = 0.7f) else DimRomanizedCurrentColor
+}
+
+@Composable
+private fun romanizedDim(): Color {
+    val ui = LocalOngakuUi.current
+    return if (ui.enabled) ui.c(ColorSlot.TEXT).copy(alpha = 0.55f) else DimRomanizedColor
 }
 
 /**
@@ -908,7 +929,7 @@ fun LyricsLineItem(
                     // Neither the original's white nor the translation's yellow: a reading is a
                     // third KIND of thing, and giving it the translation's colour would read as
                     // two translations stacked.
-                    color = if (bold && isCurrent) DimRomanizedCurrentColor else DimRomanizedColor,
+                    color = if (bold && isCurrent) romanizedCurrent() else romanizedDim(),
                 )
             }
             if (translatedWords != null) {
@@ -917,7 +938,7 @@ fun LyricsLineItem(
                     alignmentText = originalWords,
                     modifier = Modifier.fillMaxWidth(),
                     style = typo().bodyMedium,
-                    color = if (bold && isCurrent) Color.Yellow else dimTranslated(),
+                    color = if (bold && isCurrent) skTranslatedLyric() else dimTranslated(),
                 )
             }
             Spacer(modifier = Modifier.height(12.dp))
@@ -1070,7 +1091,7 @@ fun RichSyncLyricsLineItem(
                 alignmentText = originalWords,
                 modifier = Modifier.fillMaxWidth(),
                 style = translatedStyleOverride ?: typo().bodyMedium,
-                color = if (isCurrent) DimRomanizedCurrentColor else DimRomanizedColor,
+                color = if (isCurrent) romanizedCurrent() else romanizedDim(),
             )
         }
 
@@ -1081,7 +1102,7 @@ fun RichSyncLyricsLineItem(
                 alignmentText = originalWords,
                 modifier = Modifier.fillMaxWidth(),
                 style = translatedStyleOverride ?: typo().bodyMedium,
-                color = translatedColorOverride ?: if (isCurrent) Color.Yellow else dimTranslated(),
+                color = translatedColorOverride ?: if (isCurrent) skTranslatedLyric() else dimTranslated(),
             )
         }
 
@@ -1306,7 +1327,10 @@ private fun AnimatedWord(
                             animationSpec = tween(CHAR_RISE_MS, easing = FastOutSlowInEasing),
                             label = "charRise",
                         )
-                        val restingColor = pendingColorOverride ?: DimRichPendingColor
+                        val restingColor = pendingColorOverride ?: dimRichPending()
+                        // The swept/sung characters. Hoisted out of the `when` below so the composable
+                        // call is unconditional.
+                        val sungColor = lyricCurrent()
                         Box(
                             modifier =
                                 Modifier.graphicsLayer {
@@ -1435,10 +1459,10 @@ fun FullscreenLyricsSheet(
         onDismissRequest = {
             onDismiss()
         },
-        containerColor = Color.Black,
+        containerColor = color,
         contentColor = Color.Transparent,
         dragHandle = {},
-        scrimColor = Color.Black.copy(alpha = .5f),
+        scrimColor = color.copy(alpha = .5f),
         sheetMaxWidth = if (isLandscape) Dp.Unspecified else BottomSheetDefaults.SheetMaxWidth,
         sheetState = sheetState,
         modifier =
