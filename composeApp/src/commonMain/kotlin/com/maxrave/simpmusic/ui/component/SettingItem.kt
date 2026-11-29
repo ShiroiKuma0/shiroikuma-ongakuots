@@ -19,6 +19,8 @@
 
 package com.maxrave.simpmusic.ui.component
 
+import com.maxrave.simpmusic.shiroikuma.skHeading
+import com.maxrave.simpmusic.shiroikuma.m3.Switch
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -33,7 +35,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -53,6 +54,10 @@ import androidx.compose.ui.text.toUpperCase
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.maxrave.common.searchKey
+import com.maxrave.simpmusic.shiroikuma.LocalOngakuUi
+import com.maxrave.simpmusic.shiroikuma.SkSettingRow
+import com.maxrave.simpmusic.shiroikuma.skGroupFrame
+import com.maxrave.simpmusic.shiroikuma.skGroupGround
 import com.maxrave.simpmusic.Platform
 import com.maxrave.simpmusic.extension.greyScale
 import com.maxrave.simpmusic.getPlatform
@@ -76,6 +81,11 @@ fun SettingItem(
     // While Settings is searched, a row that answers nothing typed is not drawn at all; a group left
     // with no rows then folds itself away (SettingGroup).
     if (!settingShown(title, subtitle)) return
+    // shiroikuma fork: with the fork's theme on, the row is drawn in the family look.
+    if (LocalOngakuUi.current.enabled) {
+        SkSettingRow(title, subtitle, isEnable, onClick, switch, otherView)
+        return
+    }
     // isEnable only greys the row out; it deliberately writes nothing.
     //
     // There used to be an onDisable callback fired from a LaunchedEffect(isEnable) here, to clear a
@@ -206,6 +216,8 @@ fun SettingGroup(
                             text = title.toUpperCase(Locale.current),
                             // The headers' size from before the groups; only the weight drops, so they step back.
                             style = typo().labelMedium.copy(fontWeight = FontWeight.Normal),
+                            // shiroikuma fork: a group's heading has a colour role of its own.
+                            color = skHeading(),
                             modifier = Modifier.padding(start = SettingRowPaddingHorizontal, end = SettingRowPaddingHorizontal, bottom = 8.dp),
                         )
                     },
@@ -216,6 +228,7 @@ fun SettingGroup(
                                     .fillMaxWidth()
                                     .clip(SettingGroupShape)
                                     .background(settingGroupBackground())
+                                    .skGroupFrame(SettingGroupShape)
                                     .drawWithContent {
                                         // The first row's hairline would sit on the card's own edge, so that strip is
                                         // left undrawn. Clipped rather than painted over: the card is translucent.
@@ -278,7 +291,7 @@ private fun settingGroupColor(): Color =
 
 /** The group card's fill, translucent over the page; the settings search field wears it too. */
 @Composable
-internal fun settingGroupBackground(): Color = settingGroupColor().copy(alpha = 0.5f)
+internal fun settingGroupBackground(): Color = skGroupGround(settingGroupColor().copy(alpha = 0.5f))
 
 internal val SettingGroupShape = RoundedCornerShape(20.dp)
 private val SettingRowPaddingHorizontal = 16.dp

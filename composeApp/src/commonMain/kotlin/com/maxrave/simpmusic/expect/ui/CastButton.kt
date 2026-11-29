@@ -19,6 +19,7 @@
 
 package com.maxrave.simpmusic.expect.ui
 
+import com.maxrave.simpmusic.shiroikuma.SkWhite
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
@@ -34,7 +35,7 @@ import androidx.compose.ui.graphics.Color
 @Composable
 expect fun PlatformCastButton(
     modifier: Modifier = Modifier,
-    tint: Color = Color.White,
+    tint: Color = SkWhite,
 )
 
 /**

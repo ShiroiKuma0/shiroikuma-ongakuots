@@ -58,32 +58,6 @@ fun SkAlertDialog(
     )
 }
 
-/**
- * ArcaneChat's action pill: fully round, a 1.5dp accent stroke, the theme background inside and
- * accent text. Disabled drops the whole thing to the dim colour rather than fading it, so a pill
- * that cannot be pressed still reads as a pill.
- */
-@Composable
-fun SkPill(
-    label: String,
-    enabled: Boolean = true,
-    onClick: () -> Unit,
-) {
-    val ui = LocalOngakuUi.current
-    val shape = RoundedCornerShape(50.dp)
-    val tint = if (enabled) ui.c(ColorSlot.ACCENT) else ui.c(ColorSlot.TEXT_DISABLED)
-    Box(
-        Modifier
-            .clip(shape)
-            .background(ui.c(ColorSlot.BG))
-            .border(1.5.dp, tint, shape)
-            .then(if (enabled) Modifier.clickable(onClick = onClick) else Modifier)
-            .padding(horizontal = 20.dp, vertical = 9.dp),
-    ) {
-        Text(label, fontSize = 13.sp, fontWeight = FontWeight.Medium, color = tint)
-    }
-}
-
 /** The thin accent rule the panel's checklist is bracketed by. */
 @Composable
 fun SkAccentHairline() {

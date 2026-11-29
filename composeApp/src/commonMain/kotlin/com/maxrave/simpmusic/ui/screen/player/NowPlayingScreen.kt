@@ -23,6 +23,8 @@ package com.maxrave.simpmusic.ui.screen.player
 
 import com.maxrave.simpmusic.ui.tips.TipLayer
 import com.maxrave.simpmusic.ui.navigation.destination.list.PlaylistDestination
+import com.maxrave.simpmusic.shiroikuma.SkWhite
+import com.maxrave.simpmusic.shiroikuma.SkBlack
 import androidx.compose.animation.Animatable
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -174,9 +176,9 @@ fun NowPlayingScreen(
         onDismissRequest = {
             onDismiss()
         },
-        containerColor = Color.Black,
+        containerColor = SkBlack,
         dragHandle = {},
-        scrimColor = Color.Black.copy(alpha = .5f),
+        scrimColor = SkBlack.copy(alpha = .5f),
         sheetState = sheetState,
         contentWindowInsets = { WindowInsets(0, 0, 0, 0) },
         shape = RectangleShape,
@@ -463,18 +465,18 @@ fun NowPlayingScreenContent(
 
     val startColor =
         remember {
-            Animatable(Color.Black)
+            Animatable(SkBlack)
         }
     val endColor =
         remember {
-            Animatable(Color.Black)
+            Animatable(SkBlack)
         }
     val gradientOffset by remember {
         mutableStateOf(GradientOffset(GradientAngle.CW135))
     }
 
     var spotShadowColor by remember {
-        mutableStateOf(Color.White)
+        mutableStateOf(SkWhite)
     }
 
     LaunchedEffect(screenDataState) {

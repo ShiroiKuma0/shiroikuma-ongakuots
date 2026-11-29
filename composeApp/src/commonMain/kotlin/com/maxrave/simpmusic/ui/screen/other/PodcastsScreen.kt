@@ -19,6 +19,8 @@
 
 package com.maxrave.simpmusic.ui.screen.other
 
+import com.maxrave.simpmusic.shiroikuma.SkBlack
+import com.maxrave.simpmusic.shiroikuma.m3.TextButton
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.fadeIn

@@ -19,6 +19,7 @@
 
 package com.maxrave.simpmusic.ui.component
 
+import com.maxrave.simpmusic.shiroikuma.SkWhite
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.MarqueeAnimationMode
 import androidx.compose.foundation.clickable
@@ -210,7 +211,7 @@ internal inline fun <reified T> GridLibraryPlaylist(
                                                 colors =
                                                     listOf(
                                                         seed,
-                                                        Color.White.copy(alpha = 0.8f),
+                                                        SkWhite.copy(alpha = 0.8f),
                                                     ),
                                                 degrees = 45f,
                                             ),
@@ -219,7 +220,7 @@ internal inline fun <reified T> GridLibraryPlaylist(
                                         Icon(
                                             modifier = Modifier.size(84.dp),
                                             imageVector = SimpIcons.Add,
-                                            tint = Color.White,
+                                            tint = SkWhite,
                                             contentDescription = null,
                                         )
                                     }

@@ -19,6 +19,7 @@
 
 package com.maxrave.simpmusic.ui.component
 
+import com.maxrave.simpmusic.shiroikuma.SkWhite
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -226,7 +227,7 @@ private val SWAY_HZ = floatArrayOf(1.3f, 1.9f, 1.1f, 2.3f, 1.6f)
 @Composable
 fun DownloadingIndicator(
     modifier: Modifier = Modifier,
-    color: Color = Color.White,
+    color: Color = SkWhite,
 ) {
     val transition = rememberInfiniteTransition(label = "downloading")
     val phase by transition.animateFloat(

@@ -21,7 +21,6 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderColors
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -47,7 +46,9 @@ import kotlin.math.roundToInt
  */
 @Composable
 fun SkColorPickerDialog(
-    slot: ColorSlot,
+    title: String,
+    about: String,
+    default: SkRgba,
     initial: SkRgba,
     recent: List<SkRgba>,
     onDismiss: () -> Unit,
@@ -63,19 +64,19 @@ fun SkColorPickerDialog(
         r = c.r; g = c.g; b = c.b; a = c.a
     }
 
-    val swatches = remember(recent, slot) { (listOf(slot.default) + recent).distinct().take(24) }
+    val swatches = remember(recent, default) { (listOf(default) + recent).distinct().take(24) }
 
     SkAlertDialog(
         onDismissRequest = onDismiss,
         title = {
             Column {
-                Text(slot.label, fontWeight = FontWeight.Bold, color = ui.c(ColorSlot.TEXT))
-                Text(slot.about, fontSize = 11.sp, color = ui.c(ColorSlot.TEXT_DIM))
+                Text(title, fontWeight = FontWeight.Bold, color = ui.r(SkRole.DLG_TITLE))
+                Text(about, fontSize = 11.sp, color = ui.r(SkRole.LIST_SUBTITLE))
             }
         },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Recent", fontSize = 11.sp, color = ui.c(ColorSlot.TEXT_DIM))
+                Text(sk("Recent", "最近使った色").s, fontSize = 11.sp, color = ui.r(SkRole.LIST_SUBTITLE))
                 Row(
                     Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -113,18 +114,12 @@ fun SkColorPickerDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = { onConfirm(current) }) {
-                Text("Apply", color = ui.c(ColorSlot.ACCENT))
-            }
+            SkPill(sk("Apply", "適用").s, main = true) { onConfirm(current) }
         },
         dismissButton = {
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                TextButton(onClick = { set(slot.default) }) {
-                    Text("Default", color = ui.c(ColorSlot.TEXT_DIM))
-                }
-                TextButton(onClick = onDismiss) {
-                    Text("Cancel", color = ui.c(ColorSlot.TEXT_DIM))
-                }
+                SkPill(sk("Default", "既定").s) { set(default) }
+                SkPill(sk("Cancel", "キャンセル").s, onClick = onDismiss)
             }
         },
     )
@@ -183,7 +178,7 @@ fun SkFontPickerDialog(
     val choices = remember(current) { SkFonts.choices() }
     SkAlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Font", fontWeight = FontWeight.Bold, color = ui.c(ColorSlot.TEXT)) },
+        title = { Text(sk("Font", "書体").s, fontWeight = FontWeight.Bold, color = ui.r(SkRole.DLG_TITLE)) },
         text = {
             Column(Modifier.fillMaxWidth().heightIn(max = 420.dp).verticalScroll(rememberScrollState())) {
                 choices.forEach { c ->
@@ -200,14 +195,10 @@ fun SkFontPickerDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = onImport) {
-                Text("Import a font file…", color = ui.c(ColorSlot.ACCENT))
-            }
+            SkPill(sk("Import a font file…", "書体ファイルを読み込む…").s, main = true, opens = true, onClick = onImport)
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text("Close", color = ui.c(ColorSlot.TEXT_DIM))
-            }
+            SkPill(sk("Close", "閉じる").s, onClick = onDismiss)
         },
     )
 }
@@ -239,12 +230,7 @@ private fun SkFontOptionRow(
         )
         if (selected) Text("●", fontSize = 12.sp, color = ui.c(ColorSlot.ACCENT))
         if (deletable) {
-            Text(
-                "Remove",
-                Modifier.clickable { onDelete(id) },
-                fontSize = 11.sp,
-                color = ui.c(ColorSlot.TEXT_DIM),
-            )
+            SkPill(sk("Remove", "削除").s, destructive = true, fontSize = 11.sp) { onDelete(id) }
         }
     }
 }
