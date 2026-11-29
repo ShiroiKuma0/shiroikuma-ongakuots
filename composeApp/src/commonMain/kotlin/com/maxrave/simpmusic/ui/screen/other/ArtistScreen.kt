@@ -613,14 +613,14 @@ fun ArtistScreen(
                                                 Icon(
                                                     imageVector = if (showHeaderVideo) SimpIcons.MovieOff else SimpIcons.Movie,
                                                     contentDescription = null,
-                                                    tint = Color.White,
+                                                    tint = skOnPlayer(),
                                                 )
                                             }
                                         }
                                         IconButton(
                                             onClick = { shareUrl(shareTitle, "https://music.youtube.com/channel/$channelId") },
                                         ) {
-                                            Icon(SimpIcons.IosShare, contentDescription = shareTitle, tint = Color.White)
+                                            Icon(SimpIcons.IosShare, contentDescription = shareTitle, tint = skOnPlayer())
                                         }
                                     }
                                 }
@@ -1375,7 +1375,7 @@ private fun LikedSongsSection(
         Text(
             text = stringResource(Res.string.liked_songs),
             style = typo().labelMedium,
-            color = Color.White,
+            color = skOnPlayer(),
             modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp),
         )
         Row(
@@ -1409,7 +1409,7 @@ private fun LikedSongsSection(
                 Text(
                     text = pluralStringResource(Res.plurals.liked_songs_count, count, count),
                     style = typo().titleSmall,
-                    color = Color.White,
+                    color = skOnPlayer(),
                     maxLines = 1,
                 )
                 Text(

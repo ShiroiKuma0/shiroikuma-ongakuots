@@ -215,7 +215,7 @@ internal fun rememberAppleMusicTypography(): AppleMusicTypography {
         idleTranslated = t.bodyMedium.copy(color = Color.Yellow),
         // The line over the progress bar is the inline lyric line Classic and M3E draw under their
         // artwork: labelSmall in white, the same role and colour.
-        lyricStrip = t.labelSmall.copy(color = Color.White),
+        lyricStrip = t.labelSmall.copy(color = skOnPlayer()),
     )
 }
 
@@ -715,7 +715,7 @@ internal fun AppleMusicTransportRow(
                 icon = SimpIcons.Shuffle,
                 onClick = { onUIEvent(UIEvent.Shuffle) },
                 size = 40.dp,
-                tint = Color.White.copy(alpha = if (controllerState.isShuffle) 1f else 0.4f),
+                tint = skOnPlayer().copy(alpha = if (controllerState.isShuffle) 1f else 0.4f),
             )
         }
         IconButton(
@@ -767,7 +767,7 @@ internal fun AppleMusicTransportRow(
                 icon = if (repeatState is RepeatState.One) SimpIcons.RepeatOne else SimpIcons.Repeat,
                 onClick = { onUIEvent(UIEvent.Repeat) },
                 size = 40.dp,
-                tint = Color.White.copy(alpha = if (repeatState !is RepeatState.None) 1f else 0.4f),
+                tint = skOnPlayer().copy(alpha = if (repeatState !is RepeatState.None) 1f else 0.4f),
             )
         }
     }
@@ -892,7 +892,7 @@ internal fun AppleMusicActionRow(
                     Modifier
                         .height(DOCK_BUTTON_SIZE)
                         .clip(CircleShape)
-                        .background(Color.White.copy(alpha = 0.12f)),
+                        .background(skOnPlayer().copy(alpha = 0.12f)),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 AppleMusicCapsuleSegment(
@@ -906,7 +906,7 @@ internal fun AppleMusicActionRow(
                         Modifier
                             .width(1.dp)
                             .fillMaxHeight()
-                            .background(Color.White.copy(alpha = 0.20f)),
+                            .background(skOnPlayer().copy(alpha = 0.20f)),
                 )
                 AppleMusicCapsuleSegment(
                     icon = SimpIcons.Groups,
@@ -919,7 +919,7 @@ internal fun AppleMusicActionRow(
                         Modifier
                             .width(1.dp)
                             .fillMaxHeight()
-                            .background(Color.White.copy(alpha = 0.20f)),
+                            .background(skOnPlayer().copy(alpha = 0.20f)),
                 )
                 AppleMusicCapsuleSegment(
                     icon = SimpIcons.CommentOutline,
@@ -962,7 +962,7 @@ private fun AppleMusicCapsuleSegment(
         label = "appleMusicCapsuleGlyph",
     )
     val background by animateColorAsState(
-        targetValue = if (highlighted) Color.White.copy(alpha = 0.14f) else Color.Transparent,
+        targetValue = if (highlighted) skOnPlayer().copy(alpha = 0.14f) else Color.Transparent,
         animationSpec = tween(220),
         label = "appleMusicCapsuleHighlight",
     )
@@ -978,7 +978,7 @@ private fun AppleMusicCapsuleSegment(
         Icon(
             imageVector = icon,
             contentDescription = null,
-            tint = if (highlighted) Color.White else Color.White.copy(alpha = 0.85f),
+            tint = if (highlighted) skOnPlayer() else skOnPlayer().copy(alpha = 0.85f),
             // 22dp like the dock buttons either side: Material Symbols are drawn to balance at one
             // size, so every glyph in this row takes the same one.
             modifier =
