@@ -7,13 +7,14 @@
 **A YouTube Music client for Android — ad-free, background playback, synced lyrics, in black and yellow.**
 
 A fork of [SimpMusic](https://github.com/maxrave-dev/SimpMusic) with **major additions**: a full
-black-and-yellow UI with every colour, font, size and shape settable in-app; external font import;
-a category-ZIP Export / Import; headless backup automation that can restore this app's data onto a
+black-and-yellow UI in which every item has a colour of its own, settable in-app with fonts, sizes
+and shapes; pill buttons, outlined switches and colour-coded menu rows throughout; an app-language
+picker; external font import; a category-ZIP Export / Import; headless backup automation that can restore this app's data onto a
 wiped phone; Android Auto in the house colours; and no telemetry at all.
 
 Installs **side-by-side** with the official SimpMusic (app id `shiroikuma.ongakuots`).
 
-**📥 Latest release: [`2.0.0+2026-08-31.19-55.ge600d8d3+016`](https://github.com/ShiroiKuma0/shiroikuma-ongakuots/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-ongakuots/releases)
+**📥 Latest release: [`2.7.0+2026-11-27.03-19.g1f6cae32+018`](https://github.com/ShiroiKuma0/shiroikuma-ongakuots/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-ongakuots/releases)
 
 </div>
 
@@ -21,20 +22,52 @@ Installs **side-by-side** with the official SimpMusic (app id `shiroikuma.ongaku
 
 ## 🎨 白い熊 音楽乙 UI — the whole look, settable
 
-One page holds everything the app's appearance is built from. **23 colour slots** in seven groups —
-surfaces, text, accent, lines, player, semantic, Android Auto — each with a plain-language line
-saying what it actually paints. The picker is four RGBA sliders under a live preview, with a row of
-one-click boxes above them prefilled with the slot's own default followed by every colour picked
-before, so the palette you are building is always one tap away.
+One page holds everything the app's appearance is built from. It is a **folding accordion with a
+chip index on top**: twenty-one sections, each folded until you want it, each with a chip. Tap a
+chip and its section unfolds and scrolls into view; long-press one and drag it, and the sections
+reorder to match. The order and what is open are remembered, and travel in the export.
+
+**Every item has a colour of its own.** 24 foundation colours and 56 item roles — a button's frame,
+label and ground, a dialog's ground, frame, title and text, both states of a switch, a menu's
+divider and each of its icon colours, a settings row's title and explanation — each in the section
+of the thing it paints, with a plain-language line saying what that is. A role follows the
+foundation colour it derives from until you set it, and ↺ puts it back. The picker is four RGBA
+sliders under a live preview, with one-click boxes for the default and every colour picked before.
 
 Type, shape and density are sliders: text size as a percentage applied to every style at once,
 weight 100–900, corner roundness and border thickness both reaching **0**, icon size, and row
-spacing — which is the page's own density, so it tightens as you drag it.
+spacing.
 
 **Every control previews itself.** The page edits the same state the whole app renders from, so a
 slider lands on the live app on the next frame — no apply button, no restart.
 
 Reached by **long-pressing the settings cog** on the home screen, or from the top of Settings.
+
+---
+
+## 🔘 Pills, outlined switches, and menus you read by colour
+
+**No button is filled.** Every action is an outlined pill: the one main action of a block has a
+thick frame and a bold label, every other a thin one, and an action that deletes lends its red to
+frame and label. A switch is an outline with a solid dot — right and yellow when on, left and a
+dimmer yellow when off.
+
+**A menu is read by colour before it is read by word.** Every action row of a sheet is a full-width
+pill with its icon inside, and the icon says what the row does: green plays and connects, blue
+writes and adds, light blue is an artist or an account, orange shares and downloads, rose blocks,
+red deletes. A › marks a row that opens something. Settings rows carry the same icons.
+
+All of it reaches SimpMusic's own screens without rewriting them: the widgets are drop-ins that
+upstream's files take by a single import line, re-applied by one script after every upstream sync.
+
+---
+
+## 🌐 App language
+
+The first section of the UI page. 日本語 and English sit on top as two pills that never scroll; under
+them a framed list offers "System default" and the languages the app is actually translated into —
+ten in all, each with its flag — instead of every language upstream happens to declare. The fork
+carries a **complete Japanese translation**, upstream's strings and its own.
 
 ---
 
@@ -45,9 +78,10 @@ the player and its traced transport button, the lyrics, the immersive artist/alb
 every dialog, the mini player, the navigation rail, the seek bar. The master switch falls back to
 stock Material with every edit kept, so the two can be compared without losing work.
 
-**It follows upstream, not the other way round.** SimpMusic 2.0.0 rebuilt the player into three
-selectable styles and rewrote the lyric renderer; the house look was re-derived onto all of it
-rather than left behind — the Classic, Material 3 Expressive and Apple Music players, the
+**It follows upstream, not the other way round.** SimpMusic 2.0.0 rebuilt the player into
+selectable styles and rewrote the lyric renderer, and 2.1 – 2.7 rebuilt Home, Settings and the
+sheets; the house look was re-derived onto all of it rather than left behind — the Classic,
+Material 3 Expressive, Apple Music and SoundCloud players, the
 word-by-word lyric wipe, Wrapped, the equalizer, the rewritten Analytics, the three home-screen
 widgets and the like burst. A widget renders outside the app's own composition, so it reads the
 theme from the same store the settings page writes; nothing about it is a second palette.
@@ -61,8 +95,8 @@ than by everything else going faint.
 ## 🎛 Every fork change is a switch
 
 The page holds not just how the fork *looks* but what it **does** differently. Flat player backdrop,
-flat page backgrounds, traced transport button, traced action buttons, house mini player, band side
-rules, frames — each defaults to the fork's behaviour and restores upstream's when turned off. So the
+flat page backgrounds, flat surfaces instead of liquid glass, players in the theme's colours, traced
+transport button, traced action buttons, house mini player, band side rules, frames — each defaults to the fork's behaviour and restores upstream's when turned off. So the
 section doubles as a way to see exactly what this fork changed, one switch at a time.
 
 ---
@@ -121,7 +155,9 @@ floating action button, the now-playing row marker, the action strip.
 Built FOSS: no Sentry, no Firebase Crashlytics, no Google Cast SDK, Last.fm stubbed. The in-app
 updater is removed rather than repointed — it asks GitHub for *upstream's* newest release, which
 could only ever offer an APK that cannot install over this one. Upstream's blog-promo dialog, its
-daily blog-RSS notification worker, and its sponsor and review links are gone too.
+daily blog-RSS notification worker, its remote-config launch banners and promo line, and its
+sponsor and review links are gone too. So is the check that locks any build not signed by upstream
+out of the app, which fetched its keys from the network at every start.
 
 ---
 
@@ -130,7 +166,9 @@ daily blog-RSS notification worker, and its sponsor and review links are gone to
 | | 白い熊 音楽乙 | SimpMusic |
 | --- | --- | --- |
 | Package | `shiroikuma.ongakuots` — installs alongside | `com.maxrave.simpmusic` |
-| Look | black / yellow `#FFFF00`, fully settable in-app | Material You from a seed colour |
+| Look | black / yellow `#FFFF00`, every item's colour settable in-app | Material You from a seed colour |
+| Buttons and menus | outlined pills, outlined switches, menu rows colour-coded by what they do | filled Material buttons, liquid glass |
+| Language picker | ten well-translated languages, 日本語 and English pinned; full Japanese | 28 languages of varying completeness |
 | Fonts | any imported file, previewed in its own glyphs | bundled Poppins |
 | Backup | category ZIP + headless automation + data door for a clean-phone restore | single backup/restore file |
 | Fork changes | each one a switch, revertible to upstream's behaviour | n/a |
