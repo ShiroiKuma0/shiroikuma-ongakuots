@@ -1,5 +1,7 @@
 package com.maxrave.simpmusic.ui.component
 
+import com.maxrave.simpmusic.shiroikuma.SkWhite
+import com.maxrave.simpmusic.shiroikuma.SkGray
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.expandHorizontally
@@ -193,7 +195,7 @@ private fun ChipFrame(
 ) {
     InfiniteBorderAnimationView(
         isAnimated = isAnimated,
-        brush = Brush.sweepGradient(listOf(Color.Gray, Color.White)),
+        brush = Brush.sweepGradient(listOf(SkGray, SkWhite)),
         backgroundColor = Color.Transparent,
         contentPadding = 0.dp,
         borderWidth = 1.dp,

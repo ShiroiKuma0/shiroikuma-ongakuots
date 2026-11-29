@@ -2,6 +2,14 @@ package com.maxrave.simpmusic.ui.component
 
 import com.maxrave.simpmusic.ui.tips.FeatureTip
 import com.maxrave.simpmusic.ui.tips.TipLayer
+import com.maxrave.simpmusic.shiroikuma.SkDestructive
+import com.maxrave.simpmusic.shiroikuma.SkBlack
+import com.maxrave.simpmusic.shiroikuma.m3.AlertDialog
+import com.maxrave.simpmusic.shiroikuma.m3.RadioButton
+import com.maxrave.simpmusic.shiroikuma.m3.Switch
+import com.maxrave.simpmusic.shiroikuma.m3.OutlinedButton
+import com.maxrave.simpmusic.shiroikuma.m3.TextButton
+import com.maxrave.simpmusic.shiroikuma.m3.Button
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.FastOutLinearInEasing
@@ -54,11 +62,9 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.material3.BottomSheetDefaults
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -70,13 +76,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SheetState
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -108,6 +111,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import com.maxrave.simpmusic.shiroikuma.SkIconRole
+import com.maxrave.simpmusic.shiroikuma.SkMenuRow
+import com.maxrave.simpmusic.shiroikuma.SkMenuToggleRow
+import com.maxrave.simpmusic.shiroikuma.skIconRoleFor
+import com.maxrave.simpmusic.shiroikuma.skMenuFrame
+import com.maxrave.simpmusic.shiroikuma.skOpensFor
 import com.maxrave.simpmusic.shiroikuma.skDialogBorder
 import com.maxrave.simpmusic.shiroikuma.skDialogFrame
 import com.maxrave.simpmusic.shiroikuma.ColorSlot
@@ -240,7 +249,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import multiplatform.network.cmptoast.ToastGravity
-import multiplatform.network.cmptoast.showToast
+import com.maxrave.simpmusic.shiroikuma.m3.showToast
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.painterResource
@@ -404,7 +413,7 @@ fun InfoPlayerBottomSheet(
             containerColor = rememberSurfaceDarkColors().container,
             contentColor = Color.Transparent,
             dragHandle = {},
-            scrimColor = Color.Black.copy(alpha = .5f),
+            scrimColor = SkBlack.copy(alpha = .5f),
             sheetState = sheetState,
             modifier = Modifier.fillMaxHeight(),
             contentWindowInsets = { WindowInsets(0, 0, 0, 0) },
@@ -1163,7 +1172,7 @@ fun QueueBottomSheet(
             containerColor = rememberSurfaceDarkColors().container,
             contentColor = Color.Transparent,
             dragHandle = {},
-            scrimColor = Color.Black.copy(alpha = .5f),
+            scrimColor = SkBlack.copy(alpha = .5f),
             sheetState = sheetState,
             modifier = Modifier.fillMaxHeight(),
             contentWindowInsets = { WindowInsets(0, 0, 0, 0) },
@@ -1624,12 +1633,15 @@ fun NowPlayingBottomSheet(
                 containerColor = rememberSurfaceDarkColors().container,
                 onDismissRequest = { pendingDeleteLyrics = null },
                 confirmButton = {
-                    TextButton(onClick = {
-                        pendingDeleteLyrics = null
-                        delete()
-                        hideModalBottomSheet()
-                    }) {
-                        Text(text = stringResource(Res.string.delete), style = typo().labelSmall)
+                    // shiroikuma fork: deleting confirms with a red pill.
+                    SkDestructive {
+                        TextButton(onClick = {
+                            pendingDeleteLyrics = null
+                            delete()
+                            hideModalBottomSheet()
+                        }) {
+                            Text(text = stringResource(Res.string.delete), style = typo().labelSmall)
+                        }
                     }
                 },
                 dismissButton = {
@@ -1665,7 +1677,7 @@ fun NowPlayingBottomSheet(
             containerColor = Color.Transparent,
             contentColor = Color.Transparent,
             dragHandle = null,
-            scrimColor = Color.Black.copy(alpha = .5f),
+            scrimColor = SkBlack.copy(alpha = .5f),
             contentWindowInsets = { WindowInsets(0, 0, 0, 0) },
         ) {
             SheetSurface {
@@ -2070,7 +2082,8 @@ fun SheetSurface(
     val backdrop = LocalAppBackdrop.current
     if (!LocalLiquidGlassEnabled.current || backdrop == null) {
         Card(
-            modifier = modifier,
+            // shiroikuma fork: a flat sheet is framed.
+            modifier = modifier.skMenuFrame(flatShape),
             shape = flatShape,
             colors = CardDefaults.cardColors().copy(containerColor = color),
             content = tipped,
@@ -2150,7 +2163,7 @@ fun SheetSurface(
                         InnerShadow(
                             radius = 12.dp,
                             offset = DpOffset.Zero,
-                            color = Color.Black.copy(alpha = if (darkGlass) 0.35f else 0.12f),
+                            color = SkBlack.copy(alpha = if (darkGlass) 0.35f else 0.12f),
                         ),
                 ),
         shape = shape,
@@ -2163,7 +2176,7 @@ fun SheetSurface(
 private val SheetInset = 8.dp
 
 // The dimming every action sheet draws behind itself (their scrimColor).
-private val SheetScrim = Color.Black.copy(alpha = .5f)
+private val SheetScrim = SkBlack.copy(alpha = .5f)
 private val SheetFallbackDisplayCorner = 40.dp
 private val SheetIosMinCorner = 28.dp
 private val SheetIosCornerMargin = 4.dp
@@ -2271,6 +2284,20 @@ fun ActionButton(
     enable: Boolean = true,
     onClick: () -> Unit,
 ) {
+    // shiroikuma fork: a sheet's action row is a full-width pill, its icon coloured by what it does.
+    if (LocalOngakuUi.current.enabled) {
+        val skKey = icon.name + " " + (text?.key ?: "")
+        SkMenuRow(
+            label = if (text != null) stringResource(text) else textString ?: "",
+            role = skIconRoleFor(skKey),
+            onClick = onClick,
+            icon = icon,
+            opens = skOpensFor(icon.name),
+            enabled = enable,
+            style = typo().titleSmall,
+        )
+        return
+    }
     val c = rememberSurfaceDarkColors()
     val resolvedIconColor = if (iconColor == Color.Unspecified) c.content else iconColor
     Box(
@@ -2320,6 +2347,23 @@ fun CheckBoxActionButton(
     onChangeListener: (checked: Boolean) -> Unit,
 ) {
     var stateChecked by remember { mutableStateOf(defaultChecked) }
+    // shiroikuma fork: a toggle row of a sheet is plain, with the outlined switch at its right.
+    if (LocalOngakuUi.current.enabled) {
+        SkMenuToggleRow(
+            label = if (stateChecked) stringResource(Res.string.liked) else stringResource(Res.string.like),
+            checked = stateChecked,
+            onChange = {
+                stateChecked = it
+                onChangeListener(it)
+            },
+            role = SkIconRole.CONTACT,
+            iconSlot = {
+                if (isHeartIcon) HeartCheckBox(checked = stateChecked, size = 22) else Icon(if (stateChecked) SimpIcons.CheckCircle else SimpIcons.AddCircleOutline, "")
+            },
+            style = typo().titleSmall,
+        )
+        return
+    }
     Box(
         modifier =
             Modifier
@@ -2435,7 +2479,7 @@ fun PlaybackSpeedPitchBottomSheet(
         containerColor = Color.Transparent,
         contentColor = Color.Transparent,
         dragHandle = null,
-        scrimColor = Color.Black.copy(alpha = .5f),
+        scrimColor = SkBlack.copy(alpha = .5f),
         contentWindowInsets = { WindowInsets(0, 0, 0, 0) },
     ) {
         SheetSurface {
@@ -2656,7 +2700,7 @@ fun SleepTimerBottomSheet(
         containerColor = Color.Transparent,
         contentColor = Color.Transparent,
         dragHandle = null,
-        scrimColor = Color.Black.copy(alpha = .5f),
+        scrimColor = SkBlack.copy(alpha = .5f),
         contentWindowInsets = { WindowInsets(0, 0, 0, 0) },
     ) {
         SheetSurface(
@@ -2931,7 +2975,7 @@ fun AddToPlaylistModalBottomSheet(
             containerColor = Color.Transparent,
             contentColor = Color.Transparent,
             dragHandle = null,
-            scrimColor = Color.Black.copy(alpha = .5f),
+            scrimColor = SkBlack.copy(alpha = .5f),
             contentWindowInsets = { WindowInsets(0, 0, 0, 0) },
         ) {
             SheetSurface(
@@ -3183,7 +3227,7 @@ fun ArtistModalBottomSheet(
             containerColor = Color.Transparent,
             contentColor = Color.Transparent,
             dragHandle = null,
-            scrimColor = Color.Black.copy(alpha = .5f),
+            scrimColor = SkBlack.copy(alpha = .5f),
             contentWindowInsets = { WindowInsets(0, 0, 0, 0) },
         ) {
             SheetSurface {
@@ -3279,7 +3323,7 @@ fun PlaylistBottomSheet(
             containerColor = Color.Transparent,
             contentColor = Color.Transparent,
             dragHandle = null,
-            scrimColor = Color.Black.copy(alpha = .5f),
+            scrimColor = SkBlack.copy(alpha = .5f),
             contentWindowInsets = { WindowInsets(0, 0, 0, 0) },
         ) {
             SheetSurface {
@@ -3331,7 +3375,7 @@ fun PlaylistBottomSheet(
         containerColor = Color.Transparent,
         contentColor = Color.Transparent,
         dragHandle = null,
-        scrimColor = Color.Black.copy(alpha = .5f),
+        scrimColor = SkBlack.copy(alpha = .5f),
         contentWindowInsets = { WindowInsets(0) },
     ) {
         SheetSurface {
@@ -3505,7 +3549,7 @@ fun LocalPlaylistBottomSheet(
             containerColor = Color.Transparent,
             contentColor = Color.Transparent,
             dragHandle = null,
-            scrimColor = Color.Black.copy(alpha = .5f),
+            scrimColor = SkBlack.copy(alpha = .5f),
             contentWindowInsets = { WindowInsets(0, 0, 0, 0) },
         ) {
             SheetSurface {
@@ -3551,7 +3595,7 @@ fun LocalPlaylistBottomSheet(
             containerColor = Color.Transparent,
             contentColor = Color.Transparent,
             dragHandle = null,
-            scrimColor = Color.Black.copy(alpha = .5f),
+            scrimColor = SkBlack.copy(alpha = .5f),
             contentWindowInsets = { WindowInsets(0, 0, 0, 0) },
         ) {
             SheetSurface {
@@ -3661,7 +3705,7 @@ fun SortPlaylistBottomSheet(
         containerColor = Color.Transparent,
         contentColor = Color.Transparent,
         dragHandle = null,
-        scrimColor = Color.Black.copy(alpha = .5f),
+        scrimColor = SkBlack.copy(alpha = .5f),
         contentWindowInsets = { WindowInsets(0, 0, 0, 0) },
     ) {
         SheetSurface {
@@ -3738,7 +3782,7 @@ fun DevLogInBottomSheet(
         containerColor = Color.Transparent,
         contentColor = Color.Transparent,
         dragHandle = null,
-        scrimColor = Color.Black.copy(alpha = .5f),
+        scrimColor = SkBlack.copy(alpha = .5f),
         contentWindowInsets = { WindowInsets(0, 0, 0, 0) },
     ) {
         SheetSurface {
@@ -3798,7 +3842,7 @@ fun DevCookieLogInBottomSheet(
         containerColor = Color.Transparent,
         contentColor = Color.Transparent,
         dragHandle = null,
-        scrimColor = Color.Black.copy(alpha = .5f),
+        scrimColor = SkBlack.copy(alpha = .5f),
         contentWindowInsets = { WindowInsets(0, 0, 0, 0) },
     ) {
         SheetSurface {

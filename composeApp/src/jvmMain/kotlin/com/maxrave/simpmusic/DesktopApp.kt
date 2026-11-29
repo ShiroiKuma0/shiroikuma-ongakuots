@@ -71,7 +71,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import multiplatform.network.cmptoast.ToastHost
-import multiplatform.network.cmptoast.showToast
+import com.maxrave.simpmusic.shiroikuma.m3.showToast
 import com.maxrave.ktorext.network.applyAppNetwork
 import okhttp3.OkHttpClient
 import okio.FileSystem

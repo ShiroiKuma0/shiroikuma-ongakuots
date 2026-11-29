@@ -1,7 +1,7 @@
 package com.maxrave.simpmusic.ui.component
 
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.material3.Slider
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.material3.SliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember

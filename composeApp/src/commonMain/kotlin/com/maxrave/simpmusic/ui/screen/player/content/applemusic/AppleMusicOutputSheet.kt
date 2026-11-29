@@ -17,6 +17,7 @@ import simpmusic.composeapp.generated.resources.cast_protocol_dlna
 import simpmusic.composeapp.generated.resources.cast_protocol_fcast
 import simpmusic.composeapp.generated.resources.cast_protocol_google
 import simpmusic.composeapp.generated.resources.cast_protocol_sonos
+import com.maxrave.simpmusic.shiroikuma.SkBlack
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -172,7 +173,7 @@ internal fun AppleMusicOutputSheet(
             containerColor = Color.Transparent,
             contentColor = Color.Transparent,
             dragHandle = null,
-            scrimColor = Color.Black.copy(alpha = .5f),
+            scrimColor = SkBlack.copy(alpha = .5f),
             contentWindowInsets = { WindowInsets(0, 0, 0, 0) },
         ) {
             SheetSurface {
