@@ -10,6 +10,95 @@ Fork versions read `<upstream>+<base date>.<HH-MM UTC>.g<sha8>+<build>`: the mid
 upstream commit the build sits on, and moves only on a sync. The installed `versionCode` is
 `<upstream code> * 10000 + <build>`, independent of the pin.
 
+## 白い熊 音楽乙 2.7.0+2026-11-27.03-19.g1f6cae32+018 — 2026-11-29
+
+**The black-yellow family look, applied in full.** The upstream pin is unchanged (`1f6cae32`,
+upstream 2.7.0 / 64); this release is entirely our own. versionCode `640018`. Until now the fork
+recoloured the app; from this build it also carries the family's structure: the folding UI page with
+its chip index, pills for every button, the outlined switch, pill rows in sheets and menus, an icon
+on every settings row, and a colour role for every item. Compared in the code only — not yet checked
+on the device.
+
+### The UI page — rebuilt
+
+- **A folding accordion with a draggable chip index.** Twenty-one sections, every one with a chip
+  and folded by default. A tap on a chip unfolds its section and scrolls to it; a long-press lifts
+  the chip, the others reorder live under the finger, and the sections follow on drop. Order and
+  fold state are part of the theme, so they are remembered and travel in the export.
+- **"App language" is the first section and the first chip.** One row opens the picker: 日本語 and
+  English as two pills that never scroll, and under them one framed box with "System default" and
+  the rest, each with its flag, its country and its tag. Listed are the ten languages in which the
+  app is mostly translated — 日本語, English, Deutsch, français, svenska, Tiếng Việt, русский,
+  українська, עברית, 中文 (繁體) — each at four fifths or more of upstream's 1 133 strings.
+  Upstream's own picker in Settings and the system's per-app language list show the same ten;
+  there is one stored value, upstream's own, re-asserted at every start. A language chosen earlier
+  that is no longer listed stays in force.
+- **Section icons in seven colours by meaning**, the same icon and colour on heading and chip, no
+  two neighbouring sections alike in the default order, rose on Toasts only.
+- **The link to the app's Settings** is the first, thick pill of the page. Rows that open or run
+  something are pills that hug their label with the icon inside; explained rows have a bold label,
+  a dim-gold explanation and the thin left rule; every row has an icon sized by its label and
+  standing beside its first line.
+- **Maintenance**: Reset section order, Reset all colours, Reset everything on this page — the two
+  that wipe behind a confirmation with a red pill.
+
+### Every item its own colour
+
+- **56 item roles** beside the 24 foundation colours: a button's frame, label and ground, a
+  dialog's ground, frame, title and text, both states of a switch, check boxes, radio buttons and
+  sliders, a menu's frame, row frame, label, divider and its seven icon colours, a settings row's
+  title, explanation, rule and divider, the settings card, toasts, and this page's own chips,
+  headings and section icons. A role follows the foundation colour it derives from until it is
+  set; ↺ on its row puts it back.
+- Each role is a swatch row **in the section of its item**, with what it paints written under it.
+- **Upstream's named colours are roles too.** `tools/shiroikuma/apply_imports.py` rewrites
+  Compose's own `Color.White`, `Color.Black`, the greys, red and green in upstream's screens to
+  role-backed names that are exactly the literal while the fork's theme is off.
+
+### Buttons, dialogs, switches, menus, lists
+
+- **Every button is an outlined pill.** A button upstream drew filled is the main one — 3 dp and
+  bold; a text button is a regular pill, and the main one in a dialog's confirming slot; an action
+  that deletes lends its red to frame and label. The floating button is a ring.
+- **The switch is the outlined one**: a 2 dp outline with a solid dot, right and accent when on,
+  left and the opaque dim yellow when off.
+- **Sheets and menus**: every action row is a full-width pill with its icon inside, the icon
+  coloured by what the row does — play and connect green, write and add blue, artist and account
+  light blue, share and download orange, block rose, delete red — with a › where it opens
+  something. The Like row is a plain toggle row with the compact switch. A flat sheet is framed.
+- **Upstream's Settings**: every row has an icon in the colour of what it does, told from the key
+  of its title; a row that opens something is a pill; a switch row has the outlined switch; a
+  confirmation that deletes confirms in red.
+- **Toasts** take their ground and text from two roles.
+
+All of this reaches upstream's screens without their call sites changing: the widgets are
+drop-ins that carry Material's names and parameters, taken by one import line per file, which the
+script writes again after every sync.
+
+### Two more switches under Fork behaviour
+
+- **Flat surfaces instead of liquid glass** — on by default. Upstream's blurred glass on sheets,
+  chips and round buttons is a fill; the family look frames a surface instead.
+- **Players in the theme's colours** — on by default. The M3 Expressive and SoundCloud players
+  read the roles instead of a scheme seeded from each cover.
+
+### Japanese
+
+- The fork's own text — the whole UI page, the Export / Import panel, both pickers, every role and
+  section — was English literals. All of it is now written as English–Japanese pairs in the code,
+  so a string cannot exist without its Japanese.
+
+### Not done, and named
+
+- Upstream's own colour constants written as hex (`Color(0x…)`, about a hundred in thirty files —
+  chart series, brand colours, theme tables) are not roles.
+- The bottom navigation bar and the filter chips read the foundation colours; they have no item
+  roles of their own.
+- A toast has no frame: the toast library draws a ground and a text colour only.
+- Glyph-only buttons stay glyphs; check boxes and radio buttons stay selection marks.
+- Platform-drawn and therefore left in XML: the launcher icon, the window before code runs, the
+  home-screen widgets, vector icon mask fills. Android Auto is drawn by the car host.
+
 ## 白い熊 音楽乙 2.7.0+2026-11-27.03-19.g1f6cae32+017 — 2026-11-29
 
 **Upstream sync, and the largest one so far.** The pin moves from `e600d8d3` (2026-08-31) to
