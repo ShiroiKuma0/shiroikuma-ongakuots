@@ -1,5 +1,6 @@
 package com.maxrave.simpmusic.ui.component
 
+import com.maxrave.simpmusic.shiroikuma.SkWhite
 import com.maxrave.simpmusic.shiroikuma.LocalOngakuUi
 import com.maxrave.simpmusic.shiroikuma.ColorSlot
 import androidx.compose.animation.core.Animatable
@@ -156,7 +157,7 @@ object HeartBurstDefaults {
             Color(0xFFFFF59D),
             Color(0xFFFF8A80),
             Color(0xFFF48FB1),
-            Color.White,
+            SkWhite,
         )
 }
 

@@ -1,5 +1,7 @@
 package com.maxrave.simpmusic.ui.screen.player.content
 
+import com.maxrave.simpmusic.shiroikuma.SkWhite
+import com.maxrave.simpmusic.shiroikuma.SkBlack
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.LinearEasing
@@ -175,9 +177,9 @@ fun NowPlayingContentAppleMusic(
     }
 
     val paletteColor = state.startColor.value
-    val seedColor = if (paletteColor == Color.Black) seed else paletteColor
-    val activePillContainer = remember(seedColor) { lerp(seedColor, Color.White, 0.75f) }
-    val activePillContent = remember(seedColor) { lerp(seedColor, Color.Black, 0.6f) }
+    val seedColor = if (paletteColor == SkBlack) seed else paletteColor
+    val activePillContainer = remember(seedColor) { lerp(seedColor, SkWhite, 0.75f) }
+    val activePillContent = remember(seedColor) { lerp(seedColor, SkBlack, 0.6f) }
 
     // Only a Spotify canvas takes the whole page now; Apple Music's animated artwork plays in the
     // artwork's own frame (see AppleMusicMainView), so it neither blacks the page out nor hides the
@@ -215,9 +217,9 @@ fun NowPlayingContentAppleMusic(
     // Backdrop source for the Desktop dismiss button below. The glass layers MUST be a sibling of
     // the button, never its parent: nesting the button inside the source is the render-feedback
     // loop that crashes the RuntimeShader.
-    val panelBackdrop = rememberBackdrop(skPlayerBackdrop(Color.Black))
+    val panelBackdrop = rememberBackdrop(skPlayerBackdrop(SkBlack))
 
-    Box(modifier = Modifier.fillMaxSize().background(skPlayerBackdrop(Color.Black))) {
+    Box(modifier = Modifier.fillMaxSize().background(skPlayerBackdrop(SkBlack))) {
         Box(modifier = Modifier.matchParentSize().layerBackdrop(panelBackdrop)) {
             // MAIN covers this with its own mesh, so the animated background turns only on LYRICS and QUEUE.
             AppleMusicArtworkBackdrop(state = state, actions = actions, seedColor = seedColor, animate = viewState != AppleMusicView.MAIN)
@@ -225,7 +227,7 @@ fun NowPlayingContentAppleMusic(
             // turns the bars above and below it into dead black slabs — keep the artwork-tinted
             // gradient there.
             if (canvasBackdropAlpha > 0f) {
-                Box(modifier = Modifier.fillMaxSize().background(Color.Black.copy(alpha = canvasBackdropAlpha)))
+                Box(modifier = Modifier.fillMaxSize().background(SkBlack.copy(alpha = canvasBackdropAlpha)))
             }
         }
         Crossfade(targetState = viewState, animationSpec = tween(300), label = "appleMusicView") { view ->
@@ -543,7 +545,7 @@ private fun AppleMusicMainView(
                         .fillMaxHeight(0.22f)
                         .background(
                             Brush.verticalGradient(
-                                0f to Color.Black.copy(alpha = 0.55f),
+                                0f to SkBlack.copy(alpha = 0.55f),
                                 1f to Color.Transparent,
                             ),
                         ),
@@ -571,9 +573,9 @@ private fun AppleMusicMainView(
                                 // Ramps harder early: at the old stops the TITLE row sat at only
                                 // ~56% black over the video while the lower controls had 76-92%.
                                 0f to Color.Transparent,
-                                0.22f to Color.Black.copy(alpha = 0.45f),
-                                0.50f to Color.Black.copy(alpha = 0.82f),
-                                1f to Color.Black.copy(alpha = 0.97f),
+                                0.22f to SkBlack.copy(alpha = 0.45f),
+                                0.50f to SkBlack.copy(alpha = 0.82f),
+                                1f to SkBlack.copy(alpha = 0.97f),
                             ),
                         ),
             )
@@ -1116,7 +1118,7 @@ private fun AppleMusicArtworkPage(
                                         modifier =
                                             Modifier
                                                 .fillMaxSize()
-                                                .background(Color.Black.copy(alpha = 0.28f)),
+                                                .background(SkBlack.copy(alpha = 0.28f)),
                                     ) {
                                         IconButton(
                                             onClick = { actions.onEnterFullscreenVideo() },
@@ -1324,8 +1326,8 @@ internal fun AppleMusicAnimatedArtworkPage(
                     .height(topBand)
                     .background(
                         smoothScrimBrush(
-                            from = Color.Black.copy(alpha = washAlpha),
-                            to = Color.Black.copy(alpha = 0f),
+                            from = SkBlack.copy(alpha = washAlpha),
+                            to = SkBlack.copy(alpha = 0f),
                             startFraction = statusBarHeight / topBand,
                         ),
                     ),
@@ -1448,7 +1450,7 @@ private fun topWashBrush(alpha: Float): Brush =
         colorStops =
             Array(TOP_WASH_STEPS + 1) { i ->
                 val p = i / TOP_WASH_STEPS.toFloat()
-                p to Color.Black.copy(alpha = alpha * (1f - p).pow(1.5f))
+                p to SkBlack.copy(alpha = alpha * (1f - p).pow(1.5f))
             },
     )
 

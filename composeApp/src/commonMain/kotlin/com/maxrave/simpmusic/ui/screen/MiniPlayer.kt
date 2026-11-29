@@ -1,5 +1,7 @@
 package com.maxrave.simpmusic.ui.screen
 
+import com.maxrave.simpmusic.shiroikuma.SkWhite
+import com.maxrave.simpmusic.shiroikuma.SkBlack
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
@@ -110,6 +112,7 @@ import com.maxrave.domain.data.entities.SongEntity
 import com.maxrave.domain.manager.DataStoreManager
 import com.maxrave.domain.utils.connectArtists
 import com.maxrave.logger.Logger
+import com.maxrave.simpmusic.shiroikuma.skGlass
 import com.maxrave.simpmusic.Platform
 import com.maxrave.simpmusic.expect.toggleMiniPlayer
 import com.maxrave.simpmusic.expect.ui.PlatformBackdrop
@@ -171,7 +174,9 @@ fun MiniPlayer(
     /** Lets the queue's song sheets open artist and album pages; the Desktop capsule's queue needs it. */
     navController: NavController? = null,
 ) {
-    val isLiquidGlassEnabled by sharedViewModel.getEnableLiquidGlass().collectAsStateWithLifecycle(DataStoreManager.FALSE)
+    val storedLiquidGlass by sharedViewModel.getEnableLiquidGlass().collectAsStateWithLifecycle(DataStoreManager.FALSE)
+    // shiroikuma fork: glass is off while the fork's theme asks for flat, framed surfaces.
+    val isLiquidGlassEnabled = skGlass(storedLiquidGlass)
     val controllerState by sharedViewModel.controllerState.collectAsStateWithLifecycle()
     val timelineState by sharedViewModel.timeline.collectAsStateWithLifecycle()
     // The Desktop capsule's quality line between its timestamps — see toAudioQualityLabel.
@@ -198,7 +203,7 @@ fun MiniPlayer(
             if (skUi.enabled && skUi.housePill) {
                 skUi.c(ColorSlot.TEXT)
             } else if (useGlassSurface) {
-                if (isDarkTheme) Color.White else Color.Black
+                if (isDarkTheme) SkWhite else SkBlack
             } else {
                 MaterialTheme.colorScheme.onSurface
             },
@@ -803,7 +808,7 @@ fun MiniPlayer(
                                     modifier =
                                         Modifier
                                             .fillMaxSize()
-                                            .background(Color.Black.copy(alpha = 0.4f))
+                                            .background(SkBlack.copy(alpha = 0.4f))
                                             .clickable(onClick = onOpenFullscreenLyrics),
                                     contentAlignment = Alignment.Center,
                                 ) {
@@ -812,13 +817,13 @@ fun MiniPlayer(
                                             Modifier
                                                 .size(24.dp)
                                                 .clip(CircleShape)
-                                                .background(Color.White.copy(alpha = 0.24f)),
+                                                .background(SkWhite.copy(alpha = 0.24f)),
                                         contentAlignment = Alignment.Center,
                                     ) {
                                         Icon(
                                             imageVector = SimpIcons.OpenInFull,
                                             contentDescription = null,
-                                            tint = Color.White,
+                                            tint = SkWhite,
                                             modifier = Modifier.size(14.dp),
                                         )
                                     }
@@ -887,7 +892,7 @@ fun MiniPlayer(
                                                         0f to textColor.copy(alpha = 0.45f),
                                                         // The sweep head is PURE white, not the resting label colour — the label
                                                         // colour is an adaptive grey, and a grey gleam reads as no gleam at all.
-                                                        0.5f to Color.White,
+                                                        0.5f to SkWhite,
                                                         1f to textColor.copy(alpha = 0.45f),
                                                         startX = shimmerHead,
                                                         endX = shimmerHead + shimmerSpan,

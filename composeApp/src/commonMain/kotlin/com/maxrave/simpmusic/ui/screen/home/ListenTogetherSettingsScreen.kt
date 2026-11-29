@@ -1,5 +1,6 @@
 package com.maxrave.simpmusic.ui.screen.home
 
+import com.maxrave.simpmusic.shiroikuma.SkWhite
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -114,7 +115,7 @@ fun ListenTogetherSettingsScreen(
         val bg = MaterialTheme.colorScheme.background
         val glow =
             if (bg.luminance() > 0.5f) {
-                lerp(MaterialTheme.colorScheme.primary, Color.White, 0.85f)
+                lerp(MaterialTheme.colorScheme.primary, SkWhite, 0.85f)
             } else {
                 MaterialTheme.colorScheme.primary.rgbFactor(0.3f)
             }

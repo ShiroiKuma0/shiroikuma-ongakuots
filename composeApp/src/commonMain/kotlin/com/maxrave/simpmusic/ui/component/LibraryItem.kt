@@ -1,5 +1,6 @@
 package com.maxrave.simpmusic.ui.component
 
+import com.maxrave.simpmusic.shiroikuma.SkWhite
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.MarqueeAnimationMode
 import androidx.compose.foundation.clickable
@@ -302,7 +303,7 @@ fun LibraryItem(
                                         Text(
                                             text = song.title,
                                             style = typo().labelSmall,
-                                            color = Color.White,
+                                            color = SkWhite,
                                             maxLines = 1,
                                             modifier =
                                                 Modifier
