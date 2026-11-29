@@ -1,5 +1,6 @@
 package com.maxrave.simpmusic.ui.component
 
+import com.maxrave.simpmusic.shiroikuma.SkBlack
 import androidx.compose.animation.core.withInfiniteAnimationFrameNanos
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -118,7 +119,7 @@ internal fun LyricsFlowBackground(
     }
 
     val saturation = remember { ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(SATURATION) }) }
-    Box(modifier = modifier.fillMaxSize().clipToBounds().background(Color.Black)) {
+    Box(modifier = modifier.fillMaxSize().clipToBounds().background(SkBlack)) {
         if (artwork != null) {
             Canvas(
                 modifier =
@@ -153,7 +154,7 @@ internal fun LyricsFlowBackground(
             }
         }
         if (dim > 0f) {
-            Box(modifier = Modifier.fillMaxSize().drawBehind { drawRect(Color.Black, alpha = dim.coerceAtMost(1f)) })
+            Box(modifier = Modifier.fillMaxSize().drawBehind { drawRect(SkBlack, alpha = dim.coerceAtMost(1f)) })
         }
     }
 }

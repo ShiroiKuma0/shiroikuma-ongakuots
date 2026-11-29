@@ -1,5 +1,8 @@
 package com.maxrave.simpmusic.ui.component
 
+import com.maxrave.simpmusic.shiroikuma.SkWhite
+import com.maxrave.simpmusic.shiroikuma.SkDarkGray
+import com.maxrave.simpmusic.shiroikuma.SkBlack
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -124,7 +127,7 @@ fun CollapsingToolbarParallaxEffect(
     var bitmap by remember {
         mutableStateOf<ImageBitmap?>(null)
     }
-    var color by remember { mutableStateOf(Color.Black) }
+    var color by remember { mutableStateOf(SkBlack) }
     var showBackButton by rememberSaveable {
         mutableStateOf(true)
     }
@@ -204,11 +207,11 @@ fun CollapsingToolbarParallaxEffect(
                     colors =
                         IconButtonDefaults.iconButtonColors().copy(
                             containerColor =
-                                Color.DarkGray.copy(
+                                SkDarkGray.copy(
                                     alpha = 0.8f,
                                 ),
                             contentColor =
-                                Color.White.copy(
+                                SkWhite.copy(
                                     alpha = 0.6f,
                                 ),
                         ),
@@ -268,8 +271,8 @@ private fun Header(
                 .background(
                     brush =
                         smoothScrimBrush(
-                            from = Color.Black.copy(alpha = 0f),
-                            to = Color.Black,
+                            from = SkBlack.copy(alpha = 0f),
+                            to = SkBlack,
                             startY = headerHeightPx / 2, // Start fade at middle of header
                             endY = headerHeightPx, // Complete at bottom of header
                         ),
@@ -296,7 +299,7 @@ private fun Body(
         Spacer(Modifier.height(headerHeight))
         Box(
             Modifier.background(
-                Color.Black,
+                SkBlack,
             ),
         ) {
             content()
@@ -311,7 +314,7 @@ private fun Toolbar(
     scroll: ScrollState,
     headerHeightPx: Float,
     toolbarHeightPx: Float,
-    backgroundColor: Color = Color.Black,
+    backgroundColor: Color = SkBlack,
     onShow: (Boolean) -> Unit,
     onBack: () -> Unit,
 ) {
@@ -362,7 +365,7 @@ private fun Toolbar(
                     Icon(
                         imageVector = SimpIcons.ArrowBackIosNew,
                         contentDescription = null,
-                        tint = Color.White,
+                        tint = SkWhite,
                     )
                 }
             },
@@ -392,7 +395,7 @@ private fun Title(
         text = title,
         fontSize = 30.sp, // Reduced from 48.sp — still bold and prominent, fits longer names
         fontWeight = FontWeight.Bold,
-        color = Color.White,
+        color = SkWhite,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         modifier =

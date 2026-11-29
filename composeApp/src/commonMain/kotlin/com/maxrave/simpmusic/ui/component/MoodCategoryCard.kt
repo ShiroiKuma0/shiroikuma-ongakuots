@@ -1,5 +1,6 @@
 package com.maxrave.simpmusic.ui.component
 
+import com.maxrave.simpmusic.shiroikuma.SkWhite
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.aspectRatio
@@ -66,7 +67,7 @@ fun MoodCategoryCard(
                     val centerY = radius * 2f
                     drawCircle(
                         center = Offset(centerX, centerY),
-                        color = Color.White,
+                        color = SkWhite,
                         radius = radius,
                     )
                     val badgeSize = size.copy(width = radius * 3f, height = radius * 3f)
@@ -100,7 +101,7 @@ fun MoodCategoryCard(
         Text(
             text = title,
             style = typo().titleSmall,
-            color = Color.White,
+            color = SkWhite,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             modifier =
