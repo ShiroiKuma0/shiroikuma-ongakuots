@@ -1,5 +1,7 @@
 package com.maxrave.simpmusic.ui.screen.other
 
+import com.maxrave.simpmusic.shiroikuma.SkBlack
+import com.maxrave.simpmusic.shiroikuma.m3.TextButton
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.fadeIn
@@ -32,7 +34,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -139,7 +140,7 @@ fun PodcastScreen(
     }
 
     // Background gradient from the artwork, held and faded (see UIExt.rememberPaletteColor).
-    val gradientColors = listOf(rememberPaletteColor(paletteState.palette) { it.getColorFromPalette() }, Color.Black)
+    val gradientColors = listOf(rememberPaletteColor(paletteState.palette) { it.getColorFromPalette() }, SkBlack)
 
     LaunchedEffect(key1 = podcastId) {
         if ((uiState as? PodcastUIState.Success)?.id == podcastId) {
@@ -157,7 +158,7 @@ fun PodcastScreen(
                     modifier =
                         Modifier
                             .fillMaxWidth()
-                            .background(Color.Black),
+                            .background(SkBlack),
                     state = lazyState,
                 ) {
                     item(contentType = "header") {
@@ -187,7 +188,7 @@ fun PodcastScreen(
                                             .fillMaxWidth()
                                             .height(180.dp)
                                             .align(Alignment.BottomCenter)
-                                            .background(artworkScrimBrush(Color.Black)),
+                                            .background(artworkScrimBrush(SkBlack)),
                                 )
                             }
                             Column(

@@ -1,5 +1,10 @@
 package com.maxrave.simpmusic.ui.screen.library
 
+import com.maxrave.simpmusic.shiroikuma.SkRed
+import com.maxrave.simpmusic.shiroikuma.SkGray
+import com.maxrave.simpmusic.shiroikuma.SkBlack
+import com.maxrave.simpmusic.shiroikuma.m3.AlertDialog
+import com.maxrave.simpmusic.shiroikuma.m3.TextButton
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateContentSize
@@ -46,7 +51,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import com.maxrave.simpmusic.expect.ui.DesktopMiniPlayerClearance
@@ -63,7 +67,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -396,7 +399,7 @@ fun LocalPlaylistScreen(
         snapshotFlow { paletteState.palette }
             .distinctUntilChanged()
             .collectLatest {
-                viewModel.setBrush(listOf(it.getColorFromPalette(), Color.Black))
+                viewModel.setBrush(listOf(it.getColorFromPalette(), SkBlack))
             }
     }
 
@@ -418,9 +421,9 @@ fun LocalPlaylistScreen(
         if (titleColors.size >= 2) {
             lerp(titleColors[0], titleColors[1], 0.5f)
         } else {
-            titleColors.firstOrNull() ?: Color.Black
+            titleColors.firstOrNull() ?: SkBlack
         }
-    val mutedPaletteBg = rememberPaletteColor(paletteState.palette, fallback = lerp(titleBase, Color.Black, 0.3f))
+    val mutedPaletteBg = rememberPaletteColor(paletteState.palette, fallback = lerp(titleBase, SkBlack, 0.3f))
 
     // Loading dialog
     val showLoadingDialog by viewModel.showLoadingDialog.collectAsStateWithLifecycle()
@@ -527,7 +530,7 @@ fun LocalPlaylistScreen(
                             // Apple Music-style: edge-to-edge artwork + liquid glass buttons.
                             // Glass buttons MUST be siblings of the backdrop source (not children)
                             // to avoid render feedback loop / RuntimeShader crash.
-                            val artworkBackdrop = rememberBackdrop(Color.Black)
+                            val artworkBackdrop = rememberBackdrop(SkBlack)
                             Box(
                                 modifier =
                                     Modifier
@@ -1269,7 +1272,7 @@ fun LocalPlaylistScreen(
                                         }
                                         Spacer(modifier = Modifier.size(12.dp))
                                         HorizontalDivider(
-                                            color = Color.Gray,
+                                            color = SkGray,
                                             thickness = 0.5.dp,
                                         )
                                         Spacer(modifier = Modifier.size(8.dp))
@@ -1486,7 +1489,7 @@ fun LocalPlaylistScreen(
                     SongSelectionAction(
                         icon = SimpIcons.Delete,
                         label = removeLabel,
-                        tint = Color.Red,
+                        tint = SkRed,
                     ) {
                         selectionViewModel.removeFromLocalPlaylist(
                             uiState.id,
