@@ -1,16 +1,17 @@
 package com.maxrave.simpmusic.ui.component
 
+import com.maxrave.simpmusic.shiroikuma.SkRed
+import com.maxrave.simpmusic.shiroikuma.m3.AlertDialog
+import com.maxrave.simpmusic.shiroikuma.m3.TextButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -141,7 +142,7 @@ private fun VoteRow(
                     Text(
                         text = voteState.state.message,
                         style = typo().bodySmall,
-                        color = Color.Red,
+                        color = SkRed,
                     )
                 }
 

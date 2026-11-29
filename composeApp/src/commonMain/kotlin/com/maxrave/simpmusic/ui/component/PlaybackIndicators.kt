@@ -1,5 +1,6 @@
 package com.maxrave.simpmusic.ui.component
 
+import com.maxrave.simpmusic.shiroikuma.SkWhite
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -133,7 +134,7 @@ private fun audioBarHeight(
 @Composable
 fun DownloadingIndicator(
     modifier: Modifier = Modifier,
-    color: Color = Color.White,
+    color: Color = SkWhite,
 ) {
     val transition = rememberInfiniteTransition(label = "downloading")
     val phase by transition.animateFloat(

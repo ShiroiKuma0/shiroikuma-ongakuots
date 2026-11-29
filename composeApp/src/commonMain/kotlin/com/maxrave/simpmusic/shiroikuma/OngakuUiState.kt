@@ -35,13 +35,17 @@ class OngakuUiState(
             dataStore.getString(OngakuUi.KEY).collect { raw ->
                 val loaded = OngakuUi.fromJson(raw).sane()
                 // Ignore the echo of our own write; anything else (a restore, another process) wins.
-                if (loaded != _ui.value) _ui.value = loaded
+                if (loaded != _ui.value) {
+                    _ui.value = loaded
+                    SkLive.ui = loaded
+                }
             }
         }
     }
 
     fun update(next: OngakuUi) {
         _ui.value = next.sane()
+        SkLive.ui = _ui.value
         scope.launch { persistNow() }
     }
 
@@ -103,6 +107,9 @@ fun OngakuUi.sane(): OngakuUi =
         iconSizeDp = iconSizeDp.coerceIn(12, 44),
         rowPaddingDp = rowPaddingDp.coerceIn(0, 20),
         colors = colors.filterKeys { ColorSlot.byId(it) != null },
+        roles = roles.filterKeys { SkRole.byId(it) != null },
+        sectionOrder = sectionOrder.filter { SkSection.byId(it) != null }.distinct(),
+        sectionsOpen = sectionsOpen.filter { SkSection.byId(it) != null }.distinct(),
         recent = recent.take(24),
     )
 

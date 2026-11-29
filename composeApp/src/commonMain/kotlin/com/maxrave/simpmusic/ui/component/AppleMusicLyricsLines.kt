@@ -1,5 +1,6 @@
 package com.maxrave.simpmusic.ui.component
 
+import com.maxrave.simpmusic.shiroikuma.SkWhite
 import com.maxrave.simpmusic.shiroikuma.LocalOngakuUi
 import com.maxrave.simpmusic.shiroikuma.ColorSlot
 import androidx.compose.animation.core.animateDpAsState
@@ -94,7 +95,7 @@ internal val AppleMusicPendingWordColor: Color
 @Composable
 internal fun appleMusicSungColor(): Color {
     val ui = LocalOngakuUi.current
-    return if (ui.enabled) ui.c(ColorSlot.LYRIC_ACTIVE) else Color.White
+    return if (ui.enabled) ui.c(ColorSlot.LYRIC_ACTIVE) else SkWhite
 }
 
 /**
@@ -151,7 +152,7 @@ internal val AppleMusicLyricCornerRadius = 8.dp
 internal val AppleMusicLyricPressedBackground: Color
     @Composable get() {
         val ui = LocalOngakuUi.current
-        return if (ui.enabled) ui.c(ColorSlot.TEXT).copy(alpha = 0.067f) else Color.White.copy(alpha = 0.067f)
+        return if (ui.enabled) ui.c(ColorSlot.TEXT).copy(alpha = 0.067f) else SkWhite.copy(alpha = 0.067f)
     }
 
 // FlowRow lays wrapped words out itself and ignores lineHeight entirely, so the rich-sync path
@@ -166,7 +167,7 @@ internal val AppleMusicWrappedLineSpacing = 2.dp
 internal val AppleMusicTranslatedColor: Color
     @Composable get() {
         val ui = LocalOngakuUi.current
-        return if (ui.enabled) ui.c(ColorSlot.LYRIC_ACTIVE).copy(alpha = 0.78f) else Color.White.copy(alpha = 0.78f)
+        return if (ui.enabled) ui.c(ColorSlot.LYRIC_ACTIVE).copy(alpha = 0.78f) else SkWhite.copy(alpha = 0.78f)
     }
 
 // A shade under the translation's: on a line carrying original + reading + translation, the
@@ -174,7 +175,7 @@ internal val AppleMusicTranslatedColor: Color
 internal val AppleMusicRomanizedColor: Color
     @Composable get() {
         val ui = LocalOngakuUi.current
-        return if (ui.enabled) ui.c(ColorSlot.LYRIC_ACTIVE).copy(alpha = 0.62f) else Color.White.copy(alpha = 0.62f)
+        return if (ui.enabled) ui.c(ColorSlot.LYRIC_ACTIVE).copy(alpha = 0.62f) else SkWhite.copy(alpha = 0.62f)
     }
 
 // The same for a sheet timed by the line. This is the single biggest signal separating the sung line

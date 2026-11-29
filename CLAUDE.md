@@ -97,7 +97,12 @@ impossible from this repo alone, so `maxrave-dev/core` is forked as well (白い
 | App-icon picker removed | upstream's five selectable icons; the launcher entry and the shortcuts metadata sit on `MainActivity` again instead of on `<activity-alias>` entries, and `currentAppIcon()` returns null so the Settings row hides itself | `AndroidManifest.xml`, `expect/AppIcon.android.kt` |
 | In-app updater removed | the three update rows and the start-up check — the release URL lives in the `core` submodule and could only offer upstream's APK, which cannot install over ours | `SettingScreen.kt`, `MainActivity.kt` |
 | Own backup folder | `Download/shiroikuma-ongakuots`, `shiroikuma-ongakuots_backup_*.zip` | `AutoBackupWorker.kt` |
-| 白い熊 音楽乙 UI page | the fork's configuration hub — 23 colour slots in 7 groups, fonts, sizes, shapes, Export/Import, automation | `shiroikuma/OngakuUiScreen.kt` + `OngakuUi.kt` + `OngakuUiState.kt` + `OngakuPickers.kt` + `OngakuSurfaces.kt` |
+| 白い熊 音楽乙 UI page | the fork's configuration hub — a folding accordion with a draggable chip index, “App language” first, 24 foundation colours and the item roles each in the section of its item, fonts, sizes, shapes, Export/Import, automation, Maintenance | `shiroikuma/OngakuUiScreen.kt` + `OngakuUi.kt` + `OngakuUiState.kt` + `OngakuPickers.kt` + `OngakuSurfaces.kt` |
+| Role table and section registry | `SkRole` (every item's own colour, each default derived from a foundation slot or written once at the top), `SkSection` (id, title, kind, icon — read by heading and chip alike), `SkText` / `sk(en, ja)` for the fork's own strings, `SkLive` for non-composable reads | `shiroikuma/SkRoles.kt` |
+| Family widgets | pill, outlined switch, menu row, toggle row, glyphs, and the role-backed stand-ins for Compose's named colours (`SkWhite`, `SkBlack`, …) | `shiroikuma/SkWidgets.kt` |
+| Material drop-ins | `Button`, `TextButton`, `OutlinedButton`, `FilledTonalButton`, `ElevatedButton`, `FloatingActionButton`, `Switch`, `Checkbox`, `RadioButton`, `Slider`, `AlertDialog`, `DropdownMenuItem`, `showToast` — Material's names and parameters, Material's own widget while the theme is off | `shiroikuma/m3/SkM3.kt`, switched in by `tools/shiroikuma/apply_imports.py` |
+| Settings rows | icon and role told from the key of the row's title, pills, outlined switch, left rule; the settings card's ground and frame; the glass switch | `shiroikuma/SkSettingRows.kt`, one hook in `ui/component/SettingItem.kt` |
+| App language | the short list written once, the dialog, the “System default” flag, re-assertion at start | `shiroikuma/SkLanguage.kt`, `res/xml/locale_config.xml`, one line in `MainActivity.kt`, one filter in `SettingScreen.kt` |
 | Entry points | long-press the home settings cog (it sits in the Create pill since 2.4.0); a group at the top of Settings | `CreateSheet.kt` `CreateActions(onSettingsLongClick)` called from `HomeScreen.kt`; `SettingScreen.kt`, group `白い熊 音楽乙` inside item `user_interface` |
 | Category ZIP backup | headless engine + the Kōjiki panel | `shiroikuma/SkBackup.android.kt`, `SkExportImportPanel.android.kt` |
 | 保存復元 automation | receiver + foreground service + token | `shiroikuma/automation/{StateExportReceiver,StateExportService,ExportControl,AutomationAuth}.kt` |
@@ -143,12 +148,35 @@ Lyrics carry a deliberate inversion: a line **not** being sung is yellow and the
 **white** (`LYRIC_ACTIVE`), word-by-word included — the current line is marked by going white
 against yellow rather than by everything else going faint (白い熊, 2026-08-16).
 
+### The family look reaches upstream by import lines — run the script after every sync
+
+Buttons, switches, dialogs, menu items, marks, sliders and toasts are **drop-ins** in
+`shiroikuma/m3/SkM3.kt`: each carries Material's name and parameters, so an upstream screen takes
+it by one changed import and its call sites stay as upstream wrote them. Compose's named colours in
+upstream's screens (`Color.White`, `Color.Black`, the greys, red, green) are rewritten to
+role-backed names. **`tools/shiroikuma/apply_imports.py` makes both changes; run it after every
+rebase, and `--check` must then report 0 files.** A new upstream screen is unthemed until it has
+run. Exempt: `ValueSlider.kt` (the state-driven `Slider` overload), `ui/theme/`, `ui/icon/`, and
+the pictures that leave the app (share cards, Wrapped, the receipt) and the sync screens' QR codes.
+
+Hooks that are not import lines, each marked `// shiroikuma fork:` — `SettingItem` and
+`SettingGroup`, `ActionButton` / `CheckBoxActionButton` / `SheetSurface` in `ModalBottomSheet.kt`,
+`NowPlayingExpressiveTheme`, `isLiquidGlassEnabled` in `App.kt` and `MiniPlayer.kt` (through
+`skGlass`), and the two `SkDestructive` wrappers round confirmations that delete.
+
+Three traps worth knowing: `App()` reads the glass switch **before** it enters `AppTheme`, so
+`skGlass` reads `SkLive.ui`, not `LocalOngakuUi`; a settings row's left rule is **drawn**, never
+laid out with an intrinsic height, because a row may carry a layout that cannot answer one; and a
+heading underlined as wide as its words is sized with `IntrinsicSize.Max` — with `Min` a Japanese
+title shrinks to one character.
+
 ### Fork behaviour is settable, not baked in
 
 白い熊's standing instruction is that the UI page hold **all our changes and modifiable configs**, so
 the fork's behavioural departures from stock are switches under **Fork behaviour** rather than
-decisions hardcoded: flat player backdrop, flat page backgrounds, traced transport button, traced
-action buttons, house mini player, band side rules, and frames. Each defaults to the fork's
+decisions hardcoded: flat player backdrop, flat page backgrounds, flat surfaces instead of liquid
+glass, players in the theme's colours, traced transport button, traced action buttons, house mini
+player, band side rules, and frames. Each defaults to the fork's
 behaviour and restores upstream's when turned off — which also makes the section a way to see
 exactly what the fork changed, one switch at a time.
 

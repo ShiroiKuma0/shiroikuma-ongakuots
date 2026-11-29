@@ -18,6 +18,8 @@ import com.maxrave.simpmusic.ui.screen.home.analytics.formatChartDay
 import com.maxrave.simpmusic.ui.component.share.ShareItemSheet
 import com.maxrave.simpmusic.ui.component.share.ShareCardItem
 import com.maxrave.domain.data.entities.SongEntity
+import com.maxrave.simpmusic.shiroikuma.SkBlack
+import com.maxrave.simpmusic.shiroikuma.m3.TextButton
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateColorAsState
@@ -65,7 +67,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -365,7 +366,7 @@ fun ArtistScreen(
                                 // Edge-to-edge artwork (the artist's video plays on top of it when available).
                                 // Glass back button MUST be a sibling of the backdrop source
                                 // (not a child) to avoid render feedback loop / RuntimeShader crash.
-                                val artworkBackdrop = rememberBackdrop(Color.Black)
+                                val artworkBackdrop = rememberBackdrop(SkBlack)
                                 // Portrait fills a SQUARE frame, so the URL is clamped to a square
                                 // size there (logic from commit 5e596c5b). Landscape keeps YouTube's
                                 // own wide banner (e.g. w2880-h1200) instead: squaring the source
@@ -480,7 +481,7 @@ fun ArtistScreen(
                                                                 drawRect(
                                                                     brush =
                                                                         Brush.verticalGradient(
-                                                                            colors = listOf(Color.Transparent, Color.Black),
+                                                                            colors = listOf(Color.Transparent, SkBlack),
                                                                             startY = size.height - 200.dp.toPx(),
                                                                             endY = size.height,
                                                                         ),
@@ -496,7 +497,7 @@ fun ArtistScreen(
                                             modifier =
                                                 Modifier
                                                     .fillMaxSize()
-                                                    .background(Color.Black.copy(alpha = 0.05f)),
+                                                    .background(SkBlack.copy(alpha = 0.05f)),
                                         )
                                         // Color scrim is a SEPARATE, taller box: the blur stays at 200dp so
                                         // its cost doesn't grow, while the color gets 70% of the artwork
@@ -849,7 +850,7 @@ fun ArtistScreen(
                             )
                         },
                         onOpenActions = { showSelectionSheet = true },
-                        containerColor = Color.Black,
+                        containerColor = SkBlack,
                     )
                 }
                 if (showSelectionSheet) {
@@ -1544,7 +1545,7 @@ private fun LikedSongsSection(
                             .align(Alignment.BottomEnd)
                             .size(20.dp)
                             .clip(CircleShape)
-                            .background(Color.Black)
+                            .background(SkBlack)
                             .padding(3.dp),
                 )
             }
