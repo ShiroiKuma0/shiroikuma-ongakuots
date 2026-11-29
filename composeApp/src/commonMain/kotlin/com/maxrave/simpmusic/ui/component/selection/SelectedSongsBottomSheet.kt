@@ -1,5 +1,6 @@
 package com.maxrave.simpmusic.ui.component.selection
 
+import com.maxrave.simpmusic.shiroikuma.SkBlack
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -90,7 +91,7 @@ fun SelectedSongsBottomSheet(
             containerColor = Color.Transparent,
             contentColor = Color.Transparent,
             dragHandle = null,
-            scrimColor = Color.Black.copy(alpha = .5f),
+            scrimColor = SkBlack.copy(alpha = .5f),
             contentWindowInsets = { WindowInsets(0, 0, 0, 0) },
         ) {
             SheetSurface {

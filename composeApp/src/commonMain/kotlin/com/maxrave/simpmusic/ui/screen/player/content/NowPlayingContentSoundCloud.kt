@@ -1,5 +1,7 @@
 package com.maxrave.simpmusic.ui.screen.player.content
 
+import com.maxrave.simpmusic.shiroikuma.SkWhite
+import com.maxrave.simpmusic.shiroikuma.SkBlack
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.LinearEasing
@@ -219,10 +221,10 @@ private fun SoundCloudLyricsPage(
     onBack: () -> Unit,
 ) {
     val paletteColor = state.startColor.value
-    val seedColor = if (paletteColor == Color.Black) seed else paletteColor
+    val seedColor = if (paletteColor == SkBlack) seed else paletteColor
     val localDensity = LocalDensity.current
     PlatformBackHandler(enabled = true, onBack = onBack)
-    Box(modifier = Modifier.fillMaxSize().background(Color.Black)) {
+    Box(modifier = Modifier.fillMaxSize().background(SkBlack)) {
         AppleMusicArtworkBackdrop(state = state, actions = actions, seedColor = seedColor)
         AppleMusicLyricsView(
             state = state,
@@ -764,7 +766,7 @@ private fun SoundCloudPlaybackStatus(state: NowPlayingContentState) = LeftToRigh
                             brush =
                                 Brush.horizontalGradient(
                                     0f to colors.onSurface.copy(alpha = 0.45f),
-                                    0.5f to Color.White,
+                                    0.5f to SkWhite,
                                     1f to colors.onSurface.copy(alpha = 0.45f),
                                     startX = head,
                                     endX = head + span,

@@ -1,5 +1,6 @@
 package com.maxrave.simpmusic.viewModel
 
+import com.maxrave.simpmusic.shiroikuma.SkBlack
 import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.viewModelScope
 import com.maxrave.common.Config
@@ -286,7 +287,7 @@ data class AlbumUIState(
     val audioPlaylistId: String = "",
     val title: String = "",
     val thumbnail: String? = null,
-    val colors: List<Color> = listOf(Color.Black, Color.Black),
+    val colors: List<Color> = listOf(SkBlack, SkBlack),
     val artist: Artist =
         Artist(
             id = null,

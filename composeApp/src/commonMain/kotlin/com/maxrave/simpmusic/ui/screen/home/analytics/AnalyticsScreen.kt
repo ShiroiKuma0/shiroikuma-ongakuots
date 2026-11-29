@@ -1,5 +1,7 @@
 package com.maxrave.simpmusic.ui.screen.home.analytics
 
+import com.maxrave.simpmusic.shiroikuma.SkBlack
+import com.maxrave.simpmusic.shiroikuma.m3.DropdownMenuItem
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -24,7 +26,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -303,7 +304,7 @@ fun AnalyticsScreen(
     // The glass buttons refract whatever the list has drawn, so the LIST is the backdrop source
     // and the buttons are its SIBLINGS. Nesting them inside the source is the render-feedback
     // loop that kills the RuntimeShader — see the note in AlbumScreen.
-    val headerBackdrop = rememberBackdrop(skFlatPage ?: Color.Black)
+    val headerBackdrop = rememberBackdrop(skFlatPage ?: SkBlack)
 
     BoxWithConstraints(
         modifier =
@@ -471,7 +472,7 @@ fun AnalyticsScreen(
                 },
                 onOpenActions = { showSelectionSheet = true },
                 modifier = Modifier.align(Alignment.TopCenter),
-                containerColor = skFlatPage ?: Color.Black,
+                containerColor = skFlatPage ?: SkBlack,
             )
         }
 

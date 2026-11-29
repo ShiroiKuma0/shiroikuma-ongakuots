@@ -1,5 +1,8 @@
 package com.maxrave.simpmusic.ui.component
 
+import com.maxrave.simpmusic.shiroikuma.SkGray
+import com.maxrave.simpmusic.shiroikuma.SkDarkGray
+import com.maxrave.simpmusic.shiroikuma.SkBlack
 import androidx.compose.animation.Animatable
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
@@ -260,7 +263,7 @@ fun FullscreenLyricsContent(
     // Glass source for the Desktop chrome. Each layout marks its own background with it, and the
     // pills are always drawn as siblings of that background — nesting them inside the source is
     // the render-feedback loop that crashes the RuntimeShader.
-    val backdrop = rememberBackdrop(Color.Black)
+    val backdrop = rememberBackdrop(SkBlack)
 
     Box(
         modifier =
@@ -268,7 +271,7 @@ fun FullscreenLyricsContent(
                 .fillMaxSize()
                 // The sheet host paints black under this page. The Popup host on Desktop paints
                 // nothing, and the gradient's translucent stops would let the app show through.
-                .background(Color.Black)
+                .background(SkBlack)
                 .clickable(
                     indication = null,
                     interactionSource = remember { MutableInteractionSource() },
@@ -544,8 +547,8 @@ fun FullscreenLyricsContent(
                                                             ).clip(
                                                                 RoundedCornerShape(8.dp),
                                                             ),
-                                                    color = skProgress(Color.Gray),
-                                                    trackColor = skProgressTrack(Color.DarkGray),
+                                                    color = skProgress(SkGray),
+                                                    trackColor = skProgressTrack(SkDarkGray),
                                                     strokeCap = StrokeCap.Round,
                                                 )
                                             }
@@ -562,8 +565,8 @@ fun FullscreenLyricsContent(
                                                             ).clip(
                                                                 RoundedCornerShape(8.dp),
                                                             ),
-                                                    color = skProgress(Color.Gray),
-                                                    trackColor = skProgressTrack(Color.DarkGray),
+                                                    color = skProgress(SkGray),
+                                                    trackColor = skProgressTrack(SkDarkGray),
                                                     strokeCap = StrokeCap.Round,
                                                     drawStopIndicator = {},
                                                 )
@@ -844,7 +847,7 @@ private fun FullscreenLyricsLandscape(
                 AppleMusicArtworkBackdrop(
                     state = state,
                     actions = actions,
-                    seedColor = if (paletteColor == Color.Black) seed else paletteColor,
+                    seedColor = if (paletteColor == SkBlack) seed else paletteColor,
                 )
             } else if (rememberAnimatedLyricsBackground()) {
                 LyricsFlowBackground(
@@ -1217,7 +1220,7 @@ internal fun AnimatedLyricsGradientBackground(
     // background. With the flat-player-backdrop behaviour on it stays on `color` the whole way,
     // like the player backdrop; with the flag off, upstream's ramp is back.
     val skUi = LocalOngakuUi.current
-    val gradientTail = if (skUi.enabled && skUi.flatPlayerBackdrop) color else Color.Black
+    val gradientTail = if (skUi.enabled && skUi.flatPlayerBackdrop) color else SkBlack
     val endColor = remember { Animatable(gradientTail) }
 
     // Dynamic gradient animation - MULTIPLE DIRECTIONS

@@ -252,6 +252,9 @@ class MainActivity : AppCompatActivity() {
             }
         }
         viewModel.getLocation()
+        // shiroikuma fork: the app's own language is applied again at every start — EMUI does not keep
+        // it across a sideloaded update.
+        lifecycleScope.launch { com.maxrave.simpmusic.shiroikuma.SkLanguage.reassert(org.koin.mp.KoinPlatform.getKoin().get()) }
 
         setContent {
             App(viewModel)
