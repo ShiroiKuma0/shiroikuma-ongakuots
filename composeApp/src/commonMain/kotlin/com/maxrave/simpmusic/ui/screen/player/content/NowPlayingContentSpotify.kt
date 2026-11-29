@@ -2,6 +2,12 @@
 
 package com.maxrave.simpmusic.ui.screen.player.content
 
+import com.maxrave.simpmusic.shiroikuma.SkWhite
+import com.maxrave.simpmusic.shiroikuma.SkLightGray
+import com.maxrave.simpmusic.shiroikuma.SkGray
+import com.maxrave.simpmusic.shiroikuma.SkDarkGray
+import com.maxrave.simpmusic.shiroikuma.SkBlack
+import com.maxrave.simpmusic.shiroikuma.m3.TextButton
 import androidx.compose.animation.Animatable
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
@@ -66,7 +72,6 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -327,7 +332,7 @@ fun NowPlayingContentSpotify(
                                 )
                             }
                     } else {
-                        Modifier.background(skPlayerBackdrop(Color.Black))
+                        Modifier.background(skPlayerBackdrop(SkBlack))
                     },
                 ),
         ) {
@@ -365,7 +370,7 @@ fun NowPlayingContentSpotify(
                         // shiroikuma fork: the page gradient starts on the player backdrop slot rather
                         // than raw black, so a PLAYER_BG that is not black does not flash black first.
                         // Read out here — remember{} is not composable scope.
-                        val pageBackdrop = skPlayerBackdrop(Color.Black)
+                        val pageBackdrop = skPlayerBackdrop(SkBlack)
                         val pageStartColor =
                             remember(pageTrack?.videoId) {
                                 Animatable(pageBackdrop)
@@ -423,7 +428,7 @@ fun NowPlayingContentSpotify(
                                                     colors =
                                                         listOf(
                                                             pageStartColor.value,
-                                                            Color.Black,
+                                                            SkBlack,
                                                         ),
                                                     start = state.gradientOffset.start,
                                                     end = state.gradientOffset.end,
@@ -487,7 +492,7 @@ fun NowPlayingContentSpotify(
                                                     .background(
                                                         smoothScrimBrush(
                                                             from = overlay,
-                                                            to = skPlayerBackdrop(Color.Black),
+                                                            to = skPlayerBackdrop(SkBlack),
                                                             startFraction = 0.2f,
                                                         ),
                                                     ),
@@ -511,8 +516,8 @@ fun NowPlayingContentSpotify(
                                                     .fillMaxSize()
                                                     .background(
                                                         smoothScrimBrush(
-                                                            from = skPlayerBackdrop(Color.Black).copy(alpha = 0f),
-                                                            to = skPlayerBackdrop(Color.Black),
+                                                            from = skPlayerBackdrop(SkBlack).copy(alpha = 0f),
+                                                            to = skPlayerBackdrop(SkBlack),
                                                             startFraction = 0.92f,
                                                             endFraction = 0.97f,
                                                         ),
@@ -637,7 +642,7 @@ fun NowPlayingContentSpotify(
                                                     Modifier
                                                         .aspectRatio(state.videoAspectRatio)
                                                         .clip(ArtworkShape)
-                                                        .background(Color.Black),
+                                                        .background(SkBlack),
                                             ) {
                                                 Box(Modifier.fillMaxSize()) {
                                                     MediaPlayerViewWithSubtitle(
@@ -793,7 +798,7 @@ fun NowPlayingContentSpotify(
                                                     .shadow(
                                                         elevation = 3.dp,
                                                         shape = ArtworkShape,
-                                                        spotColor = Color.Black.copy(alpha = 0.4f),
+                                                        spotColor = SkBlack.copy(alpha = 0.4f),
                                                         ambientColor = Color.Transparent,
                                                     ),
                                         ) {
@@ -1222,8 +1227,8 @@ fun NowPlayingContentSpotify(
                                                     .fillMaxSize()
                                                     .background(
                                                         smoothScrimBrush(
-                                                            from = Color.Black.copy(alpha = 0f),
-                                                            to = Color.Black.copy(alpha = 0.85f),
+                                                            from = SkBlack.copy(alpha = 0f),
+                                                            to = SkBlack.copy(alpha = 0.85f),
                                                         ),
                                                     ),
                                         )
@@ -1538,8 +1543,8 @@ fun NowPlayingContentSpotify(
                                                     .matchParentSize()
                                                     .background(
                                                         smoothScrimBrush(
-                                                            from = Color.Black.copy(alpha = 0.6f),
-                                                            to = Color.Black.copy(alpha = 0f),
+                                                            from = SkBlack.copy(alpha = 0.6f),
+                                                            to = SkBlack.copy(alpha = 0f),
                                                             endFraction = 0.4f,
                                                         ),
                                                     ),
@@ -1764,7 +1769,7 @@ fun NowPlayingContentSpotify(
                                 Box(modifier = Modifier.size(48.dp), contentAlignment = Alignment.Center) {
                                     CircularProgressIndicator(
                                         modifier = Modifier.size(18.dp),
-                                        color = skProgress(Color.LightGray),
+                                        color = skProgress(SkLightGray),
                                         strokeWidth = 3.dp,
                                     )
                                 }
@@ -1792,7 +1797,7 @@ fun NowPlayingContentSpotify(
                                         shape = RoundedCornerShape(4.dp),
                                     ),
                             color = skOnPlayer(),
-                            trackColor = skProgressTrack(Color.Gray.copy(alpha = 0.4f)),
+                            trackColor = skProgressTrack(SkGray.copy(alpha = 0.4f)),
                             strokeCap = StrokeCap.Round,
                             drawStopIndicator = {},
                         )
@@ -2009,8 +2014,8 @@ internal fun ColumnScope.SpotifyPlaybackControls(
                                     ).clip(
                                         RoundedCornerShape(8.dp),
                                     ),
-                            color = skProgress(Color.Gray),
-                            trackColor = skProgressTrack(Color.DarkGray),
+                            color = skProgress(SkGray),
+                            trackColor = skProgressTrack(SkDarkGray),
                             strokeCap = StrokeCap.Round,
                         )
                     }
@@ -2027,9 +2032,9 @@ internal fun ColumnScope.SpotifyPlaybackControls(
                                     ).clip(
                                         RoundedCornerShape(8.dp),
                                     ),
-                            color = skProgress(Color.Gray),
+                            color = skProgress(SkGray),
                             trackColor =
-                                Color.Gray.copy(
+                                SkGray.copy(
                                     alpha = 0.6f,
                                 ),
                             strokeCap = StrokeCap.Round,
@@ -2156,7 +2161,7 @@ internal fun ColumnScope.SpotifyPlaybackControls(
                                 0f to labelColor.copy(alpha = 0.45f),
                                 // The sweep head is PURE white, not the resting label colour — the label
                                 // colour is an adaptive grey, and a grey gleam reads as no gleam at all.
-                                0.5f to Color.White,
+                                0.5f to SkWhite,
                                 1f to labelColor.copy(alpha = 0.45f),
                                 startX = shimmerHead,
                                 endX = shimmerHead + shimmerSpan,

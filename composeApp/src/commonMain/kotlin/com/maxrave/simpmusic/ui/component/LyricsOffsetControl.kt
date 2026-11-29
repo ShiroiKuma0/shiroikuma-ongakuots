@@ -1,5 +1,6 @@
 package com.maxrave.simpmusic.ui.component
 
+import com.maxrave.simpmusic.shiroikuma.SkWhite
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Row
@@ -51,8 +52,8 @@ fun LyricsOffsetBar(
     offsetMs: Int,
     onOffsetChange: (Int) -> Unit,
     modifier: Modifier = Modifier,
-    containerColor: Color = Color.White.copy(alpha = 0.24f),
-    contentColor: Color = Color.White,
+    containerColor: Color = SkWhite.copy(alpha = 0.24f),
+    contentColor: Color = SkWhite,
 ) {
     // ponytail: each step adds to the value last composed, so two taps inside one DataStore round
     // trip count once. Fine for fingers; give DataStoreManager an atomic adjust if the buttons

@@ -1,5 +1,6 @@
 package com.maxrave.simpmusic.ui.screen.player.content
 
+import com.maxrave.simpmusic.shiroikuma.SkWhite
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationVector4D
 import androidx.compose.foundation.ScrollState
@@ -60,7 +61,7 @@ internal fun NowPlayingScreenData.fullscreenCanvas(): NowPlayingScreenData.Canva
  * becomes a veil of white instead. Unspecified elsewhere: the style's own text style decides.
  */
 internal fun NowPlayingContentState.secondaryTextColor(): Color =
-    if (screenData.canvasData?.isAnimatedArtwork() == true) Color.White.copy(alpha = 0.7f) else Color.Unspecified
+    if (screenData.canvasData?.isAnimatedArtwork() == true) SkWhite.copy(alpha = 0.7f) else Color.Unspecified
 
 // Backdrop behind the player. A dark surface rather than pure black: #000000 reads as a hole
 // next to the artwork-tinted gradient and cards, which is why Spotify sits its player on a

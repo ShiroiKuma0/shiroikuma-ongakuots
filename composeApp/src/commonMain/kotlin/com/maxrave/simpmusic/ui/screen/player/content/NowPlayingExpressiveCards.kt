@@ -1,5 +1,7 @@
 package com.maxrave.simpmusic.ui.screen.player.content
 
+import com.maxrave.simpmusic.shiroikuma.SkBlack
+import com.maxrave.simpmusic.shiroikuma.m3.TextButton
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateContentSize
@@ -49,7 +51,6 @@ import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -265,7 +266,7 @@ internal fun ExpressiveArtworkCardPage(
                                 .background(
                                     smoothScrimBrush(
                                         from = overlay,
-                                        to = skPlayerBackdrop(Color.Black),
+                                        to = skPlayerBackdrop(SkBlack),
                                         startFraction = 0.2f,
                                     ),
                                 ),
@@ -277,8 +278,8 @@ internal fun ExpressiveArtworkCardPage(
                                 .fillMaxSize()
                                 .background(
                                     smoothScrimBrush(
-                                        from = skPlayerBackdrop(Color.Black).copy(alpha = 0f),
-                                        to = skPlayerBackdrop(Color.Black),
+                                        from = skPlayerBackdrop(SkBlack).copy(alpha = 0f),
+                                        to = skPlayerBackdrop(SkBlack),
                                         startFraction = 0.92f,
                                         endFraction = 0.97f,
                                     ),
@@ -377,7 +378,7 @@ internal fun ExpressiveArtworkCardPage(
                             modifier =
                                 Modifier
                                     .fillMaxSize()
-                                    .background(Color.Black),
+                                    .background(SkBlack),
                         ) {
                             Box(Modifier.fillMaxSize()) {
                                 MediaPlayerViewWithSubtitle(
@@ -789,8 +790,8 @@ internal fun ExpressiveBelowTheFold(
                                     .matchParentSize()
                                     .background(
                                         smoothScrimBrush(
-                                            from = Color.Black.copy(alpha = 0.6f),
-                                            to = Color.Black.copy(alpha = 0f),
+                                            from = SkBlack.copy(alpha = 0.6f),
+                                            to = SkBlack.copy(alpha = 0f),
                                             endFraction = 0.4f,
                                         ),
                                     ),
