@@ -93,6 +93,7 @@ import com.kyant.backdrop.highlight.Highlight
 import com.maxrave.common.Config.MAIN_PLAYER
 import com.maxrave.domain.data.model.comments.YouTubeComment
 import com.maxrave.domain.mediaservice.handler.RepeatState
+import com.maxrave.simpmusic.shiroikuma.skOnPlayer
 import com.maxrave.simpmusic.Platform
 import com.maxrave.simpmusic.expect.ui.MediaPlayerView
 import com.maxrave.simpmusic.expect.ui.MediaPlayerViewWithSubtitle
@@ -259,7 +260,7 @@ private fun SoundCloudLyricsPage(
                         Modifier
                             .size(width = 36.dp, height = 5.dp)
                             .clip(RoundedCornerShape(50))
-                            .background(Color.White.copy(alpha = 0.35f)),
+                            .background(skOnPlayer().copy(alpha = 0.35f)),
                 )
             }
         }

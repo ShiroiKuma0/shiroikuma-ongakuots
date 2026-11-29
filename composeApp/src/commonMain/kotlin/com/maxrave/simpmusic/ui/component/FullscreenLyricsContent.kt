@@ -81,6 +81,10 @@ import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.kyant.backdrop.highlight.Highlight
 import com.maxrave.domain.manager.DataStoreManager
+import com.maxrave.simpmusic.shiroikuma.skOnPlayer
+import com.maxrave.simpmusic.shiroikuma.skProgress
+import com.maxrave.simpmusic.shiroikuma.skProgressTrack
+import com.maxrave.simpmusic.shiroikuma.LocalOngakuUi
 import com.maxrave.simpmusic.Platform
 import com.maxrave.simpmusic.expect.toggleMiniPlayer
 import com.maxrave.simpmusic.expect.ui.PlatformBackdrop
@@ -305,7 +309,7 @@ fun FullscreenLyricsContent(
             )
             val rainbowColor = hsvToColor(rainbowHue, 1f, 1f)
             val sliderTrackColor by animateColorAsState(
-                targetValue = if (timelineState.isCrossfading) rainbowColor else Color.White,
+                targetValue = if (timelineState.isCrossfading) rainbowColor else skOnPlayer(),
                 animationSpec = tween(300),
                 label = "sliderCrossfadeColor",
             )
@@ -386,7 +390,7 @@ fun FullscreenLyricsContent(
                             Text(
                                 text = screenDataState.nowPlayingTitle,
                                 style = typo().labelSmall,
-                                color = Color.White,
+                                color = skOnPlayer(),
                                 maxLines = 1,
                                 modifier =
                                     Modifier
@@ -432,7 +436,7 @@ fun FullscreenLyricsContent(
                                 Text(
                                     text = screenDataState.artistName,
                                     style = typo().bodySmall,
-                                    color = Color.White.copy(alpha = 0.7f),
+                                    color = skOnPlayer().copy(alpha = 0.7f),
                                     maxLines = 1,
                                     modifier =
                                         Modifier
@@ -464,7 +468,7 @@ fun FullscreenLyricsContent(
                                 Icon(
                                     imageVector = SimpIcons.Share,
                                     contentDescription = stringResource(Res.string.share_lyrics),
-                                    tint = Color.White,
+                                    tint = skOnPlayer(),
                                 )
                             }
                         }
@@ -476,7 +480,7 @@ fun FullscreenLyricsContent(
                             Icon(
                                 imageVector = SimpIcons.MoreVert,
                                 contentDescription = "",
-                                tint = Color.White,
+                                tint = skOnPlayer(),
                             )
                         }
                     }
@@ -540,8 +544,8 @@ fun FullscreenLyricsContent(
                                                             ).clip(
                                                                 RoundedCornerShape(8.dp),
                                                             ),
-                                                    color = Color.Gray,
-                                                    trackColor = Color.DarkGray,
+                                                    color = skProgress(Color.Gray),
+                                                    trackColor = skProgressTrack(Color.DarkGray),
                                                     strokeCap = StrokeCap.Round,
                                                 )
                                             }
@@ -558,8 +562,8 @@ fun FullscreenLyricsContent(
                                                             ).clip(
                                                                 RoundedCornerShape(8.dp),
                                                             ),
-                                                    color = Color.Gray,
-                                                    trackColor = Color.DarkGray,
+                                                    color = skProgress(Color.Gray),
+                                                    trackColor = skProgressTrack(Color.DarkGray),
                                                     strokeCap = StrokeCap.Round,
                                                     drawStopIndicator = {},
                                                 )
@@ -619,8 +623,8 @@ fun FullscreenLyricsContent(
                                                     },
                                                 colors =
                                                     SliderDefaults.colors().copy(
-                                                        thumbColor = Color.White,
-                                                        activeTrackColor = Color.White,
+                                                        thumbColor = skProgress(skOnPlayer()),
+                                                        activeTrackColor = skProgress(skOnPlayer()),
                                                         inactiveTrackColor = Color.Transparent,
                                                     ),
                                                 enabled = true,
@@ -721,7 +725,7 @@ fun FullscreenLyricsContent(
                                                     showControlButtons = true
                                                 },
                                             ) {
-                                                Icon(imageVector = SimpIcons.Info, tint = Color.White, contentDescription = "")
+                                                Icon(imageVector = SimpIcons.Info, tint = skOnPlayer(), contentDescription = "")
                                             }
                                             Row(
                                                 Modifier.align(Alignment.CenterEnd),
@@ -742,7 +746,7 @@ fun FullscreenLyricsContent(
                                                 ) {
                                                     Icon(
                                                         imageVector = SimpIcons.QueueMusic,
-                                                        tint = Color.White,
+                                                        tint = skOnPlayer(),
                                                         contentDescription = "",
                                                     )
                                                 }
@@ -1042,13 +1046,13 @@ private fun FullscreenLyricsDesktopChrome(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             IconButton(onClick = onDismiss) {
-                Icon(imageVector = SimpIcons.Close, contentDescription = "", tint = Color.White)
+                Icon(imageVector = SimpIcons.Close, contentDescription = "", tint = skOnPlayer())
             }
             IconButton(onClick = { toggleMiniPlayer() }) {
                 Icon(
                     imageVector = SimpIcons.PictureInPictureAlt,
                     contentDescription = "Mini Player",
-                    tint = Color.White,
+                    tint = skOnPlayer(),
                 )
             }
         }
@@ -1082,7 +1086,7 @@ private fun FullscreenLyricsDesktopChrome(
                         } else {
                             SimpIcons.VolumeOff
                         },
-                    tint = Color.White,
+                    tint = skOnPlayer(),
                     contentDescription = if (controllerState.volume > 0f) "Mute" else "Unmute",
                 )
             }
@@ -1110,9 +1114,9 @@ private fun FullscreenLyricsDesktopChrome(
                             sliderState = sliderState,
                             colors =
                                 SliderDefaults.colors().copy(
-                                    thumbColor = Color.White,
-                                    activeTrackColor = Color.White,
-                                    inactiveTrackColor = Color.White.copy(alpha = 0.3f),
+                                    thumbColor = skProgress(skOnPlayer()),
+                                    activeTrackColor = skProgress(skOnPlayer()),
+                                    inactiveTrackColor = skOnPlayer().copy(alpha = 0.3f),
                                 ),
                             thumbTrackGapSize = 0.dp,
                             drawTick = { _, _ -> },
@@ -1166,24 +1170,11 @@ private fun FullscreenLyricsList(
                     Text(
                         text = stringResource(Res.string.unavailable),
                         style = typo().bodyMedium,
-                        color = Color.White,
+                        color = skOnPlayer(),
                         textAlign = TextAlign.Center,
                     )
                 }
             }
-        }
-        // Bottom-start, clear of the offset button at bottom-end; glass like the rest of this page's
-        // floating chrome. Shows only what the remote config places under the lyrics, and only over
-        // lyrics, as on the Apple Music player's Lyrics tab.
-        if (lyricsData != null) {
-            LyricsPromoLine(
-                backdrop = backdrop,
-                modifier =
-                    Modifier
-                        .align(Alignment.BottomStart)
-                        .padding(start = 12.dp, end = 72.dp, bottom = 12.dp),
-                sharedViewModel = sharedViewModel,
-            )
         }
         // Here rather than in either layout, so portrait, landscape and Desktop all get it. Bottom-end,
         // over the dimmest lines. Glass, like the rest of this page's floating chrome.
@@ -1222,7 +1213,12 @@ internal fun AnimatedLyricsGradientBackground(
     val startColor = remember { Animatable(color) }
     val midColor1 = remember { Animatable(color.copy(alpha = 0.95f)) }
     val midColor2 = remember { Animatable(color.copy(alpha = 0.85f)) }
-    val endColor = remember { Animatable(Color.Black) }
+    // shiroikuma fork: the gradient tail is pure black upstream, so the sheet ramps off its own
+    // background. With the flat-player-backdrop behaviour on it stays on `color` the whole way,
+    // like the player backdrop; with the flag off, upstream's ramp is back.
+    val skUi = LocalOngakuUi.current
+    val gradientTail = if (skUi.enabled && skUi.flatPlayerBackdrop) color else Color.Black
+    val endColor = remember { Animatable(gradientTail) }
 
     // Dynamic gradient animation - MULTIPLE DIRECTIONS
     // Replaces the previous `while(true) { delay(16) }` loop with a Compose
@@ -1284,7 +1280,7 @@ internal fun AnimatedLyricsGradientBackground(
         }
         launch {
             endColor.animateTo(
-                targetValue = Color.Black,
+                targetValue = gradientTail,
                 animationSpec = tween(durationMillis = 1200, easing = FastOutSlowInEasing),
             )
         }
