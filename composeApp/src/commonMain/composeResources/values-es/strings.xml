@@ -381,7 +381,7 @@
     <string name="reverb_help_predelay_meaning">Pre-delay es el silencio antes de que comience el reverb. Un tiempo alto mantiene el sonido seco y limpio, empuja los muros más lejos.</string>
     <string name="reverb_help_damping_meaning">Amortiguacion es cuando la cola comienza a perder agudos. Se oscurece más según decae. Como el aire y las superficies blandas pueden absorber los agudos.</string>
     <string name="reverb_help_mix">Mix es el porcentaje de humedad: el slider permitencuanto de la habitación puedes oír contra la señal en seco, idéntico para Android y Escritorio.</string>
-    <string name="sync_follow_to_youtube_description">Seguir a un artista en SimpMusic también se suscribe a su canal en tu cuenta de YouTube</string>
+    <string name="sync_follow_to_youtube_description">Seguir a un artista en 白い熊 音楽乙 también se suscribe a su canal en tu cuenta de YouTube</string>
     <string name="sync_follow_failed">No se pudo actualizar tu suscripción de YouTube</string>
     <string name="subscribed_on_youtube">Suscrito en YouTube</string>
     <string name="unsubscribed_on_youtube">Suscripción eliminada en YouTube</string>
@@ -751,7 +751,7 @@
     <string name="audio_output_hdmi">HDMI</string>
     <string name="import_data">Importar listas de reproducción</string>
     <string name="import_playlists_from_other_apps">Importar listas de reproducción desde otra aplicación</string>
-    <string name="import_data_intro">Importar trae en listas convertidas de Spotify u otra aplicación cliente de YT.\nHerramienta de conversión: https://www. impmusic.org/tools\nEn SimpMusic, sólo se pueden importar los archivos de la lista de reproducción en nuestro propio formato</string>
+    <string name="import_data_intro">Importar trae en listas convertidas de Spotify u otra aplicación cliente de YT.\nHerramienta de conversión: https://www. impmusic.org/tools\nEn 白い熊 音楽乙, sólo se pueden importar los archivos de la lista de reproducción en nuestro propio formato</string>
     <string name="import_reading_file">Leyendo archivo…</string>
     <string name="import_progress_songs">%1$d de %2$d canciones</string>
     <string name="import_result">Creadas %1$d listas de reproducción e importadas %2$d canciones.</string>
