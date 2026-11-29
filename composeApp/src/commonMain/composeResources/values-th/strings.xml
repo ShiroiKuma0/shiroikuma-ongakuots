@@ -383,7 +383,7 @@
     <string name="reverb_help_predelay_meaning">พรีดีเลย์คือช่วงเงียบก่อนรีเวิร์บเริ่ม ช่วงที่ยาวขึ้นทำให้เสียงต้นฉบับชัดและผนังดูอยู่ไกลขึ้น</string>
     <string name="reverb_help_damping_meaning">การลดทอนคือจุดที่หางเสียงเริ่มสูญเสียเสียงแหลม เสียงจะมืดลงเรื่อย ๆ ขณะจางหาย เหมือนอากาศและพื้นผิวนุ่มดูดซับเสียงสูง</string>
     <string name="reverb_help_mix">มิกซ์คือสัดส่วนเสียงเปียก แถบเลื่อนกำหนดว่าคุณจะได้ยินเสียงห้องมากแค่ไหนเทียบกับเสียงต้นฉบับ ทำงานเหมือนกันทั้งบน Android และเดสก์ท็อป</string>
-    <string name="sync_follow_to_youtube_description">การติดตามศิลปินใน SimpMusic จะเป็นการติดตามช่องของศิลปินบนบัญชี YouTube ของคุณด้วย</string>
+    <string name="sync_follow_to_youtube_description">การติดตามศิลปินใน 白い熊 音楽乙 จะเป็นการติดตามช่องของศิลปินบนบัญชี YouTube ของคุณด้วย</string>
     <string name="sync_follow_failed">ไม่สามารถอัปเดตการสมัครสมาชิก YouTube ของคุณ</string>
     <string name="subscribed_on_youtube">ติดตามแล้วบน YouTube</string>
     <string name="unsubscribed_on_youtube">ยกเลิกการติดตามแล้วบน YouTube</string>
