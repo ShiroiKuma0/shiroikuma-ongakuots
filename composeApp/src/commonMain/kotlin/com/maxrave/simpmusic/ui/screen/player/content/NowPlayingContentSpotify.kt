@@ -502,7 +502,7 @@ fun NowPlayingContentSpotify(
                                                     .background(
                                                         smoothScrimBrush(
                                                             from = overlay,
-                                                            to = Color.Black,
+                                                            to = skPlayerBackdrop(Color.Black),
                                                             startFraction = 0.2f,
                                                         ),
                                                     ),
@@ -526,8 +526,8 @@ fun NowPlayingContentSpotify(
                                                     .fillMaxSize()
                                                     .background(
                                                         smoothScrimBrush(
-                                                            from = Color.Black.copy(alpha = 0f),
-                                                            to = Color.Black,
+                                                            from = skPlayerBackdrop(Color.Black).copy(alpha = 0f),
+                                                            to = skPlayerBackdrop(Color.Black),
                                                             startFraction = 0.92f,
                                                             endFraction = 0.97f,
                                                         ),
@@ -709,7 +709,7 @@ fun NowPlayingContentSpotify(
                                                                     Icon(
                                                                         imageVector = SimpIcons.Fullscreen,
                                                                         contentDescription = "",
-                                                                        tint = Color.White,
+                                                                        tint = skOnPlayer(),
                                                                     )
                                                                 }
                                                                 Row(
@@ -734,7 +734,7 @@ fun NowPlayingContentSpotify(
                                                                     ) {
                                                                         Icon(
                                                                             imageVector = SimpIcons.Replay5,
-                                                                            tint = Color.White,
+                                                                            tint = skOnPlayer(),
                                                                             contentDescription = "",
                                                                             modifier =
                                                                                 Modifier
@@ -758,7 +758,7 @@ fun NowPlayingContentSpotify(
                                                                     ) {
                                                                         Icon(
                                                                             imageVector = SimpIcons.Forward5,
-                                                                            tint = Color.White,
+                                                                            tint = skOnPlayer(),
                                                                             contentDescription = "",
                                                                             modifier =
                                                                                 Modifier
@@ -1153,7 +1153,7 @@ fun NowPlayingContentSpotify(
                                                         ) {
                                                             Icon(
                                                                 imageVector = SimpIcons.CommentOutline,
-                                                                tint = Color.White,
+                                                                tint = skOnPlayer(),
                                                                 contentDescription = stringResource(Res.string.comments),
                                                             )
                                                         }
@@ -1383,7 +1383,7 @@ fun NowPlayingContentSpotify(
                                                     Icon(
                                                         imageVector = SimpIcons.AvTimer,
                                                         contentDescription = stringResource(Res.string.lyrics_offset),
-                                                        tint = Color.White,
+                                                        tint = skOnPlayer(),
                                                         modifier = Modifier.size(16.dp),
                                                     )
                                                 }
@@ -2016,8 +2016,8 @@ internal fun ColumnScope.SpotifyPlaybackControls(
                                     ).clip(
                                         RoundedCornerShape(8.dp),
                                     ),
-                            color = Color.Gray,
-                            trackColor = Color.DarkGray,
+                            color = skProgress(Color.Gray),
+                            trackColor = skProgressTrack(Color.DarkGray),
                             strokeCap = StrokeCap.Round,
                         )
                     }
@@ -2034,7 +2034,7 @@ internal fun ColumnScope.SpotifyPlaybackControls(
                                     ).clip(
                                         RoundedCornerShape(8.dp),
                                     ),
-                            color = Color.Gray,
+                            color = skProgress(Color.Gray),
                             trackColor =
                                 Color.Gray.copy(
                                     alpha = 0.6f,

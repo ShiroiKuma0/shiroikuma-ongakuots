@@ -73,8 +73,8 @@ impossible from this repo alone, so `maxrave-dev/core` is forked as well (白い
   `~/〇/[666] 私資料/[666][27] 暗号/android-keystores.org`; the `.jks` is mirrored to
   `…/android-keystores/`. The repo reads it from a **gitignored** `keystore.properties` — no secret
   ever enters git.
-- **Toolchain**: JDK 21, SDK platform-37 + build-tools 37.x, Gradle 9.5.1 wrapper, AGP 9.2.1,
-  Kotlin 2.4.10. Export `JAVA_HOME` / `ANDROID_HOME` in every invocation (the non-interactive shell
+- **Toolchain**: JDK 21, SDK platform-37.2 + build-tools 37.x, Gradle 9.8.1 wrapper, AGP 9.5.3,
+  Kotlin 2.4.21, Compose Multiplatform 1.13.0-rc01 (as of the 2026-11-29 sync). Export `JAVA_HOME` / `ANDROID_HOME` in every invocation (the non-interactive shell
   does not source the profile).
 
 ## Fork identity (the standing customization layer)
@@ -92,11 +92,13 @@ impossible from this repo alone, so `maxrave-dev/core` is forked as well (白い
 | Icon | black-yellow traced launcher icon — yellow `#FFFF00` line-art on black `#000000`, traced from upstream's `drawable/monochrome.xml` | `design/shiroikuma-ongakuots-icon.svg` (source), `drawable/ic_launcher_ongakuots_{foreground,background}.xml`, `mipmap-anydpi-v26/*`, rasters via `tools/gen-icons.sh` |
 | In-app mark | the note badge recoloured to house yellow | `composeApp/.../composeResources/drawable/mono.xml` |
 | De-branding | our name + our GitHub links everywhere user-visible, in all 27 locales | `values*/strings.xml`, `CreditScreen.kt`, `SettingScreen.kt`, `ReviewDialog.kt`, `README.md`, fastlane metadata |
-| Upstream promotion removed | blog-promo dialog, blog-RSS notification worker, sponsor / ProductHunt / buymeacoffee links | `HomeScreen.kt`, `MainActivity.kt`, `ReviewDialog.kt`, `SettingScreen.kt` |
+| Upstream promotion removed | blog-promo dialog, blog-RSS notification worker, sponsor / ProductHunt / buymeacoffee links; since 2.7.0 also the remote-config launch banners, the promo line under the lyrics, the kotlin-footguns star dialog and the “Follow me on X” row. `LocalAppDialogOpen` / `LocalNowPlayingOpen` / `LocalUserStarted`, which upstream declares in the deleted `PromoBanner.kt`, live in `ui/component/LaunchLocals.kt` | `HomeScreen.kt`, `MainActivity.kt`, `ReviewDialog.kt`, `SettingScreen.kt`, `AppleMusicLyricsView.kt`, `FullscreenLyricsContent.kt` |
+| “Unofficial build” lock removed | upstream replaces the whole app with a dead-end screen when the package name or signing certificate is not its own; the gate, `UnofficialBuildScreen.kt`, `OfficialBuild.kt` and the start-up check that fetched F-Droid's signing keys are deleted. **A rebase that brings any of them back yields an app that shows only that screen** | `App.kt`, `SharedViewModel.kt`, `MainActivity.kt` |
+| App-icon picker removed | upstream's five selectable icons; the launcher entry and the shortcuts metadata sit on `MainActivity` again instead of on `<activity-alias>` entries, and `currentAppIcon()` returns null so the Settings row hides itself | `AndroidManifest.xml`, `expect/AppIcon.android.kt` |
 | In-app updater removed | the three update rows and the start-up check — the release URL lives in the `core` submodule and could only offer upstream's APK, which cannot install over ours | `SettingScreen.kt`, `MainActivity.kt` |
 | Own backup folder | `Download/shiroikuma-ongakuots`, `shiroikuma-ongakuots_backup_*.zip` | `AutoBackupWorker.kt` |
 | 白い熊 音楽乙 UI page | the fork's configuration hub — 23 colour slots in 7 groups, fonts, sizes, shapes, Export/Import, automation | `shiroikuma/OngakuUiScreen.kt` + `OngakuUi.kt` + `OngakuUiState.kt` + `OngakuPickers.kt` + `OngakuSurfaces.kt` |
-| Entry points | long-press the home settings cog; a row at the top of Settings | `HomeScreen.kt` `HomeTopAppBar`, `SettingScreen.kt` item `shiroikuma_ui` |
+| Entry points | long-press the home settings cog (it sits in the Create pill since 2.4.0); a group at the top of Settings | `CreateSheet.kt` `CreateActions(onSettingsLongClick)` called from `HomeScreen.kt`; `SettingScreen.kt`, group `白い熊 音楽乙` inside item `user_interface` |
 | Category ZIP backup | headless engine + the Kōjiki panel | `shiroikuma/SkBackup.android.kt`, `SkExportImportPanel.android.kt` |
 | 保存復元 automation | receiver + foreground service + token | `shiroikuma/automation/{StateExportReceiver,StateExportService,ExportControl,AutomationAuth}.kt` |
 | Android Auto colours | car theme + runtime slots | **in `core`**: `media/media3/.../carapp/SkCarColors.kt`, `res/values/shiroikuma_car.xml`; manifest `androidx.car.app.theme` |
@@ -158,10 +160,21 @@ nice-to-have.
 
 ### Known gaps
 
-- The **removed upstream surfaces** — the in-app updater, the blog-promo dialog, the blog-RSS
-  worker — are deliberately *not* switchable: the updater can only ever offer upstream's APK, which
-  cannot install over ours, and the other two are upstream's own promotion. They are removals, not
-  preferences.
+- The **removed upstream surfaces** — the in-app updater, the “unofficial build” lock, the app-icon
+  picker, the blog-promo dialog, the blog-RSS worker, the launch banners, the lyrics promo line and
+  the footguns dialog — are deliberately *not* switchable: the updater can only ever offer
+  upstream's APK, which cannot install over ours, the lock would shut the fork out of itself, the
+  picker offers upstream's icons under our label, and the rest is upstream's own promotion. They
+  are removals, not preferences.
+- **The remote config is still fetched** (`CommonRepositoryImpl`, in `core`): it is the request
+  that carries the TIDAL credentials. Nothing in the fork reads its `promos` block.
+- **Artwork-tinted page backgrounds go through `rememberPaletteColor()`** (`UIExt.kt`) since 2.3.0.
+  The flat-page switch is read inside it; a new immersive screen that calls it with no `pick` is
+  flat by itself, one that derives its own colour is not.
+- **The regression greps cover `ui/screen/{player,other,library}` only.** Upstream moved the
+  fullscreen lyrics sheet into `ui/component/FullscreenLyricsContent.kt` with every stock literal
+  intact, and no grep saw it. After a sync, also compare how often each `sk…` helper is used per
+  file against the previous tip.
 - **Cast and Last.fm** are gated by `isFullBuild` at **build** time, so they cannot be runtime
   switches. Flipping them means a rebuild (see the FOSS note above).
 
