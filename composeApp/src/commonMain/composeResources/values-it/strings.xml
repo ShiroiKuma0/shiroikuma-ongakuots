@@ -362,7 +362,7 @@
     <string name="reverb_help_rt60">Coda (RT60): %1$s</string>
     <string name="reverb_help_predelay">Pre-ritardo: %1$s</string>
     <string name="reverb_help_damping">Smorzamento da: %1$s</string>
-    <string name="sync_follow_to_youtube_description">Seguire un artista su SimpMusic ti iscrive anche al suo canale sul tuo account YouTube</string>
+    <string name="sync_follow_to_youtube_description">Seguire un artista su 白い熊 音楽乙 ti iscrive anche al suo canale sul tuo account YouTube</string>
     <string name="sync_follow_failed">Impossibile aggiornare la tua iscrizione su YouTube</string>
     <string name="subscribed_on_youtube">Iscritto su YouTube</string>
     <string name="unsubscribed_on_youtube">Disiscritto da YouTube</string>
@@ -743,7 +743,7 @@
     <string name="wrapped_tap_to_continue">Tocca per continuare</string>
     <string name="wrapped_share">Condividi</string>
     <string name="wrapped_save">Salva</string>
-    <string name="wrapped_opening_lead">Hai aperto SimpMusic su</string>
+    <string name="wrapped_opening_lead">Hai aperto 白い熊 音楽乙 su</string>
     <string name="wrapped_opening_days">%1$s su %2$s giorni</string>
     <string name="wrapped_minutes_unit">MINUTI</string>
     <string name="wrapped_plays">%1$s riproduzioni</string>
@@ -774,7 +774,7 @@
     <string name="month_full_dec">Dicembre</string>
     <string name="login_sync_section">Dispositivi</string>
     <string name="login_sync_desktop_title">Accedi dal tuo telefono</string>
-    <string name="login_sync_desktop_description">Scansiona un codice QR con SimpMusic su Android per portare qui i tuoi accessi</string>
+    <string name="login_sync_desktop_description">Scansiona un codice QR con 白い熊 音楽乙 su Android per portare qui i tuoi accessi</string>
     <string name="login_sync_android_title">Invia accessi al PC</string>
     <string name="login_sync_received">Accesso effettuato su %1$s</string>
     <string name="login_sync_expired">Questo codice è scaduto.</string>
@@ -796,7 +796,7 @@
     <string name="taste_error_title">L'IA ha segnalato un errore</string>
     <string name="taste_regenerate">Rigenera</string>
     <string name="taste_share_title">Condividi i tuoi gusti musicali</string>
-    <string name="taste_card_subtitle">12 mesi su SimpMusic</string>
+    <string name="taste_card_subtitle">12 mesi su 白い熊 音楽乙</string>
     <string name="receipt_qty">Qtà</string>
     <string name="receipt_total">Totale:</string>
     <string name="receipt_card">Carta #: **** **** **** %1$s</string>

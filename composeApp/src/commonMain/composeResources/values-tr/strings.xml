@@ -531,7 +531,7 @@
     <string name="analytics_axis_discovery">Keşfet</string>
     <string name="analytics_axis_replay">Tekrarla</string>
     <string name="vote_submitted">Sözleri oynadığın için teşekkür ederiz!</string>
-    <string name="open_app">SimpMusic ile Aç</string>
+    <string name="open_app">白い熊 音楽乙 ile Aç</string>
     <string name="close_miniplayer">Mini Oynatıcıyı Kapat</string>
     <string name="local_tracking_title">Yerel izleme dinleme geçmişi</string>
     <string name="local_tracking_description">Dinleme geçmişinizi yerel veritabanına kaydedin</string>
@@ -611,7 +611,7 @@
     <string name="wrapped_share">Paylaş</string>
     <string name="wrapped_save">Kaydet</string>
     <string name="wrapped_opening_title">Müzik yılın</string>
-    <string name="wrapped_opening_lead">SimpMusic'te açıldı</string>
+    <string name="wrapped_opening_lead">白い熊 音楽乙'te açıldı</string>
     <string name="month_full_jan">Ocak</string>
     <string name="month_full_feb">Şubat</string>
     <string name="month_full_mar">Mart</string>

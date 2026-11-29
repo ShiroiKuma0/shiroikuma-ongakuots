@@ -72,6 +72,7 @@ import com.maxrave.domain.data.model.radiobuilder.RadioSeed
 import com.maxrave.domain.data.model.radiobuilder.RadioSeedKind
 import com.maxrave.domain.data.model.radiobuilder.RadioTuningSection
 import com.maxrave.domain.data.model.radiobuilder.RadioTuningStyle
+import com.maxrave.simpmusic.shiroikuma.skOnPlayer
 import com.maxrave.simpmusic.Platform
 import com.maxrave.simpmusic.expect.ui.DesktopMiniPlayerClearance
 import com.maxrave.simpmusic.expect.ui.PlatformBackHandler
@@ -328,7 +329,7 @@ private fun SeedItem(
                     Modifier.fillMaxSize().background(MaterialTheme.colorScheme.scrim.copy(alpha = 0.5f)),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(SimpIcons.Check, contentDescription = null, tint = Color.White, modifier = Modifier.size(36.dp))
+                    Icon(SimpIcons.Check, contentDescription = null, tint = skOnPlayer(), modifier = Modifier.size(36.dp))
                 }
             }
         }

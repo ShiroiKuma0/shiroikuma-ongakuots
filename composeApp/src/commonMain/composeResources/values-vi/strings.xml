@@ -370,7 +370,7 @@
     <string name="reverb_help_predelay_meaning">Độ trễ trước là khoảng lặng trước khi âm vang bắt đầu. Khoảng cách dài hơn giúp âm thanh khô rõ ràng và đẩy các bức tường ra xa hơn.</string>
     <string name="reverb_help_damping_meaning">Giảm xóc là nơi phần đuôi bắt đầu mất âm treble. Nó tối hơn nữa khi phân hủy, giống như cách không khí và các bề mặt mềm hấp thụ nhiệt độ cao.</string>
     <string name="reverb_help_mix">Trộn là phần chia sẻ ướt: thanh trượt đặt mức độ bạn nghe thấy trong phòng so với tín hiệu khô, giống hệt nhau trên Android và Máy tính để bàn.</string>
-    <string name="sync_follow_to_youtube_description">Theo dõi một nghệ sĩ trong SimpMusic cũng đăng ký kênh của họ trên tài khoản YouTube của bạn</string>
+    <string name="sync_follow_to_youtube_description">Theo dõi một nghệ sĩ trong 白い熊 音楽乙 cũng đăng ký kênh của họ trên tài khoản YouTube của bạn</string>
     <string name="sync_follow_failed">Không thể cập nhật đăng ký YouTube của bạn</string>
     <string name="subscribed_on_youtube">Đã đăng ký trên YouTube</string>
     <string name="unsubscribed_on_youtube">Đã hủy đăng ký trên YouTube</string>
@@ -737,7 +737,7 @@
     <string name="audio_output_hdmi">HDMI</string>
     <string name="import_data">Nhập danh sách phát</string>
     <string name="import_playlists_from_other_apps">Nhập danh sách phát từ ứng dụng khác</string>
-    <string name="import_data_intro">Tính năng nhập sẽ thêm các danh sách phát đã chuyển đổi từ Spotify hoặc một ứng dụng YT Music khác.\nCông cụ chuyển đổi: https://www.simpmusic.org/tools\nSimpMusic chỉ nhập được tệp danh sách phát theo định dạng riêng của SimpMusic</string>
+    <string name="import_data_intro">Tính năng nhập sẽ thêm các danh sách phát đã chuyển đổi từ Spotify hoặc một ứng dụng YT Music khác.\nCông cụ chuyển đổi: https://www.simpmusic.org/tools\n白い熊 音楽乙 chỉ nhập được tệp danh sách phát theo định dạng riêng của 白い熊 音楽乙</string>
     <string name="import_reading_file">Đang đọc tệp…</string>
     <string name="import_progress_songs">%1$d / %2$d bài hát</string>
     <string name="import_result">Đã tạo %1$d danh sách phát và nhập %2$d bài hát.</string>
@@ -813,7 +813,7 @@
     <string name="wrapped_share">Chia sẻ</string>
     <string name="wrapped_save">Lưu</string>
     <string name="wrapped_opening_title">Năm của bạn trong âm nhạc</string>
-    <string name="wrapped_opening_lead">Bạn đã mở SimpMusic trên</string>
+    <string name="wrapped_opening_lead">Bạn đã mở 白い熊 音楽乙 trên</string>
     <string name="wrapped_opening_days">%1$s của %2$s ngày</string>
     <string name="wrapped_opening_tracks">%1$s bài hát đã đi qua.</string>
     <string name="wrapped_minutes_title">Năm nay bạn đã dành chừng này thời gian để nghe nhạc</string>
@@ -883,10 +883,10 @@
     <string name="month_full_dec">Tháng 12</string>
     <string name="login_sync_section">Thiết bị</string>
     <string name="login_sync_desktop_title">Đăng nhập từ điện thoại</string>
-    <string name="login_sync_desktop_description">Quét mã QR bằng SimpMusic trên Android để chuyển thông tin đăng nhập sang đây</string>
+    <string name="login_sync_desktop_description">Quét mã QR bằng 白い熊 音楽乙 trên Android để chuyển thông tin đăng nhập sang đây</string>
     <string name="login_sync_android_title">Gửi thông tin đăng nhập sang máy tính</string>
-    <string name="login_sync_android_description">Quét mã QR mà SimpMusic hiển thị trên máy tính của bạn</string>
-    <string name="login_sync_desktop_instructions">Trên điện thoại, mở SimpMusic → Cài đặt → %1$s, rồi quét mã này.</string>
+    <string name="login_sync_android_description">Quét mã QR mà 白い熊 音楽乙 hiển thị trên máy tính của bạn</string>
+    <string name="login_sync_desktop_instructions">Trên điện thoại, mở 白い熊 音楽乙 → Cài đặt → %1$s, rồi quét mã này.</string>
     <string name="login_sync_pick_address">Chọn một địa chỉ mà điện thoại của bạn kết nối được — cùng mạng, hoặc qua Tailscale.</string>
     <string name="login_sync_phone_connected">Điện thoại đã kết nối. Hãy xác nhận trên điện thoại để tiếp tục.</string>
     <string name="login_sync_received">Đã đăng nhập vào %1$s</string>
@@ -905,9 +905,9 @@
     <string name="login_sync_sending">Đang gửi…</string>
     <string name="login_sync_sent">Đã đăng nhập trên %1$s: %2$s</string>
     <string name="login_sync_nothing_signed_in">Bạn chưa đăng nhập dịch vụ nào.</string>
-    <string name="login_sync_camera_needed">SimpMusic chỉ dùng camera để quét mã hiển thị trên máy tính của bạn.</string>
+    <string name="login_sync_camera_needed">白い熊 音楽乙 chỉ dùng camera để quét mã hiển thị trên máy tính của bạn.</string>
     <string name="login_sync_allow_camera">Cho phép dùng camera</string>
-    <string name="login_sync_camera_blocked">Quyền dùng camera của SimpMusic đang bị tắt. Hãy bật lại trong Cài đặt để quét mã.</string>
+    <string name="login_sync_camera_blocked">Quyền dùng camera của 白い熊 音楽乙 đang bị tắt. Hãy bật lại trong Cài đặt để quét mã.</string>
     <string name="login_sync_open_settings">Mở cài đặt</string>
     <string name="login_sync_no_camera">Không có camera nào để quét mã.</string>
     <string name="login_sync_unreachable">Không kết nối được với máy tính. Hãy đảm bảo điện thoại của bạn dùng cùng mạng hoặc cùng tailnet, rồi thử lại.</string>
@@ -930,7 +930,7 @@
     <string name="taste_regenerate">Tạo lại</string>
     <string name="taste_share_title">Chia sẻ gu nhạc của bạn</string>
     <string name="taste_card_title">Gu nhạc của tôi</string>
-    <string name="taste_card_subtitle">12 tháng trên SimpMusic</string>
+    <string name="taste_card_subtitle">12 tháng trên 白い熊 音楽乙</string>
     <string name="receipt_open">Hóa đơn nghe nhạc</string>
     <string name="receipt_share_title">Chia sẻ hóa đơn của bạn</string>
     <string name="receipt_order">Đơn #%1$s của %2$s</string>
