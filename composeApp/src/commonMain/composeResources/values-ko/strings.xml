@@ -522,8 +522,8 @@
     <string name="intro_login_to_lastfm">듣는 음악을 스크로블 하려면 로그인하세요</string>
     <string name="enable_scrobbling">스크로블링 활성화</string>
     <string name="scrobbling_info">재생한 내용을 Last.fm 프로필로 전송</string>
-    <string name="lastfm_login_step_1">Last.fm 페이지를 열고 SimpMusic에 계정 접근 권한을 부여하세요.</string>
-    <string name="lastfm_login_step_2">접근 권한을 부여하면 SimpMusic이 자동으로 다시 실행됩니다.</string>
+    <string name="lastfm_login_step_1">Last.fm 페이지를 열고 白い熊 音楽乙에 계정 접근 권한을 부여하세요.</string>
+    <string name="lastfm_login_step_2">접근 권한을 부여하면 白い熊 音楽乙이 자동으로 다시 실행됩니다.</string>
     <string name="lastfm_open_authorize_page">Last.fm 열기</string>
     <string name="lastfm_login_failed">Last.fm에 로그인 할 수 없습니다. 다시 시도해 주세요.</string>
     <string name="lastfm_paste_callback_title">자동으로 돌아오지 않았나요?</string>
@@ -598,7 +598,7 @@
     <string name="import_result">%1$d개의 재생 목록을 만들고 %2$d곡을 가져왔습니다.</string>
     <string name="import_result_skipped">파일에 노래가 없어 %1$d개의 항목을 건너뛰었습니다.</string>
     <string name="import_failed">가져오기</string>
-    <string name="import_invalid_file">이 파일은 유효한 SimpMusic 가져오기 파일이 아닙니다. 먼저 simpmusic.org에서 라이브러리를 변환하십시오.</string>
+    <string name="import_invalid_file">이 파일은 유효한 白い熊 音楽乙 가져오기 파일이 아닙니다. 먼저 simpmusic.org에서 라이브러리를 변환하십시오.</string>
     <string name="select_all">전체선택</string>
     <string name="n_selected">선택됨</string>
     <string name="n_songs_selected">곡 선택됨</string>

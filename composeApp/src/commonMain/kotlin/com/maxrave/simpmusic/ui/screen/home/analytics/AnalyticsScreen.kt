@@ -242,6 +242,11 @@ fun AnalyticsScreen(
     // The last colour that actually resolved, faded on change (see UIExt.rememberPaletteColor).
     // Reading paletteState.palette straight would paint the page black for the whole duration of
     // every generate(), because null is what it reads until the result is Success.
+    // shiroikuma fork: with our theme on the page is flat, like every other immersive page.
+    // rememberPaletteColor() makes the same decision for the page itself; the glass backdrop and
+    // the top bar below need the colour too.
+    val skUi = LocalOngakuUi.current
+    val skFlatPage = if (skUi.enabled && skUi.flatPageBackground) skUi.c(ColorSlot.BG) else null
     val pageBackground = rememberPaletteColor(paletteState.palette)
 
     if (showSelectionSheet) {
