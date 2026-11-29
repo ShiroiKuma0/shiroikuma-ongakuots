@@ -773,7 +773,7 @@
     <string name="downvote">Beğenmedim</string>
     <string name="vote_submitted">Sözleri oynadığın için teşekkür ederiz!</string>
     <string name="vote_error">Gönderme başarısız</string>
-    <string name="open_app">SimpMusic ile Aç</string>
+    <string name="open_app">白い熊 音楽乙 ile Aç</string>
     <string name="close_miniplayer">Mini Oynatıcıyı Kapat</string>
     <string name="open_miniplayer">Mini-Oynatıcı'yı Aç</string>
     <string name="quit_app">Uygulamadan çık</string>
@@ -899,7 +899,7 @@
     <string name="wrapped_share">Paylaş</string>
     <string name="wrapped_save">Kaydet</string>
     <string name="wrapped_opening_title">Müzik yılın</string>
-    <string name="wrapped_opening_lead">SimpMusic'te açıldı</string>
+    <string name="wrapped_opening_lead">白い熊 音楽乙'te açıldı</string>
     <string name="wrapped_opening_days">%1$s / %2$s gün</string>
     <string name="wrapped_opening_tracks">%1$s parça geçti.</string>
     <string name="wrapped_minutes_title">Yılın bu kadarını dinleyerek geçirdin</string>

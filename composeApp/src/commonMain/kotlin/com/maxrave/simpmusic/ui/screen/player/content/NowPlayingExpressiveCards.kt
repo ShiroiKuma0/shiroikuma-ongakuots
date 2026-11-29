@@ -483,7 +483,7 @@ internal fun ExpressiveArtworkCardPage(
                                                     ) {
                                                         Icon(
                                                             imageVector = SimpIcons.Forward5,
-                                                            tint = Color.White,
+                                                            tint = skOnPlayer(),
                                                             contentDescription = "",
                                                             modifier =
                                                                 Modifier
