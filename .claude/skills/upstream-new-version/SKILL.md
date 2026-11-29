@@ -187,7 +187,10 @@ moves by itself, so the next build picks up the new date and sha automatically.
 | Black-yellow icon | yellow line-art on black, adaptive | `androidApp/src/main/res/mipmap-*`, `drawable-v24/ic_launcher_foreground.xml` |
 | De-branding | our name + our GitHub links everywhere user-visible | `CreditScreen.kt`, `SettingScreen.kt`, `ReviewDialog.kt`, strings |
 | 白い熊 音楽乙 UI page | 23 colour slots, fonts, sizes, shapes, Export/Import, automation rows | `shiroikuma/OngakuUiScreen.kt` + `OngakuUi*.kt` + `OngakuPickers.kt` + `OngakuSurfaces.kt` |
-| Page entry points | long-press the home cog; top row of Settings | `HomeScreen.kt` `HomeTopAppBar`, `SettingScreen.kt` item `shiroikuma_ui` |
+| Page entry points | long-press the home cog; top group of Settings | `CreateSheet.kt` `CreateActions(onSettingsLongClick)` from `HomeScreen.kt`; `SettingScreen.kt` group `白い熊 音楽乙` in item `user_interface` |
+| “Unofficial build” lock stays out | no `isOfficialBuild`, `UnofficialBuildScreen`, `checkOfficialBuild` or `signingCertSha256` anywhere — a hit means the app shows only upstream's dead-end screen | `App.kt`, `SharedViewModel.kt`, `MainActivity.kt` |
+| Launcher entry on the activity | `LAUNCHER` category and shortcuts metadata on `MainActivity`; no `AppIcon*` `<activity-alias>` | `androidApp/src/main/AndroidManifest.xml` |
+| Upstream promotion stays out | no `PromoBanner`, `LyricsPromoLine`, `FootgunsStarDialog`, `BlogPromoDialog` | `HomeScreen.kt`, lyrics views |
 | Theme reaches the app | `applyTo()` → ColorScheme; `surfaceTint` pinned to `surface` | `shiroikuma/OngakuUi.kt`, `ui/theme/Theme.kt` |
 | Force-dark literals overridden | the immersive `#242424`/white/grey set | `ui/component/SurfaceDarkColors.kt`, `ui/theme/Typo.kt` |
 | Artwork backgrounds flattened | album/playlist/artist page, player backdrop | `extension/UIExt.kt` `toImmersiveBackground`, `NowPlayingScreen.kt` |

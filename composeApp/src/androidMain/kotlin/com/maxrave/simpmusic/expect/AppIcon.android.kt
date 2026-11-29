@@ -17,15 +17,10 @@ private fun AppIconStyle.aliasName(): String =
         AppIconStyle.PIXEL -> "com.maxrave.simpmusic.AppIconPixel"
     }
 
-actual fun currentAppIcon(): AppIconStyle? {
-    val context: Context = getKoin().get()
-    val packageManager = context.packageManager
-    // An alias never switched is in its manifest state: only LIQUID_GLASS is enabled there.
-    return AppIconStyle.entries.firstOrNull { style ->
-        packageManager.getComponentEnabledSetting(ComponentName(context, style.aliasName())) ==
-            PackageManager.COMPONENT_ENABLED_STATE_ENABLED
-    } ?: AppIconStyle.LIQUID_GLASS
-}
+// shiroikuma fork: the fork ships one launcher icon — the black-yellow one — and the manifest
+// carries no icon aliases, so there is nothing to choose between. Null hides the Settings row,
+// exactly as it does on Desktop.
+actual fun currentAppIcon(): AppIconStyle? = null
 
 actual fun setAppIcon(style: AppIconStyle) {
     val context: Context = getKoin().get()

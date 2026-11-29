@@ -647,14 +647,14 @@ fun ArtistScreen(
                                                 Icon(
                                                     imageVector = if (showHeaderVideo) SimpIcons.MovieOff else SimpIcons.Movie,
                                                     contentDescription = null,
-                                                    tint = Color.White,
+                                                    tint = skOnPlayer(),
                                                 )
                                             }
                                         }
                                         // Two ways to share: the link, as before, or the artist as an image.
                                         Box {
                                             IconButton(onClick = { shareMenu = true }) {
-                                                Icon(SimpIcons.IosShare, contentDescription = shareTitle, tint = Color.White)
+                                                Icon(SimpIcons.IosShare, contentDescription = shareTitle, tint = skOnPlayer())
                                             }
                                             DropdownMenu(expanded = shareMenu, onDismissRequest = { shareMenu = false }) {
                                                 DropdownMenuItem(
@@ -1518,7 +1518,7 @@ private fun LikedSongsSection(
         Text(
             text = stringResource(Res.string.liked_songs),
             style = typo().labelMedium,
-            color = Color.White,
+            color = skOnPlayer(),
             modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp),
         )
         Row(
@@ -1552,7 +1552,7 @@ private fun LikedSongsSection(
                 Text(
                     text = pluralStringResource(Res.plurals.liked_songs_count, count, count),
                     style = typo().titleSmall,
-                    color = Color.White,
+                    color = skOnPlayer(),
                     maxLines = 1,
                 )
                 Text(

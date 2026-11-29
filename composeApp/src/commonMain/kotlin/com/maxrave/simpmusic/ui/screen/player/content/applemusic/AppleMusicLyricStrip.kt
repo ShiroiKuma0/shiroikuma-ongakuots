@@ -45,6 +45,7 @@ import androidx.compose.ui.text.style.ResolvedTextDirection
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import com.maxrave.domain.data.model.metadata.Line
+import com.maxrave.simpmusic.shiroikuma.skOnPlayer
 import com.maxrave.simpmusic.extension.ParsedRichSyncLine
 import com.maxrave.simpmusic.extension.parseRichSyncWords
 import com.maxrave.simpmusic.extension.titleMarquee
@@ -310,7 +311,9 @@ internal fun rememberSweepPlayhead(
 private fun Line.displayText(): String = words.stripRichSyncTimestamps()
 
 // The unsung part of a word-synced line: present enough to read ahead, clearly not lit yet.
-private val UNSUNG = Color.White.copy(alpha = 0.45f)
+// shiroikuma fork: a composable getter rather than a module-level literal, so it follows our TEXT slot.
+private val UNSUNG: Color
+    @Composable get() = skOnPlayer().copy(alpha = 0.45f)
 
 private val WAITING_DOT_SIZE = 5.dp
 private val WAITING_DOT_GAP = 4.dp
