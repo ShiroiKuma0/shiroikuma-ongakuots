@@ -312,7 +312,7 @@
     <string name="equalizer_autoeq_unavailable">ไม่สามารถเชื่อมต่อกับ AutoEq ได้ ตรวจสอบการเชื่อมต่อและลองอีกครั้ง</string>
     <string name="equalizer_autoeq_empty">ไม่มีพบโปรไฟล์ชุดหูฟังที่ตรงกับชื่อนี้</string>
     <string name="equalizer_autoeq_failed">ไม่สามารถโหลดโปรไฟล์นี้ได้ — ต้องมีเชื่อมต่ออินเทอร์เน็ตในครั้งแรก</string>
-    <string name="sync_follow_to_youtube_description">การติดตามศิลปินใน SimpMusic จะเป็นการติดตามช่องของศิลปินบนบัญชี YouTube ของคุณด้วย</string>
+    <string name="sync_follow_to_youtube_description">การติดตามศิลปินใน 白い熊 音楽乙 จะเป็นการติดตามช่องของศิลปินบนบัญชี YouTube ของคุณด้วย</string>
     <string name="sync_follow_failed">ไม่สามารถอัปเดตการสมัครสมาชิก YouTube ของคุณ</string>
     <string name="subscribed_on_youtube">ติดตามแล้วบน YouTube</string>
     <string name="unsubscribed_on_youtube">ยกเลิกการติดตามแล้วบน YouTube</string>

@@ -384,7 +384,7 @@
     <string name="reverb_help_predelay_meaning">Die Vorverzögerung ist die Stille, bevor der Hall einsetzt. Eine längere Pause sorgt dafür, dass der trockene Klang klar bleibt und die Wände weiter in den Hintergrund rücken.</string>
     <string name="reverb_help_damping_meaning">Bei der Dämpfung beginnt der Ausklang, an Höhen zu verlieren. Er wird im Verlauf des Ausklingens noch dunkler, so wie Luft und weiche Oberflächen hohe Frequenzen absorbieren.</string>
     <string name="reverb_help_mix">„Mix“ bezeichnet den Anteil des „Wet“-Signals: Mit dem Schieberegler lässt sich einstellen, wie stark der Raumklang im Verhältnis zum „Dry“-Signal zu hören ist – dies funktioniert auf Android-Geräten und am Desktop identisch.</string>
-    <string name="sync_follow_to_youtube_description">Das Abonnieren eines Künstler in SimpMusic abonniert auch seinen Kanal auf Ihrem YouTube/YTM-Konto</string>
+    <string name="sync_follow_to_youtube_description">Das Abonnieren eines Künstler in 白い熊 音楽乙 abonniert auch seinen Kanal auf Ihrem YouTube/YTM-Konto</string>
     <string name="sync_follow_failed">YouTube-Abonnement konnte nicht aktualisiert werden</string>
     <string name="subscribed_on_youtube">Auf YouTube/YTM abonniert </string>
     <string name="unsubscribed_on_youtube">Auf YouTube/YTM deabonniert </string>
@@ -773,7 +773,7 @@
     <string name="import_data">Playlists importieren</string>
     <string name="import_playlists_from_other_apps">Playlisten von einer anderen App importieren</string>
     <string name="import_data_intro">Mit der Importfunktion kannst Du Playlists einlesen, die aus Spotify oder einer anderen YT Music-Client-App konvertiert wurden. Konvertierungstool: https://www.simpmusic.org/tools 
-In SimpMusic können nur Playlist-Dateien in unserem eigenen Format importiert werden</string>
+In 白い熊 音楽乙 können nur Playlist-Dateien in unserem eigenen Format importiert werden</string>
     <string name="import_reading_file">Datei wird gelesen…</string>
     <string name="import_progress_songs">%1$d von %2$d Songs</string>
     <string name="import_result">%1$d Playlisten erstellt und %2$d Songs importiert.</string>
@@ -849,7 +849,7 @@ In SimpMusic können nur Playlist-Dateien in unserem eigenen Format importiert w
     <string name="wrapped_share">Teilen</string>
     <string name="wrapped_save">Speichern</string>
     <string name="wrapped_opening_title">Dein Jahr in Musik</string>
-    <string name="wrapped_opening_lead">Du hast SimpMusic geöffnet an</string>
+    <string name="wrapped_opening_lead">Du hast 白い熊 音楽乙 geöffnet an</string>
     <string name="wrapped_opening_days">%1$s von %2$s Tagen</string>
     <string name="wrapped_opening_tracks">%1$s Songs hast Du dir angehört.</string>
     <string name="wrapped_minutes_title">So viel Zeit hast du dieses Jahr mit Musik hören verbracht</string>
@@ -919,10 +919,10 @@ In SimpMusic können nur Playlist-Dateien in unserem eigenen Format importiert w
     <string name="month_full_dec">Dezember</string>
     <string name="login_sync_section">Geräte</string>
     <string name="login_sync_desktop_title">Vom Telefon aus anmelden</string>
-    <string name="login_sync_desktop_description">Scanne einen QR-Code mit SimpMusic auf Android, um deine Anmeldungen hierher zu übertragen</string>
+    <string name="login_sync_desktop_description">Scanne einen QR-Code mit 白い熊 音楽乙 auf Android, um deine Anmeldungen hierher zu übertragen</string>
     <string name="login_sync_android_title">Anmeldungen an Desktop senden</string>
-    <string name="login_sync_android_description">Scanne den QR-Code, der von SimpMusic auf deinem Computer angezeigt wird</string>
-    <string name="login_sync_desktop_instructions">Öffne auf deinem Smartphone „SimpMusic“ → „Einstellungen“ → %1$s und scanne dann diesen Code.</string>
+    <string name="login_sync_android_description">Scanne den QR-Code, der von 白い熊 音楽乙 auf deinem Computer angezeigt wird</string>
+    <string name="login_sync_desktop_instructions">Öffne auf deinem Smartphone „白い熊 音楽乙“ → „Einstellungen“ → %1$s und scanne dann diesen Code.</string>
     <string name="login_sync_pick_address">Wählen Sie eine Adresse aus, die Ihr Smartphone erreichen kann – entweder im selben Netzwerk oder über Tailscale.</string>
     <string name="login_sync_phone_connected">Telefon verbunden. Bestätigen Sie auf Ihrem Telefon um fortzufahren.</string>
     <string name="login_sync_received">Eingeloggt als %1$s</string>
@@ -941,9 +941,9 @@ In SimpMusic können nur Playlist-Dateien in unserem eigenen Format importiert w
     <string name="login_sync_sending">Wird gesendet…</string>
     <string name="login_sync_sent">Angemeldet auf %1$s: %2$s</string>
     <string name="login_sync_nothing_signed_in">Sie sind noch bei keinem Dienst angemeldet.</string>
-    <string name="login_sync_camera_needed">SimpMusic nutzt die Kamera ausschließlich dazu, den auf Ihrem Computer angezeigten Code zu scannen.</string>
+    <string name="login_sync_camera_needed">白い熊 音楽乙 nutzt die Kamera ausschließlich dazu, den auf Ihrem Computer angezeigten Code zu scannen.</string>
     <string name="login_sync_allow_camera">Erlaube Kamera-Zugriff</string>
-    <string name="login_sync_camera_blocked">Der Kamerazugriff ist für SimpMusic deaktiviert. Aktiviere ihn in den Einstellungen, um den Code zu scannen.</string>
+    <string name="login_sync_camera_blocked">Der Kamerazugriff ist für 白い熊 音楽乙 deaktiviert. Aktiviere ihn in den Einstellungen, um den Code zu scannen.</string>
     <string name="login_sync_open_settings">Einstellungen öffnen</string>
     <string name="login_sync_no_camera">Keine Kamera zum Scannen des Codes verfügbar.</string>
     <string name="login_sync_unreachable">Der Computer konnte nicht erreicht werden. Stelle sicher, dass sich dein Smartphone im selben Netzwerk oder Tailnet befindet, und versuche es dann erneut.</string>
@@ -1019,7 +1019,7 @@ In SimpMusic können nur Playlist-Dateien in unserem eigenen Format importiert w
     <string name="taste_regenerate">Erneut generieren</string>
     <string name="taste_share_title">Teile deinen Musikgeschmack</string>
     <string name="taste_card_title">Mein Musik-Geschmack</string>
-    <string name="taste_card_subtitle">12 Monate auf SimpMusic</string>
+    <string name="taste_card_subtitle">12 Monate auf 白い熊 音楽乙</string>
     <string name="receipt_open">Hörbeleg</string>
     <string name="receipt_share_title">Teile deinen Hörbrleg</string>
     <string name="receipt_order">Bestellung #%1$s für %2$s</string>

@@ -42,6 +42,7 @@ import com.maxrave.domain.data.player.AudioOutput
 import com.maxrave.domain.data.player.AudioOutputKind
 import com.maxrave.domain.data.player.GenericCastState
 import com.maxrave.domain.mediaservice.handler.MediaPlayerHandler
+import com.maxrave.simpmusic.shiroikuma.skOnPlayer
 import com.maxrave.simpmusic.Platform
 import com.maxrave.simpmusic.expect.ui.DeviceVolumeController
 import com.maxrave.simpmusic.expect.ui.rememberCastReceivers
@@ -189,7 +190,7 @@ internal fun AppleMusicOutputSheet(
                         HorizontalDivider(
                             modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp),
                             thickness = 1.dp,
-                            color = Color.White.copy(alpha = 0.10f),
+                            color = skOnPlayer().copy(alpha = 0.10f),
                         )
                         Text(
                             text = stringResource(Res.string.audio_output_cast),
@@ -212,7 +213,7 @@ internal fun AppleMusicOutputSheet(
                         HorizontalDivider(
                             modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp),
                             thickness = 1.dp,
-                            color = Color.White.copy(alpha = 0.10f),
+                            color = skOnPlayer().copy(alpha = 0.10f),
                         )
                         AppleMusicVolumeRow(controller = controller, modifier = Modifier.padding(horizontal = 32.dp, vertical = 16.dp))
                     }
