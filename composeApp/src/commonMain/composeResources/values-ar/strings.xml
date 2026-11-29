@@ -827,7 +827,7 @@
     <string name="import_result_not_found">لم يُعثر على %1$d أغنية على YouTube Music فتم استبعادها.</string>
     <string name="import_result_skipped">تم تخطي %1$d إدخال لأن أغنيتها غير موجودة في الملف.</string>
     <string name="import_failed">فشل الاستيراد</string>
-    <string name="import_invalid_file">هذا الملف ليس ملف استيراد SimpMusic صالح. حول مكتبتك علي simpmusic.org أولا.</string>
+    <string name="import_invalid_file">هذا الملف ليس ملف استيراد 白い熊 音楽乙 صالح. حول مكتبتك علي simpmusic.org أولا.</string>
     <string name="analytics">الإحصاءات</string>
     <string name="select_all">تحديد الكل</string>
     <string name="n_selected">تم تحديد %1$d</string>
