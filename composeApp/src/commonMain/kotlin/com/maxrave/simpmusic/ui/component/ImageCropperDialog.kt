@@ -1,5 +1,8 @@
 package com.maxrave.simpmusic.ui.component
 
+import com.maxrave.simpmusic.shiroikuma.SkWhite
+import com.maxrave.simpmusic.shiroikuma.SkBlack
+import com.maxrave.simpmusic.shiroikuma.m3.TextButton
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTransformGestures
@@ -15,7 +18,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -85,8 +87,8 @@ fun ImageCropperDialog(
     // is deliberately NOT themed — dimming the discarded area is what it is for, and a house colour
     // over it would stop reading as "this part is being thrown away".
     val skUi = LocalOngakuUi.current
-    val stageBackground = if (skUi.enabled) skUi.c(ColorSlot.BG) else Color.Black
-    val cropFrameColor = if (skUi.enabled) skUi.c(ColorSlot.ACCENT) else Color.White
+    val stageBackground = if (skUi.enabled) skUi.c(ColorSlot.BG) else SkBlack
+    val cropFrameColor = if (skUi.enabled) skUi.c(ColorSlot.ACCENT) else SkWhite
 
     var frameSizePx by remember { mutableStateOf(0) }
     var stageHeightPx by remember { mutableStateOf(0) }
@@ -183,7 +185,7 @@ fun ImageCropperDialog(
                         // Everything outside the square, dimmed — this is the part being thrown
                         // away, and seeing it is the whole point of the taller stage.
                         val frameTop = (size.height - size.width) / 2f
-                        val scrim = Color.Black.copy(alpha = 0.6f)
+                        val scrim = SkBlack.copy(alpha = 0.6f)
                         drawRect(color = scrim, size = Size(size.width, frameTop))
                         drawRect(
                             color = scrim,

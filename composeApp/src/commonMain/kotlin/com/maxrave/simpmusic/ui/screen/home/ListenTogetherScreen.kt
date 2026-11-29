@@ -1,5 +1,7 @@
 package com.maxrave.simpmusic.ui.screen.home
 
+import com.maxrave.simpmusic.shiroikuma.SkWhite
+import com.maxrave.simpmusic.shiroikuma.m3.FilledTonalButton
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateContentSize
@@ -38,7 +40,6 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
@@ -260,7 +261,7 @@ fun ListenTogetherScreen(
         val bg = MaterialTheme.colorScheme.background
         val glow =
             if (bg.luminance() > 0.5f) {
-                lerp(MaterialTheme.colorScheme.primary, Color.White, 0.85f)
+                lerp(MaterialTheme.colorScheme.primary, SkWhite, 0.85f)
             } else {
                 MaterialTheme.colorScheme.primary.rgbFactor(0.3f)
             }

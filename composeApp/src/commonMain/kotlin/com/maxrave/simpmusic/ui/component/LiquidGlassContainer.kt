@@ -1,5 +1,7 @@
 package com.maxrave.simpmusic.ui.component
 
+import com.maxrave.simpmusic.shiroikuma.SkWhite
+import com.maxrave.simpmusic.shiroikuma.SkBlack
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
@@ -178,7 +180,7 @@ fun LiquidGlassIconButton(
     imageVector: ImageVector,
     modifier: Modifier = Modifier.size(48.dp),
     shape: Shape = CircleShape,
-    tint: Color = Color.White,
+    tint: Color = SkWhite,
     interactive: Boolean = true,
     highlight: Highlight = Highlight.Default,
     onClick: () -> Unit,
@@ -390,7 +392,7 @@ fun Modifier.drawInteractiveGlass(
                             Brush.radialGradient(
                                 colors =
                                     listOf(
-                                        Color.White.copy(alpha = 0.18f * press),
+                                        SkWhite.copy(alpha = 0.18f * press),
                                         Color.Transparent,
                                     ),
                                 center = interaction?.touchPosition ?: Offset(size.width / 2f, size.height / 2f),
