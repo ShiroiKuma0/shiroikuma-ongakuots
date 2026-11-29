@@ -40,7 +40,7 @@ actual object SkFonts {
 
     actual fun choices(): List<SkFontChoice> =
         buildList {
-            add(SkFontChoice("", "App default (Poppins)"))
+            add(SkFontChoice("", sk("App default (Poppins)", "アプリの既定 (Poppins)").s))
             skFontsDir()
                 .listFiles()
                 ?.filter { it.isFile }
@@ -49,7 +49,7 @@ actual object SkFonts {
         }
 
     actual fun label(id: String): String =
-        if (id.isBlank()) "App default (Poppins)" else File(id).nameWithoutExtension
+        if (id.isBlank()) sk("App default (Poppins)", "アプリの既定 (Poppins)").s else File(id).nameWithoutExtension
 
     actual fun family(id: String): FontFamily? {
         if (id.isBlank()) return null
@@ -193,6 +193,6 @@ actual fun rememberSkCopier(): (String, String) -> Unit {
     return { label, text ->
         val cm = context.getSystemService(ClipboardManager::class.java)
         cm?.setPrimaryClip(ClipData.newPlainText(label, text))
-        Toast.makeText(context, "$label copied", Toast.LENGTH_SHORT).show()
+        com.maxrave.simpmusic.shiroikuma.m3.showToast(sk("$label copied", "$label をコピーしました").s)
     }
 }

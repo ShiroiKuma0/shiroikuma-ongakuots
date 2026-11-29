@@ -1,5 +1,7 @@
 package com.maxrave.simpmusic.ui.component
 
+import com.maxrave.simpmusic.shiroikuma.SkLightGray
+import com.maxrave.simpmusic.shiroikuma.SkBlack
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -34,7 +36,7 @@ fun ExplicitBadge(modifier: Modifier = Modifier) {
         Icon(
             imageVector = SimpIcons.Explicit,
             "Explicit",
-            tint = Color.LightGray,
+            tint = SkLightGray,
         )
     }
 }
@@ -46,12 +48,12 @@ fun AIBadge() {
             .padding(3.dp)
             .wrapContentWidth()
             .clip(RoundedCornerShape(2.dp))
-            .background(Color.LightGray),
+            .background(SkLightGray),
         contentAlignment = Alignment.Center,
     ) {
         BasicText(
             text = stringResource(Res.string.ai),
-            color = { Color.Black },
+            color = { SkBlack },
             maxLines = 1,
             autoSize = TextAutoSize.StepBased(minFontSize = 6.sp),
             style = typo().labelSmall,

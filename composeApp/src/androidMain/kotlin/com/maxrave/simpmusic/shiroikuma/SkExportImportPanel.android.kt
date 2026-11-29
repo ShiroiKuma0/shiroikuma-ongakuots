@@ -19,7 +19,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -99,12 +98,12 @@ actual fun SkExportImportPanel(
         rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
             uri ?: return@rememberLauncherForActivityResult
             busy = true
-            progress = "Reading the archive…"
+            progress = sk("Reading the archive…", "アーカイブを読み込み中…").s
             scope.launch {
                 val r =
                     runCatching {
                         context.contentResolver.openInputStream(uri).use { input ->
-                            requireNotNull(input) { "Could not read that file." }
+                            requireNotNull(input) { sk("Could not read that file.", "そのファイルを読み込めませんでした。").s }
                             SkBackup.import(input)
                         }
                     }
@@ -114,21 +113,23 @@ actual fun SkExportImportPanel(
                     r.fold(
                         onSuccess = { imported ->
                             if (imported.categories.isEmpty()) {
-                                PanelResult(false, "Import failed", "Nothing in that file was recognised.", isImport = true)
+                                PanelResult(false, sk("Import failed", "読み込みに失敗しました").s, sk("Nothing in that file was recognised.", "そのファイルには読み込める内容がありませんでした。").s, isImport = true)
                             } else {
                                 PanelResult(
                                     ok = true,
-                                    title = "Import finished",
+                                    title = sk("Import finished", "読み込みが完了しました").s,
                                     body =
-                                        "Restored ${imported.categories.size} " +
-                                            (if (imported.categories.size == 1) "category" else "categories") + ":\n" +
-                                            imported.categories.joinToString("\n") { "· ${it.label}" },
+                                        sk(
+                                            "Restored ${imported.categories.size} " +
+                                                (if (imported.categories.size == 1) "category" else "categories") + ":",
+                                            "${imported.categories.size} 個の項目を復元しました:",
+                                        ).s + "\n" + imported.categories.joinToString("\n") { "· ${it.title.s}" },
                                     isImport = true,
                                     needsRestart = imported.needsRestart,
                                 )
                             }
                         },
-                        onFailure = { PanelResult(false, "Import failed", it.message ?: "Unknown error", isImport = true) },
+                        onFailure = { PanelResult(false, sk("Import failed", "読み込みに失敗しました").s, it.message ?: sk("Unknown error", "不明なエラー").s, isImport = true) },
                     )
             }
         }
@@ -136,16 +137,16 @@ actual fun SkExportImportPanel(
     fun runExport() {
         val cats = SkBackupCat.entries.filter { it.id in selected }
         if (cats.isEmpty()) {
-            result = PanelResult(false, "Nothing to export", "No categories selected.")
+            result = PanelResult(false, sk("Nothing to export", "書き出すものがありません").s, sk("No categories selected.", "項目が選ばれていません。").s)
             return
         }
         val treeUri = SkBackupDir.uri()
         if (treeUri == null) {
-            result = PanelResult(false, "Export failed", "No backup folder set.")
+            result = PanelResult(false, sk("Export failed", "書き出しに失敗しました").s, sk("No backup directory set.", "保存先が設定されていません。").s)
             return
         }
         if (!ExportControl.begin(null)) {
-            result = PanelResult(false, "Export failed", "An export is already running.")
+            result = PanelResult(false, sk("Export failed", "書き出しに失敗しました").s, sk("An export is already running.", "すでに書き出しを実行中です。").s)
             return
         }
         busy = true
@@ -154,20 +155,20 @@ actual fun SkExportImportPanel(
                 runCatching {
                     withContext(Dispatchers.IO) {
                         val name = SkBackup.timestampedName()
-                        val dir = DocumentFile.fromTreeUri(context, treeUri) ?: error("Backup folder is unavailable.")
+                        val dir = DocumentFile.fromTreeUri(context, treeUri) ?: error(sk("The backup directory is unavailable.", "保存先を利用できません。").s)
                         dir.findFile("$name.part")?.delete()
                         // Written as .part and renamed only once closed: a killed export must never
                         // leave behind something a later restore would take for a real backup.
-                        val part = dir.createFile("application/zip", "$name.part") ?: error("Could not create the file.")
+                        val part = dir.createFile("application/zip", "$name.part") ?: error(sk("Could not create the file.", "ファイルを作成できませんでした。").s)
                         try {
                             val count =
                                 context.contentResolver.openOutputStream(part.uri).use { out ->
-                                    requireNotNull(out) { "Could not write to the backup folder." }
+                                    requireNotNull(out) { sk("Could not write to the backup directory.", "保存先に書き込めませんでした。").s }
                                     SkBackup.export(cats, out, ExportControl::isCancelled) { p ->
-                                        progress = "区分 ${p.index}/${p.total} — ${p.cat.label}"
+                                        progress = sk("Category ${p.index}/${p.total} — ", "項目 ${p.index}/${p.total} — ").s + p.cat.title.s
                                     }
                                 }
-                            if (!part.renameTo(name)) error("Could not finish writing $name.")
+                            if (!part.renameTo(name)) error(sk("Could not finish writing $name.", "$name の書き込みを完了できませんでした。").s)
                             val bytes = dir.findFile(name)?.length() ?: 0L
                             Triple(name, bytes, count)
                         } catch (e: Exception) {
@@ -183,13 +184,13 @@ actual fun SkExportImportPanel(
                 r.fold(
                     onSuccess = { (name, bytes, count) ->
                         latest = SkLatestBackup(name, bytes)
-                        PanelResult(true, "Export finished", "$name\n${skHumanSize(bytes)} · $count categories")
+                        PanelResult(true, sk("Export finished", "書き出しが完了しました").s, "$name\n${skHumanSize(bytes)} · " + sk("$count categories", "$count 項目").s)
                     },
                     onFailure = {
                         if (it is SkBackup.Cancelled) {
-                            PanelResult(false, "Export cancelled", "The partial file was removed.")
+                            PanelResult(false, sk("Export cancelled", "書き出しを中止しました").s, sk("The partial file was removed.", "書きかけのファイルは削除しました。").s)
                         } else {
-                            PanelResult(false, "Export failed", it.message ?: "Unknown error")
+                            PanelResult(false, sk("Export failed", "書き出しに失敗しました").s, it.message ?: sk("Unknown error", "不明なエラー").s)
                         }
                     },
                 )
@@ -207,7 +208,7 @@ actual fun SkExportImportPanel(
     ) {
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
             Text(
-                "Export / Import",
+                sk("Export / Import", "書き出し / 読み込み").s,
                 Modifier.fillMaxWidth(),
                 textAlign = TextAlign.Center,
                 fontWeight = FontWeight.Bold,
@@ -216,8 +217,12 @@ actual fun SkExportImportPanel(
             )
             Spacer(Modifier.height(4.dp))
             Text(
-                "Back up everything settable in 白い熊 音楽乙 as one ZIP, or restore it. " +
-                    "Importing merges — a category missing from an archive is left alone.",
+                sk(
+                    "Back up everything settable in 白い熊 音楽乙 as one ZIP, or restore it. " +
+                        "Importing merges — a category missing from an archive is left alone.",
+                    "白い熊 音楽乙 の設定をまとめて一つのZIPに保存、または復元します。" +
+                        "読み込みは上書きではなく統合です。アーカイブにない項目はそのまま残ります。",
+                ).s,
                 Modifier.fillMaxWidth(),
                 textAlign = TextAlign.Center,
                 fontSize = 11.sp,
@@ -235,13 +240,13 @@ actual fun SkExportImportPanel(
             ) {
                 Column {
                     Text(
-                        "Backup folder",
+                        sk("Backup directory", "保存先").s,
                         fontSize = 10.sp,
                         color = if (dirLabel == null) warn else ui.c(ColorSlot.TEXT_DIM),
                     )
                     Spacer(Modifier.height(2.dp))
                     Text(
-                        dirLabel ?: "Not set — tap to choose a folder",
+                        dirLabel ?: sk("Not set — tap to choose a directory", "未設定 — タップして保存先を選ぶ").s,
                         fontWeight = FontWeight.Bold,
                         fontSize = 14.sp,
                         color = if (dirLabel == null) warn else ui.c(ColorSlot.TEXT),
@@ -252,20 +257,20 @@ actual fun SkExportImportPanel(
             }
             Spacer(Modifier.height(4.dp))
             Text(
-                latest?.let { "Last backup: ${it.name} · ${skHumanSize(it.size)}" }
-                    ?: if (dirLabel == null) "No folder set, so nothing can be exported yet." else "No backup in this folder yet.",
+                latest?.let { sk("Last backup: ", "最後のバックアップ: ").s + "${it.name} · ${skHumanSize(it.size)}" }
+                    ?: if (dirLabel == null) sk("No directory set, so nothing can be exported yet.", "保存先が未設定のため、まだ書き出せません。").s else sk("No backup in this directory yet.", "この保存先にはまだバックアップがありません。").s,
                 fontSize = 10.sp,
                 color = if (dirLabel == null) warn else ui.c(ColorSlot.TEXT_DIM),
             )
 
             Spacer(Modifier.height(12.dp))
             SkAccentHairline()
-            CheckRow("Select all", bold = true, about = null, checked = selected.size == SkBackupCat.entries.size) { on ->
+            CheckRow(sk("Select all", "すべて選択").s, bold = true, about = null, checked = selected.size == SkBackupCat.entries.size) { on ->
                 selected.clear()
                 if (on) selected.addAll(SkBackupCat.entries.map { it.id })
             }
             SkBackupCat.entries.forEach { cat ->
-                CheckRow(cat.label, bold = false, about = cat.about, checked = cat.id in selected) { on ->
+                CheckRow(cat.title.s, bold = false, about = cat.note.s, checked = cat.id in selected) { on ->
                     if (on) selected.add(cat.id) else selected.remove(cat.id)
                 }
             }
@@ -277,21 +282,21 @@ actual fun SkExportImportPanel(
                 // While an export is running, Cancel STOPS it rather than only closing the panel:
                 // the contract requires exactly one unwind path, and it is the one that deletes the
                 // partial file. With nothing running it is the ordinary dismiss.
-                SkPill(if (busy) "Stop" else "Cancel") {
+                SkPill(if (busy) sk("Stop", "中止").s else sk("Cancel", "キャンセル").s, destructive = busy) {
                     if (busy) ExportControl.requestCancel() else onDismiss()
                 }
                 Spacer(Modifier.weight(1f))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    SkPill("Import", enabled = !busy) {
+                    SkPill(sk("Import", "読み込み").s, enabled = !busy, opens = true) {
                         pickImport.launch(arrayOf("application/zip", "application/octet-stream", "*/*"))
                     }
-                    SkPill("Export", enabled = !busy && dirLabel != null) { runExport() }
+                    SkPill(sk("Export", "書き出し").s, enabled = !busy && dirLabel != null, main = true) { runExport() }
                 }
             }
             if (busy) {
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    progress.ifBlank { "Working…" },
+                    progress.ifBlank { sk("Working…", "処理中…").s },
                     fontSize = 11.sp,
                     color = ui.c(ColorSlot.TEXT_DIM),
                 )
@@ -341,19 +346,13 @@ private fun ResultDialog(
         confirmButton = {
             // A restored database or settings file is only picked up by a fresh process. Either
             // choice closes the whole chain; "Restart now" simply does it immediately.
-            TextButton(onClick = { if (r.ok && r.needsRestart) onRestart() else onClose() }) {
-                Text(
-                    when {
-                        r.ok && r.needsRestart -> "Restart now"
-                        else -> "OK"
-                    },
-                    color = accent,
-                )
+            SkPill(if (r.ok && r.needsRestart) sk("Restart now", "今すぐ再起動").s else sk("OK", "OK").s, main = true) {
+                if (r.ok && r.needsRestart) onRestart() else onClose()
             }
         },
         dismissButton =
             if (r.ok && r.needsRestart) {
-                { TextButton(onClick = onClose) { Text("Later", color = ui.c(ColorSlot.TEXT_DIM)) } }
+                { SkPill(sk("Later", "後で").s, onClick = onClose) }
             } else {
                 null
             },

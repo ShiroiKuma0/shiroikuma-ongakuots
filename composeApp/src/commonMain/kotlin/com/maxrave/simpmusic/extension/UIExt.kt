@@ -1,5 +1,7 @@
 package com.maxrave.simpmusic.extension
 
+import com.maxrave.simpmusic.shiroikuma.SkGray
+import com.maxrave.simpmusic.shiroikuma.SkBlack
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.FloatSpringSpec
 import androidx.compose.animation.core.LinearEasing
@@ -660,7 +662,7 @@ fun LazyGridState.isScrollingUp(): State<Boolean> {
 }
 
 fun Palette?.getColorFromPalette(): Color {
-    val p = this ?: return Color.Black
+    val p = this ?: return SkBlack
     val defaultColor = 0x000000
     var startColor = p.getDarkVibrantColor(defaultColor)
     if (startColor == defaultColor) {
@@ -713,18 +715,18 @@ fun Palette?.toImmersiveBackground(): Color {
  * background; a caller using this one must resolve that itself, in composable scope.
  */
 fun Palette?.immersiveBackgroundOf(): Color {
-    val p = this ?: return Color.Black
+    val p = this ?: return SkBlack
     val rgb =
         p.getDominantColor(0).takeIf { it != 0 }
             ?: p.getMutedColor(0).takeIf { it != 0 }
             ?: p.getVibrantColor(0).takeIf { it != 0 }
-            ?: return Color.Black
+            ?: return SkBlack
     val base = Color(rgb)
     // Perceived luminance (0 dark .. 1 light) of the source swatch.
     val luminance = 0.299f * base.red + 0.587f * base.green + 0.114f * base.blue
     // Darken more for lighter artwork so the page stays dark enough for white text.
     val darkenFactor = 0.35f + 0.45f * luminance
-    return androidx.compose.ui.graphics.lerp(base, Color.Black, darkenFactor)
+    return androidx.compose.ui.graphics.lerp(base, SkBlack, darkenFactor)
 }
 
 /**
@@ -739,7 +741,7 @@ fun Palette?.immersiveBackgroundOf(): Color {
 @Composable
 fun rememberPaletteColor(
     palette: Palette?,
-    fallback: Color = Color.Black,
+    fallback: Color = SkBlack,
     pick: ((Palette) -> Color)? = null,
 ): Color {
     // shiroikuma fork: with no [pick] this is a page background, and with our theme on a page is
@@ -870,7 +872,7 @@ fun String.hexToColorOrNull(): Color? =
 
 fun TextStyle.greyScale(): TextStyle =
     this.copy(
-        color = Color.Gray,
+        color = SkGray,
     )
 
 @Composable
