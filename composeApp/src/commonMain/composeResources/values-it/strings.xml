@@ -384,7 +384,7 @@
     <string name="reverb_help_predelay_meaning">Il preritardo è il silenzio prima dell'inizio del riverbero. Una distanza più lunga mantiene il suono asciutto chiaro e spinge le pareti più lontane.</string>
     <string name="reverb_help_damping_meaning">Lo smorzamento corrisponde al momento in cui la coda inizia a perdere le frequenze acute. Il suono si fa ancora più cupo man mano che si spegne, rispecchiando il modo in cui l'aria e le superfici morbide assorbono le frequenze acute.</string>
     <string name="reverb_help_mix">L'impostazione «Mix» corrisponde alla quota di segnale elaborato (wet): il cursore determina la proporzione di riverbero udibile rispetto al segnale non elaborato (dry), in modo identico sia su Android che su PC.</string>
-    <string name="sync_follow_to_youtube_description">Seguire un artista su SimpMusic ti iscrive anche al suo canale sul tuo account YouTube</string>
+    <string name="sync_follow_to_youtube_description">Seguire un artista su 白い熊 音楽乙 ti iscrive anche al suo canale sul tuo account YouTube</string>
     <string name="sync_follow_failed">Impossibile aggiornare la tua iscrizione su YouTube</string>
     <string name="subscribed_on_youtube">Iscritto su YouTube</string>
     <string name="unsubscribed_on_youtube">Disiscritto da YouTube</string>
@@ -848,7 +848,7 @@
     <string name="wrapped_share">Condividi</string>
     <string name="wrapped_save">Salva</string>
     <string name="wrapped_opening_title">Il tuo anno in musica</string>
-    <string name="wrapped_opening_lead">Hai aperto SimpMusic su</string>
+    <string name="wrapped_opening_lead">Hai aperto 白い熊 音楽乙 su</string>
     <string name="wrapped_opening_days">%1$s su %2$s giorni</string>
     <string name="wrapped_opening_tracks">%1$s tracce passate.</string>
     <string name="wrapped_minutes_title">Hai trascorso questo gran parte dell'anno ad ascoltare</string>
@@ -918,7 +918,7 @@
     <string name="month_full_dec">Dicembre</string>
     <string name="login_sync_section">Dispositivi</string>
     <string name="login_sync_desktop_title">Accedi dal tuo telefono</string>
-    <string name="login_sync_desktop_description">Scansiona un codice QR con SimpMusic su Android per portare qui i tuoi accessi</string>
+    <string name="login_sync_desktop_description">Scansiona un codice QR con 白い熊 音楽乙 su Android per portare qui i tuoi accessi</string>
     <string name="login_sync_android_title">Invia accessi al PC</string>
     <string name="login_sync_android_description">Scansiona il codice QR mostrato da SimpMusic sul tuo computer</string>
     <string name="login_sync_desktop_instructions">Sul tuo telefono, apri SimpMusic → Impostazioni → %1$s, quindi scansiona questo codice.</string>
@@ -1018,7 +1018,7 @@
     <string name="taste_regenerate">Rigenera</string>
     <string name="taste_share_title">Condividi i tuoi gusti musicali</string>
     <string name="taste_card_title">I miei gusti musicali</string>
-    <string name="taste_card_subtitle">12 mesi su SimpMusic</string>
+    <string name="taste_card_subtitle">12 mesi su 白い熊 音楽乙</string>
     <string name="receipt_open">Ricevuta di ascolto</string>
     <string name="receipt_share_title">Condividi la tua ricevuta</string>
     <string name="receipt_order">Ordine n. %1$s su %2$s</string>
