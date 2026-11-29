@@ -95,7 +95,7 @@ import io.ktor.client.engine.cio.CIO
 import io.ktor.http.Url
 import kotlinx.coroutines.launch
 import multiplatform.network.cmptoast.ToastGravity
-import multiplatform.network.cmptoast.showToast
+import com.maxrave.simpmusic.shiroikuma.m3.showToast
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 import simpmusic.composeapp.generated.resources.Res

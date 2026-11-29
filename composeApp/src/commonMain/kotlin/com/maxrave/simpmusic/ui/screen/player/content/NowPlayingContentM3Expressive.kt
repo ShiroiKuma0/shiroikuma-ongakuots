@@ -1,5 +1,7 @@
 package com.maxrave.simpmusic.ui.screen.player.content
 
+import com.maxrave.simpmusic.shiroikuma.SkWhite
+import com.maxrave.simpmusic.shiroikuma.SkBlack
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateColorAsState
@@ -84,6 +86,7 @@ import com.materialkolor.PaletteStyle
 import com.materialkolor.ktx.themeColorOrNull
 import com.materialkolor.rememberDynamicColorScheme
 import com.maxrave.domain.mediaservice.handler.RepeatState
+import com.maxrave.simpmusic.shiroikuma.LocalOngakuUi
 import com.maxrave.simpmusic.shiroikuma.skPlayerBackdrop
 import com.maxrave.simpmusic.shiroikuma.skTranslatedLyric
 import com.maxrave.simpmusic.shiroikuma.skOnPlayer
@@ -173,6 +176,13 @@ internal fun NowPlayingExpressiveTheme(
     state: NowPlayingContentState,
     content: @Composable () -> Unit,
 ) {
+    // shiroikuma fork: with the fork's theme on, this style and the SoundCloud one read the theme's
+    // roles like the rest of the app, instead of a scheme seeded from each cover.
+    val skUi = LocalOngakuUi.current
+    if (skUi.enabled && skUi.rolePlayers) {
+        content()
+        return
+    }
     // === 1. Color system: full dark scheme derived from the artwork ===
     // Seeded the way Material You seeds from a wallpaper: quantize the artwork and score the colours
     // by population and chroma. Not from the shell's palette colour: that is the cover's DARK
@@ -303,7 +313,7 @@ private fun NowPlayingM3ExpressiveLayout(
                 // Tonal design: the page is a plain surface — the artwork card carries the
                 // color. While a canvas is active (showHideMiddleLayout is false exactly
                 // then) the page goes flat black instead, exactly like Classic.
-                .background(if (state.showHideMiddleLayout) colorScheme.surface else skPlayerBackdrop(Color.Black)),
+                .background(if (state.showHideMiddleLayout) colorScheme.surface else skPlayerBackdrop(SkBlack)),
         ) {
             Box(modifier = Modifier.fillMaxWidth()) {
                 // === 4. Artwork pager — same state/sync as Classic, card presentation ===
@@ -583,8 +593,8 @@ private fun NowPlayingM3ExpressiveLayout(
                                                 .fillMaxSize()
                                                 .background(
                                                     smoothScrimBrush(
-                                                        from = skPlayerBackdrop(Color.Black).copy(alpha = 0f),
-                                                        to = skPlayerBackdrop(Color.Black).copy(alpha = 0.85f),
+                                                        from = skPlayerBackdrop(SkBlack).copy(alpha = 0f),
+                                                        to = skPlayerBackdrop(SkBlack).copy(alpha = 0.85f),
                                                     ),
                                                 ),
                                     )
@@ -914,7 +924,7 @@ internal fun ColumnScope.ExpressivePlaybackControls(
                                 0f to labelColor.copy(alpha = 0.45f),
                                 // The sweep head is PURE white, not the resting label colour — the label
                                 // colour is an adaptive grey, and a grey gleam reads as no gleam at all.
-                                0.5f to Color.White,
+                                0.5f to SkWhite,
                                 1f to labelColor.copy(alpha = 0.45f),
                                 startX = shimmerHead,
                                 endX = shimmerHead + shimmerSpan,

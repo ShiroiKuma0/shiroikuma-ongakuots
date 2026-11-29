@@ -140,3 +140,30 @@ expect object SkAutomation {
 /** Copy to the clipboard and say so — the token row's whole interaction. */
 @Composable
 expect fun rememberSkCopier(): (label: String, text: String) -> Unit
+
+/** A backup category in both languages. [SkBackupCat.label] stays English: automation replies carry it. */
+val SkBackupCat.title: SkText
+    get() =
+        SkText(
+            label,
+            when (this) {
+                SkBackupCat.UI -> "白い熊 音楽乙 UI"
+                SkBackupCat.FONTS -> "読み込んだ書体"
+                SkBackupCat.SETTINGS -> "アプリの設定"
+                SkBackupCat.LIBRARY -> "ライブラリと履歴"
+                else -> "ダウンロードした音声"
+            },
+        )
+
+val SkBackupCat.note: SkText
+    get() =
+        SkText(
+            about,
+            when (this) {
+                SkBackupCat.UI -> "色・書体・大きさ・形 — このページのすべて"
+                SkBackupCat.FONTS -> "「書体ファイルを読み込む…」で取り込んだ書体ファイル"
+                SkBackupCat.SETTINGS -> "設定のすべて: 再生、音質、歌詞、プロキシ、アカウント"
+                SkBackupCat.LIBRARY -> "プレイリスト、高評価の曲、フォロー中のアーティスト、再生履歴"
+                else -> "ダウンロードした音声そのもの — 大きく、再取得できます"
+            },
+        )

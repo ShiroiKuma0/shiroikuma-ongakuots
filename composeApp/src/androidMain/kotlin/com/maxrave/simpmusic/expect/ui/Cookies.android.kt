@@ -1,5 +1,6 @@
 package com.maxrave.simpmusic.expect.ui
 
+import com.maxrave.simpmusic.shiroikuma.m3.Button
 import android.content.Context
 import android.graphics.Color
 import android.view.Gravity
@@ -15,7 +16,6 @@ import android.widget.TextView
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Text

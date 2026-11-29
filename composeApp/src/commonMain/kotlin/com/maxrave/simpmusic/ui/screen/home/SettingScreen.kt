@@ -1,5 +1,16 @@
 package com.maxrave.simpmusic.ui.screen.home
 
+import com.maxrave.simpmusic.shiroikuma.SkDestructiveIf
+import com.maxrave.simpmusic.shiroikuma.SkWhite
+import com.maxrave.simpmusic.shiroikuma.SkLightGray
+import com.maxrave.simpmusic.shiroikuma.SkGreen
+import com.maxrave.simpmusic.shiroikuma.SkGray
+import com.maxrave.simpmusic.shiroikuma.SkDarkGray
+import com.maxrave.simpmusic.shiroikuma.SkBlack
+import com.maxrave.simpmusic.shiroikuma.m3.AlertDialog
+import com.maxrave.simpmusic.shiroikuma.m3.RadioButton
+import com.maxrave.simpmusic.shiroikuma.m3.Checkbox
+import com.maxrave.simpmusic.shiroikuma.m3.TextButton
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.fadeIn
@@ -38,10 +49,8 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.BasicAlertDialog
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -49,11 +58,9 @@ import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -98,6 +105,7 @@ import coil3.compose.LocalPlatformContext
 import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.eygraber.uri.toKmpUri
+import com.maxrave.simpmusic.shiroikuma.SkLanguage
 import com.maxrave.simpmusic.shiroikuma.skDialogBorder
 import com.maxrave.simpmusic.shiroikuma.skDialogFrame
 import com.maxrave.common.LIMIT_CACHE_SIZE
@@ -693,21 +701,6 @@ fun SettingScreen(
     val hazeState =
         rememberHazeState()
 
-    val checkForUpdateSubtitle by remember {
-        derivedStateOf {
-            if (isCheckingUpdate) {
-                return@derivedStateOf runBlocking { getString(Res.string.checking) }
-            } else {
-                val lastCheckLong = lastCheckUpdate?.toLong() ?: 0L
-                return@derivedStateOf runBlocking {
-                    getString(
-                        Res.string.last_checked_at,
-                        formatLocalTimestamp(lastCheckLong),
-                    )
-                }
-            }
-        }
-    }
     var showAiModelPicker by rememberSaveable { mutableStateOf(false) }
     var showYouTubeAccountDialog by rememberSaveable {
         mutableStateOf(false)
@@ -1211,7 +1204,8 @@ fun SettingScreen(
                                     selectOne =
                                         SettingAlertState.SelectData(
                                             listSelect =
-                                                SUPPORTED_LANGUAGE.items.map {
+                                                // shiroikuma fork: the short list of the UI page's "App language".
+                                                SUPPORTED_LANGUAGE.items.filter { SkLanguage.offers(it.toString(), language) }.map {
                                                     (it.toString() == SUPPORTED_LANGUAGE.getLanguageFromCode(language ?: "en-US")) to it.toString()
                                                 },
                                         ),
@@ -2751,7 +2745,7 @@ fun SettingScreen(
                                                     .width(
                                                         (fraction.appDatabase * width).dp,
                                                     ).background(
-                                                        Color.White,
+                                                        SkWhite,
                                                     ),
                                         )
                                     }
@@ -2762,7 +2756,7 @@ fun SettingScreen(
                                                     .width(
                                                         (fraction.freeSpace * width).dp,
                                                     ).background(
-                                                        Color.DarkGray,
+                                                        SkDarkGray,
                                                     ).fillMaxHeight(),
                                         )
                                     }
@@ -2792,7 +2786,7 @@ fun SettingScreen(
                                         .size(12.dp)
                                         .clip(CircleShape)
                                         .background(
-                                            Color.Green,
+                                            SkGreen,
                                         ),
                                 )
                                 Spacer(Modifier.width(8.dp))
@@ -2852,7 +2846,7 @@ fun SettingScreen(
                                         .size(12.dp)
                                         .clip(CircleShape)
                                         .background(
-                                            Color.White,
+                                            SkWhite,
                                         ),
                                 )
                                 Spacer(Modifier.width(8.dp))
@@ -2867,7 +2861,7 @@ fun SettingScreen(
                                         .size(12.dp)
                                         .clip(CircleShape)
                                         .background(
-                                            Color.LightGray,
+                                            SkLightGray,
                                         ),
                                 )
                                 Spacer(Modifier.width(8.dp))
@@ -3058,35 +3052,7 @@ fun SettingScreen(
                         title = stringResource(Res.string.author),
                         subtitle = stringResource(Res.string.maxrave_dev),
                         onClick = {
-                            uriHandler.openUri("https://github.com/maxrave-dev")
-                        },
-                    )
-                    SettingItem(
-                        title = stringResource(Res.string.follow_me_on_x),
-                        subtitle = "@maxrave_dev",
-                        onClick = {
-                            uriHandler.openUri("https://x.com/maxrave_dev")
-                        },
-                    )
-                    SettingItem(
-                        title = stringResource(Res.string.developer_blog),
-                        subtitle = stringResource(Res.string.developer_blog_tagline),
-                        onClick = {
-                            uriHandler.openUri("https://www.simpmusic.org/blogs")
-                        },
-                    )
-                    if (getPlatform() == Platform.Android || getPlatform() == Platform.iOS) {
-                        SettingItem(
-                            title = stringResource(Res.string.blog_notification_title),
-                            subtitle = stringResource(Res.string.blog_notification_description),
-                            switch = (blogNotificationEnabled to { viewModel.setBlogNotificationEnabled(it) }),
-                        )
-                    }
-                    SettingItem(
-                        title = stringResource(Res.string.buy_me_a_coffee),
-                        subtitle = stringResource(Res.string.donation),
-                        onClick = {
-                            uriHandler.openUri("https://github.com/sponsors/maxrave-dev")
+                            uriHandler.openUri("https://github.com/ShiroiKuma0/shiroikuma-ongakuots")
                         },
                     )
                     SettingItem(
@@ -3149,13 +3115,16 @@ fun SettingScreen(
                 }
             },
             confirmButton = {
-                TextButton(
-                    onClick = {
-                        alertBasicState.confirm.second.invoke()
-                        viewModel.setBasicAlertData(null)
-                    },
-                ) {
-                    Text(text = alertBasicState.confirm.first)
+                // shiroikuma fork: a confirmation that deletes confirms with a red pill.
+                SkDestructiveIf(alertBasicState.title, alertBasicState.message, alertBasicState.confirm.first) {
+                    TextButton(
+                        onClick = {
+                            alertBasicState.confirm.second.invoke()
+                            viewModel.setBasicAlertData(null)
+                        },
+                    ) {
+                        Text(text = alertBasicState.confirm.first)
+                    }
                 }
             },
             dismissButton = {
@@ -3195,7 +3164,7 @@ fun SettingScreen(
                     presetColors.chunked(4).forEach { rowColors ->
                         Row(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
                             rowColors.forEach { (hex, name) ->
-                                val color = parseThemeColorHex(hex) ?: Color.Gray
+                                val color = parseThemeColorHex(hex) ?: SkGray
                                 val isSelected = pendingHex.equals(hex.takeLast(6), ignoreCase = true)
                                 Column(
                                     modifier =
@@ -3675,7 +3644,7 @@ fun SettingScreen(
             },
             containerColor = MaterialTheme.colorScheme.surface,
             dragHandle = {},
-            scrimColor = Color.Black.copy(alpha = .5f),
+            scrimColor = SkBlack.copy(alpha = .5f),
             sheetState = sheetState,
             contentWindowInsets = { WindowInsets(0, 0, 0, 0) },
             shape = RectangleShape,

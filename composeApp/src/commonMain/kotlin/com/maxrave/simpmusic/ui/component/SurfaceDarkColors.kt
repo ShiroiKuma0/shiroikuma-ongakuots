@@ -1,5 +1,7 @@
 package com.maxrave.simpmusic.ui.component
 
+import com.maxrave.simpmusic.shiroikuma.SkWhite
+import com.maxrave.simpmusic.shiroikuma.SkGray
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
@@ -50,9 +52,9 @@ fun rememberSurfaceDarkColors(): SurfaceDarkColors {
         SurfaceDarkColors(
             container = Color(0xFF242424),
             handle = Color(0xFF474545),
-            content = Color.White,
+            content = SkWhite,
             subtitle = Color(0xFFB0B0A0),
-            disabled = Color.Gray,
+            disabled = SkGray,
         )
     } else {
         SurfaceDarkColors(
