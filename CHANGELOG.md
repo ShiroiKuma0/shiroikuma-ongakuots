@@ -10,6 +10,64 @@ Fork versions read `<upstream>+<base date>.<HH-MM UTC>.g<sha8>+<build>`: the mid
 upstream commit the build sits on, and moves only on a sync. The installed `versionCode` is
 `<upstream code> * 10000 + <build>`, independent of the pin.
 
+## 白い熊 音楽乙 2.7.0+2026-11-27.03-19.g1f6cae32+017 — 2026-11-29
+
+**Upstream sync, and the largest one so far.** The pin moves from `e600d8d3` (2026-08-31) to
+`1f6cae32` (2026-11-27) — 200 commits on `upstream/dev` and 108 in the `core` fork, seven upstream
+releases at once: 2.1.0 through **2.7.0**. Upstream's `version-code` moves 57 → 64, so ours becomes
+`640017`; `BUILD_NUMBER` kept counting. Toolchain as upstream now pins it: Gradle 9.8.1, AGP 9.5,
+Kotlin 2.4.21, Compose Multiplatform 1.13.0-rc01, `compileSdk` 37 minor level 2.
+
+Everything upstream shipped in those releases is in — see the upstream section below. What follows
+is only what the fork did about it.
+
+### Removed — three things upstream added that a fork cannot carry
+
+- **The "unofficial build" lock.** Since 2.2.0 upstream compares the package name against
+  `com.maxrave.simpmusic` and the signing certificate against keys it fetches from F-Droid's
+  metadata, and replaces the whole app with a dead-end screen when they differ — which is the
+  definition of a fork. Gone: the gate in `App.kt`, `UnofficialBuildScreen`, the certificate reader
+  `OfficialBuild.kt`, the start-up call in `MainActivity` and with it the fetch. A removal, not a
+  switch, like the in-app updater.
+- **Upstream's promotion.** The launch banners picked from its remote config, the promo line under
+  the lyrics, the kotlin-footguns star dialog, the "Follow me on X" row and link, and the blog
+  dialog and blog row as before. The config fetch itself stays: it is the same request that carries
+  the TIDAL credentials the metadata search needs, and nothing reads its `promos` block any more.
+- **The app-icon picker.** It offered five SimpMusic icons under our label. The launcher entry is
+  back on `MainActivity` (upstream had moved it onto five `<activity-alias>` entries, which would
+  also have changed the launcher component of an installed copy), the aliases are gone, and the
+  Settings row hides itself exactly as it does on Desktop.
+
+### Re-taken — the customization layer on upstream's new structure
+
+- **The long-press entry point moved with the cog.** Upstream replaced the Home app bar with an
+  avatar row and put Settings inside the Create pill; `CreateActions` gained `onSettingsLongClick`,
+  so a long-press on the cog still opens the 白い熊 音楽乙 UI page.
+- **The Settings row leads the list again**, now as its own group inside item 0 beside upstream's
+  new search field, where the glow needs it.
+- **Flat page backgrounds are decided in `rememberPaletteColor()`.** Upstream now fades
+  artwork-tinted pages through that helper, whose default pick runs inside a `LaunchedEffect`;
+  the flat-page switch is read there, in composable scope, and covers Album, Playlist, Artist,
+  LocalPlaylist and Analytics in one place. A caller passing its own pick wants an accent, not a
+  page, and is left alone.
+- **The fullscreen lyrics sheet was re-themed in its new file.** Upstream moved it out of
+  `LyricsView.kt` into `FullscreenLyricsContent.kt` with every stock literal intact — a move git
+  merges without a word. Whites, the grey-on-grey progress bar, the slider and the black gradient
+  tail go through `skOnPlayer()` / `skProgress()` / `skProgressTrack()` and the flat-backdrop flag
+  again. The regression greps do not cover `ui/component`, which is how this one hid.
+- **Mini player, artist accent, Apple Music colours, the lyric strip, the widget tint, the theme
+  provider's two new locals and the side rules** ported onto upstream's rewrites.
+- **Literal census: 8** in the player and immersive screens after the sweep, none of them content
+  colour — four gradient-mask stops, one `remember`ed pill tint, two light-theme-only header tints
+  and one veil over animated artwork in a non-composable function.
+
+### Translations
+
+- **Japanese is complete again: 149 strings and 2 plurals added** for everything upstream
+  introduced since 2.0.0 that its own Japanese file lacks.
+- The name sweep ran over the three locales upstream added (Swedish, Croatian, Hebrew) and over
+  every new string that names the app, in all locales.
+
 ## 白い熊 音楽乙 2.0.0+2026-08-31.19-55.ge600d8d3+016 — 2026-09-04
 
 **Backup automation, contract v2.** The upstream pin is unchanged (`e600d8d3`, upstream 2.0.0 / 57);
@@ -524,6 +582,120 @@ Upstream's notes are folded in here on each sync, newest first. At fork time the
 `upstream/dev` at `9155f673` (2026-08-15 17:42 UTC), one release past **v1.7.0** (versionCode 56,
 released 2026-08-07). Upstream's full release history:
 <https://github.com/maxrave-dev/SimpMusic/releases>.
+
+### SimpMusic v2.7.0 — versionCode 64 (upstream, 2026-11-27)
+
+New:
+- Radio builder and Replay Mix
+- Delete lyrics, an animated lyrics background
+- Search in Settings, more AI providers with a model picker
+- AMOLED theme, a switch to stop scrolling text
+- Android: choose the app icon. Desktop: full screen
+
+Improved:
+- AutoMix keeps the first half of the last drop
+- Liquid glass sheets, Android Auto: Play all in playlists
+
+Fixed:
+- Android Auto: a crash, the wrong song from search, no sound
+- Desktop Discord login, Mix for you stuck loading, shuffle
+
+### SimpMusic v2.6.0 — versionCode 63 (upstream, 2026-11-14)
+
+New:
+- Library sync between your phone and your computer
+- SoundCloud Now Playing style, 8D audio
+- Word-by-word lyrics from LRCLIB, music app colours
+- Desktop: import sign-ins from a browser
+
+Improved:
+- AutoMix follows each song's structure, Remove download in the song menu
+- Discord login on Discord's own page (Full), Desktop scrollbars
+
+Fixed:
+- Playback stopping after a network drop, FOSS player stopping after 10 minutes
+- macOS window across displays, keyboard after a search suggestion
+
+### SimpMusic v2.5.0 — versionCode 62 (upstream, 2026-11-01)
+
+New:
+- Song recognition (Android)
+- Add lyrics to songs that have none
+
+Improved:
+- Desktop uses far less CPU and GPU, Liquid glass switch on Desktop
+- Repeat One, mouse dragging on Desktop, Linux and macOS icons
+
+Fixed:
+- Previous on the first song, log-in page crash, offline lyrics with LRCLIB
+
+### SimpMusic v2.4.0 — versionCode 61 (upstream, 2026-10-25)
+
+New:
+- Your library sidebar on Desktop, Smart downloads
+- YouTube comments and Dislike
+- New Home header with a Create button, Cached songs
+- Search in Add to playlist, new app icon
+
+Improved:
+- Home glass chips and backdrop, dark theme without pure black
+- Radio names, LIVE badges, Apple Music player artwork, even icon sizes
+
+Fixed:
+- FOSS launch crash, sign-in crashes and freezes, failed downloads shown as done
+- Add to queue on an empty queue, Android Auto shuffle icon, Hebrew/RTL, banners
+
+### SimpMusic v2.3.0 — versionCode 60 (upstream, 2026-10-10)
+
+New:
+- Redesigned Apple Music player and Apple Music-style lyrics
+- Redesigned Home and Library cards
+- Listening receipt, AI taste card, audio output picker
+- Live broadcasts, animated artist artwork, App log
+
+Improved:
+- Classic and M3E animated artwork, Settings cards, queue song menu
+- Lyrics offset in lyrics view, Windows title bar, offline artwork
+
+Fixed:
+- Windows settings crash, desktop file picker crash, Android 11 crash
+- Fedora sound, seek bar while paused, search history, RTL lyrics
+
+### SimpMusic v2.2.0 — versionCode 59 (upstream, 2026-09-26)
+
+New:
+- QR sign-in transfer from Android to desktop
+- Landscape fullscreen lyrics, timing offset, interlude dots, word lighting
+- Home Browse/More, liked songs by artist, preferred audio language
+- Android system EQ, artist Canvas/share controls
+- Swedish and Croatian
+
+Improved:
+- Mini player, artist pages, library grids, desktop scrolling, radio queue, search re-tap
+
+Fixed:
+- Brand accounts, proxy switching, playlist reorder/download state, system theme, analytics, Linux
+  windows, Intel Mac SQLite
+
+### SimpMusic v2.1.0 — versionCode 58 (upstream, 2026-09-07)
+
+New:
+- Animated album art from Apple Music
+- Delay and Reverb audio effects
+- Change the cover of a synced YouTube playlist
+
+Improved:
+- More reliable streaming
+- Listen Together connects more reliably
+- Desktop notifications
+
+Fixed:
+- Unsynced lyrics blurring the whole sheet
+- SponsorBlock forgetting unticked categories
+- SponsorBlock looping on very short segments
+- Long setting descriptions cut off
+- Artwork jumping as the queue grows
+- Pitch control on Linux desktop
 
 ### SimpMusic `dev` after v2.0.0 — versionCode still 57 (upstream, 2026-09-01)
 
