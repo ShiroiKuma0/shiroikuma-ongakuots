@@ -1123,7 +1123,7 @@ private fun AppleMusicArtworkPage(
                                             onClick = { actions.onEnterFullscreenVideo() },
                                             modifier = Modifier.align(Alignment.TopEnd),
                                         ) {
-                                            Icon(imageVector = SimpIcons.Fullscreen, contentDescription = "", tint = Color.White)
+                                            Icon(imageVector = SimpIcons.Fullscreen, contentDescription = "", tint = skOnPlayer())
                                         }
                                         LeftToRight {
                                             Row(
@@ -1137,7 +1137,7 @@ private fun AppleMusicArtworkPage(
                                                     Icon(
                                                         imageVector = SimpIcons.Replay5,
                                                         contentDescription = "",
-                                                        tint = Color.White,
+                                                        tint = skOnPlayer(),
                                                         modifier = Modifier.size(36.dp).alpha(0.8f),
                                                     )
                                                 }
