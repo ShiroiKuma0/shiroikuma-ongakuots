@@ -1,5 +1,12 @@
 package com.maxrave.simpmusic.ui.screen.home
 
+import com.maxrave.simpmusic.shiroikuma.SkWhite
+import com.maxrave.simpmusic.shiroikuma.SkBlack
+import com.maxrave.simpmusic.shiroikuma.m3.DropdownMenuItem
+import com.maxrave.simpmusic.shiroikuma.m3.AlertDialog
+import com.maxrave.simpmusic.shiroikuma.m3.Checkbox
+import com.maxrave.simpmusic.shiroikuma.m3.TextButton
+import com.maxrave.simpmusic.shiroikuma.m3.Button
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
@@ -48,17 +55,12 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
@@ -358,7 +360,7 @@ fun HomeScreen(
         snapshotFlow { dominantColorState.color }.collect {
             // Light theme: pull the artwork color toward white for a soft pastel header;
             // dark theme keeps the original darkened tone.
-            topHeaderColor = if (isLightTheme) lerp(it, Color.White, 0.85f) else it.rgbFactor(0.3f)
+            topHeaderColor = if (isLightTheme) lerp(it, SkWhite, 0.85f) else it.rgbFactor(0.3f)
         }
     }
 
@@ -1033,7 +1035,7 @@ private fun chipFadeStops(
     Array(CHIP_FADE_STEPS + 1) { i ->
         val t = i / CHIP_FADE_STEPS.toFloat()
         val ramp = t * t * (3f - 2f * t)
-        t to Color.Black.copy(alpha = 1f - fade * (if (fadingOut) ramp else 1f - ramp))
+        t to SkBlack.copy(alpha = 1f - fade * (if (fadingOut) ramp else 1f - ramp))
     }
 
 private const val CHIP_FADE_STEPS = 24

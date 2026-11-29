@@ -1,5 +1,6 @@
 package com.maxrave.simpmusic.ui.component
 
+import com.maxrave.simpmusic.shiroikuma.SkWhite
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
@@ -55,7 +56,7 @@ fun PlaylistThumbnail(
         // Title in bottom right
         Text(
             text = title,
-            color = Color.White,
+            color = SkWhite,
             fontSize = 18.sp,
             fontWeight = FontWeight.Bold,
             modifier = Modifier
@@ -148,7 +149,7 @@ private class PlaylistThumbnailPainter(
 
         drawCircle(
             center = Offset(centerX, centerY),
-            color = Color.White,
+            color = SkWhite,
             radius = circleRadius
         )
 
@@ -199,7 +200,7 @@ fun painterPlaylistThumbnail(
             textMeasurer.measure(
                 title,
                 style.copy(
-                    color = Color.White,
+                    color = SkWhite,
                     textAlign = TextAlign.Start
                 ),
                 maxLines = 2,

@@ -186,6 +186,18 @@ data class OngakuUi(
     val sideRules: Boolean = true,
     /** Frames around cards, sheets and dialogs — separate from border thickness, which sizes them. */
     val frames: Boolean = true,
+    /** Off: upstream's liquid glass on sheets, chips and round buttons, where its own setting asks for it. */
+    val flatSurfaces: Boolean = true,
+    /** Off: the M3 Expressive and SoundCloud players colour themselves from each cover, as upstream does. */
+    val rolePlayers: Boolean = true,
+
+    // ---- per-item colours and the page's own arrangement ------------------------------------------
+    /** Colours set for single items, keyed by [SkRole.id]. A role that is not here follows its default. */
+    val roles: Map<String, SkRgba> = emptyMap(),
+    /** The sections of the UI page in the order they were dragged into; empty is the default order. */
+    val sectionOrder: List<String> = emptyList(),
+    /** The sections that are unfolded. Every section starts folded. */
+    val sectionsOpen: List<String> = emptyList(),
 ) {
     fun color(slot: ColorSlot): SkRgba = colors[slot.id] ?: slot.default
 
@@ -202,6 +214,21 @@ data class OngakuUi(
 
     /** Back to the black-yellow default for one slot, keeping every other edit. */
     fun resetColor(slot: ColorSlot): OngakuUi = copy(colors = colors - slot.id)
+
+    fun withRole(
+        role: SkRole,
+        value: SkRgba,
+    ): OngakuUi =
+        copy(
+            roles = roles + (role.id to value),
+            recent = (listOf(value) + recent).distinct().take(24),
+        )
+
+    /** Back to what the role derives from. */
+    fun resetRole(role: SkRole): OngakuUi = copy(roles = roles - role.id)
+
+    /** Every colour back to its default: the foundation slots and every item role. */
+    fun resetAllColours(): OngakuUi = copy(colors = emptyMap(), roles = emptyMap())
 
     val titleWeight: Int get() = (fontWeight + 200).coerceIn(100, 900)
 
@@ -257,6 +284,9 @@ data class OngakuUi(
             surfaceContainerHighest = surfaceHi,
             outline = border,
             outlineVariant = divider,
+            error = r(SkRole.ICON_DELETE),
+            onError = bg,
+            scrim = r(SkRole.SCRIM),
         )
     }
 

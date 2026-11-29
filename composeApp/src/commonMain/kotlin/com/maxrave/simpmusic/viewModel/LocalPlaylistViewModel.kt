@@ -1,5 +1,6 @@
 package com.maxrave.simpmusic.viewModel
 
+import com.maxrave.simpmusic.shiroikuma.SkBlack
 import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.viewModelScope
 import androidx.paging.LoadState
@@ -1095,8 +1096,8 @@ data class LocalPlaylistState(
     val thumbnail: String? = null,
     val colors: List<Color> =
         listOf(
-            Color.Black,
-            Color.Black,
+            SkBlack,
+            SkBlack,
         ),
     val inLibrary: LocalDateTime? = null,
     val downloadState: Int = DownloadState.STATE_NOT_DOWNLOADED,

@@ -1,5 +1,6 @@
 package com.maxrave.simpmusic.ui.component
 
+import com.maxrave.simpmusic.shiroikuma.SkWhite
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -71,7 +72,7 @@ fun AmbientThemeGlow(
         targetValue =
             when {
                 tint == null -> pageBackground
-                isLightTheme -> lerp(tint, Color.White, 0.85f)
+                isLightTheme -> lerp(tint, SkWhite, 0.85f)
                 // 0.45, not Home's 0.3: Home multiplies a mid-saturated ARTWORK colour, while a
                 // pastel primary handed in here at 0.3 read as near-black.
                 else -> tint.rgbFactor(0.45f)

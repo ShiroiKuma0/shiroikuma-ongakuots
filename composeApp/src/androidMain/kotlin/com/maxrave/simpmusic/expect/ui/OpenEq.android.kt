@@ -9,7 +9,7 @@ import androidx.compose.ui.platform.LocalContext
 import com.maxrave.logger.Logger
 import kotlinx.coroutines.runBlocking
 import multiplatform.network.cmptoast.ToastGravity
-import multiplatform.network.cmptoast.showToast
+import com.maxrave.simpmusic.shiroikuma.m3.showToast
 import org.jetbrains.compose.resources.getString
 import simpmusic.composeapp.generated.resources.Res
 import simpmusic.composeapp.generated.resources.no_equalizer

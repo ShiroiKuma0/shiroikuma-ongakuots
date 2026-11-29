@@ -1,5 +1,8 @@
 package com.maxrave.simpmusic.ui.screen.player
 
+import com.maxrave.simpmusic.shiroikuma.SkGray
+import com.maxrave.simpmusic.shiroikuma.SkDarkGray
+import com.maxrave.simpmusic.shiroikuma.SkBlack
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.MarqueeAnimationMode
 import androidx.compose.foundation.background
@@ -326,7 +329,7 @@ fun FullscreenPlayer(
                                 .fillMaxWidth()
                                 .height(64.dp)
                                 .align(Alignment.BottomCenter)
-                                .background(artworkScrimBrush(Color.Black)),
+                                .background(artworkScrimBrush(SkBlack)),
                         )
                         TopAppBar(
                             modifier =
@@ -334,8 +337,8 @@ fun FullscreenPlayer(
                                     .align(Alignment.TopCenter)
                                     .background(
                                         smoothScrimBrush(
-                                            from = Color.Black,
-                                            to = Color.Black.copy(alpha = 0f),
+                                            from = SkBlack,
+                                            to = SkBlack.copy(alpha = 0f),
                                         ),
                                     ).padding(horizontal = 12.dp)
                                     .fillMaxWidth(),
@@ -565,8 +568,8 @@ fun FullscreenPlayer(
                                                                 ).clip(
                                                                     RoundedCornerShape(8.dp),
                                                                 ),
-                                                        color = Color.Gray,
-                                                        trackColor = Color.DarkGray,
+                                                        color = SkGray,
+                                                        trackColor = SkDarkGray,
                                                         strokeCap = StrokeCap.Round,
                                                     )
                                                 }
@@ -583,8 +586,8 @@ fun FullscreenPlayer(
                                                                 ).clip(
                                                                     RoundedCornerShape(8.dp),
                                                                 ),
-                                                        color = Color.Gray,
-                                                        trackColor = Color.DarkGray,
+                                                        color = SkGray,
+                                                        trackColor = SkDarkGray,
                                                         strokeCap = StrokeCap.Round,
                                                         drawStopIndicator = {},
                                                     )

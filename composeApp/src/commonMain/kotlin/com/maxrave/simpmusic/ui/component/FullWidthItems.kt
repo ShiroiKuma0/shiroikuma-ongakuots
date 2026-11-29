@@ -1,5 +1,6 @@
 package com.maxrave.simpmusic.ui.component
 
+import com.maxrave.simpmusic.shiroikuma.SkBlack
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateContentSize
@@ -263,7 +264,7 @@ fun SongFullWidthItems(
                                 Icon(
                                     imageVector = SimpIcons.Check,
                                     contentDescription = null,
-                                    tint = Color.Black,
+                                    tint = SkBlack,
                                     modifier = Modifier.size(14.dp),
                                 )
                             }

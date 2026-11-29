@@ -1,7 +1,7 @@
 package com.maxrave.simpmusic.expect
 
 import com.maxrave.logger.Logger
-import multiplatform.network.cmptoast.showToast
+import com.maxrave.simpmusic.shiroikuma.m3.showToast
 import java.awt.Desktop
 import java.awt.Toolkit
 import java.awt.datatransfer.Clipboard
