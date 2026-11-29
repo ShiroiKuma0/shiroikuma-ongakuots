@@ -1,5 +1,6 @@
 package com.maxrave.simpmusic.ui.screen.other
 
+import com.maxrave.simpmusic.shiroikuma.SkWhite
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateColorAsState
@@ -160,7 +161,7 @@ fun BrowseScreen(
     }
     LaunchedEffect(dominantColorState, isLightTheme) {
         snapshotFlow { dominantColorState.color }.collect {
-            topHeaderColor = if (isLightTheme) lerp(it, Color.White, 0.85f) else it.rgbFactor(0.3f)
+            topHeaderColor = if (isLightTheme) lerp(it, SkWhite, 0.85f) else it.rgbFactor(0.3f)
         }
     }
 

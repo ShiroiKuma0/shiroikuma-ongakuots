@@ -1,5 +1,6 @@
 package com.maxrave.simpmusic.ui.screen.player.content.applemusic
 
+import com.maxrave.simpmusic.shiroikuma.SkBlack
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
@@ -143,7 +144,7 @@ internal fun AppleMusicMeshBackdrop(
         incoming?.let { drawMesh(it, seamY, topHoldY, alpha = fade.value) }
         // Just enough to keep white text readable over a bright sleeve. The colours are the sleeve's
         // own, so a sleeve that ends dark should leave a dark page, not a greyed one.
-        drawRect(brush = smoothScrimBrush(from = Color.Black.copy(alpha = 0.06f), to = Color.Black.copy(alpha = 0.30f)))
+        drawRect(brush = smoothScrimBrush(from = SkBlack.copy(alpha = 0.06f), to = SkBlack.copy(alpha = 0.30f)))
     }
 }
 

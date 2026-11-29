@@ -1,5 +1,6 @@
 package com.maxrave.simpmusic.expect.ui
 
+import com.maxrave.simpmusic.shiroikuma.SkBlack
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -88,6 +89,6 @@ fun Modifier.drawBackdropCustomShape(
         shape = { shape },
         onDrawSurface = {
             val darken = lerp(0.12f, 0.5f, ((luminanceAnimation - 0.3f) / 0.5f).coerceIn(0f, 1f))
-            drawRect(Color.Black.copy(alpha = darken))
+            drawRect(SkBlack.copy(alpha = darken))
         },
     )

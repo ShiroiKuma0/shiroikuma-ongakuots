@@ -1,5 +1,7 @@
 package com.maxrave.simpmusic.ui.component
 
+import com.maxrave.simpmusic.shiroikuma.SkWhite
+import com.maxrave.simpmusic.shiroikuma.SkBlack
 import androidx.compose.foundation.MarqueeAnimationMode
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -170,7 +172,7 @@ private fun MosaicTile(
         Box(
             Modifier
                 .fillMaxSize()
-                .background(artworkScrimBrush(Color.Black)),
+                .background(artworkScrimBrush(SkBlack)),
         )
         Column(
             modifier =
@@ -181,8 +183,8 @@ private fun MosaicTile(
         ) {
             // Styles kept exactly as they were: title labelSmall in white, subtitle bodySmall
             // in white, and the optional third line bodySmall in whatever the theme gives it.
-            MarqueeLine(image.title, typo().labelSmall, Color.White)
-            MarqueeLine(image.subtitle, typo().bodySmall, Color.White)
+            MarqueeLine(image.title, typo().labelSmall, SkWhite)
+            MarqueeLine(image.subtitle, typo().bodySmall, SkWhite)
             image.thirdTitle?.let { MarqueeLine(it, typo().bodySmall, null) }
         }
     }

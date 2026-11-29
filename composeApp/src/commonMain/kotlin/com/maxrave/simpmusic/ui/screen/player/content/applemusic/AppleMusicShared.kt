@@ -1,5 +1,7 @@
 package com.maxrave.simpmusic.ui.screen.player.content.applemusic
 
+import com.maxrave.simpmusic.shiroikuma.SkWhite
+import com.maxrave.simpmusic.shiroikuma.SkBlack
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.LinearEasing
@@ -137,9 +139,9 @@ internal fun appleMusicGradientColorAt(
     // Every stop is the SEED darkened, never a fixed near-black: the old bottom stop was a
     // hardcoded warm black, so on the artwork view — where only the lower half of the gradient
     // is visible under the artwork — the page read as plain black instead of tinted.
-    val top = lerp(seedColor, Color.Black, 0.05f)
-    val mid = lerp(seedColor, Color.Black, 0.32f)
-    val bottom = lerp(seedColor, Color.Black, 0.78f)
+    val top = lerp(seedColor, SkBlack, 0.05f)
+    val mid = lerp(seedColor, SkBlack, 0.32f)
+    val bottom = lerp(seedColor, SkBlack, 0.78f)
     return if (fraction <= 0.48f) {
         lerp(top, mid, (fraction / 0.48f).coerceIn(0f, 1f))
     } else {
@@ -282,18 +284,18 @@ private fun fadeEdgeStops(
         if (topStop > 0f) {
             for (i in 0..FADE_EDGE_STEPS) {
                 val t = i / FADE_EDGE_STEPS.toFloat()
-                add(topStop * t to Color.Black.copy(alpha = smoothstep(t)))
+                add(topStop * t to SkBlack.copy(alpha = smoothstep(t)))
             }
         } else {
-            add(0f to Color.Black)
+            add(0f to SkBlack)
         }
         if (bottomStop < 1f) {
             for (i in 0..FADE_EDGE_STEPS) {
                 val t = i / FADE_EDGE_STEPS.toFloat()
-                add(bottomStop + (1f - bottomStop) * t to Color.Black.copy(alpha = 1f - smoothstep(t)))
+                add(bottomStop + (1f - bottomStop) * t to SkBlack.copy(alpha = 1f - smoothstep(t)))
             }
         } else {
-            add(1f to Color.Black)
+            add(1f to SkBlack)
         }
     }.toTypedArray()
 
@@ -642,7 +644,7 @@ internal fun AppleMusicTimesRow(
                                     0f to labelColor.copy(alpha = 0.45f),
                                     // The sweep head is PURE white, not the resting label colour — that
                                     // colour is an adaptive grey, and a grey gleam reads as no gleam.
-                                    0.5f to Color.White,
+                                    0.5f to SkWhite,
                                     1f to labelColor.copy(alpha = 0.45f),
                                     startX = shimmerHead,
                                     endX = shimmerHead + shimmerSpan,

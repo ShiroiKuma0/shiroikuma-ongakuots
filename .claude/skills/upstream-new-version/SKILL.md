@@ -200,6 +200,21 @@ moves by itself, so the next build picks up the new date and sha automatically.
 | Android Auto colours | **in the `core` fork** | `core/media/media3/.../carapp/SkCarColors.kt`, `res/values/shiroikuma_car.xml` |
 | Fork doc on top | our block above upstream's guide | `CLAUDE.md` |
 
+### Run the import script — every sync, before the greps
+
+The family look reaches upstream's screens through import lines and through role-backed stand-ins
+for Compose's named colours. A screen upstream added or rewrote is unthemed until the script has
+run over it:
+
+```bash
+tools/shiroikuma/apply_imports.py            # apply
+tools/shiroikuma/apply_imports.py --check    # must then print "0 file(s)"
+```
+
+If the build then fails in a file with "No parameter with name …" on a `Slider`, `Button` or
+`AlertDialog`, that file uses a Material overload the drop-in does not carry: add it to
+`SKIP_WIDGET` in the script and put its Material import back.
+
 ### Regression greps — the checks a rebase will NOT flag
 
 Our de-branding is a **mechanical sweep across many files**. If upstream adds one more link or

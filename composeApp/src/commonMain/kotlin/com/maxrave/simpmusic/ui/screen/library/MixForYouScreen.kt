@@ -1,5 +1,6 @@
 package com.maxrave.simpmusic.ui.screen.library
 
+import com.maxrave.simpmusic.shiroikuma.SkWhite
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
@@ -127,7 +128,7 @@ fun MixForYouScreen(
     }
     LaunchedEffect(dominantColorState, isLightTheme) {
         snapshotFlow { dominantColorState.color }.collect {
-            topHeaderColor = if (isLightTheme) lerp(it, Color.White, 0.85f) else it.rgbFactor(0.3f)
+            topHeaderColor = if (isLightTheme) lerp(it, SkWhite, 0.85f) else it.rgbFactor(0.3f)
         }
     }
 
