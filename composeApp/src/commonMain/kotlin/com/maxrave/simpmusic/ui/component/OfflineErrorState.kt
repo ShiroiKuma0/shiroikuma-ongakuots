@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -96,9 +97,11 @@ fun OfflineErrorState(
                     contentColor = MaterialTheme.colorScheme.background,
                 ),
             ) {
+                // shiroikuma fork: the button's own content colour. A fixed page colour was black on
+                // black once the button is the family's outlined pill.
                 Text(
                     text = stringResource(Res.string.retry),
-                    color = MaterialTheme.colorScheme.background,
+                    color = LocalContentColor.current,
                 )
             }
             Spacer(modifier = Modifier.height(4.dp))

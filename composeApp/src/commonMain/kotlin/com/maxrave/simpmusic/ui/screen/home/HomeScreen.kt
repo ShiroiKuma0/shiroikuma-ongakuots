@@ -108,6 +108,7 @@ import com.eygraber.uri.Uri
 import com.kmpalette.loader.rememberNetworkLoader
 import com.kmpalette.rememberDominantColorState
 import com.maxrave.simpmusic.shiroikuma.skDialogFrame
+import com.maxrave.simpmusic.shiroikuma.LocalOngakuUi
 import com.maxrave.common.CHART_SUPPORTED_COUNTRY
 import com.maxrave.common.Config
 import com.maxrave.domain.data.model.browse.album.Track
@@ -258,6 +259,9 @@ private val homeMoods =
         Res.string.focus to HOME_PARAMS_FOCUS,
     )
 
+// shiroikuma fork: the waits between automatic Home reloads; the last one repeats.
+private val HOME_RELOAD_DELAYS_MS = longArrayOf(2_000, 5_000, 10_000, 30_000)
+
 @OptIn(ExperimentalMaterial3Api::class)
 @ExperimentalFoundationApi
 @Composable
@@ -403,6 +407,19 @@ fun HomeScreen(
         viewModel.getHomeItemList(params)
         Logger.w("HomeScreen", "onRefresh")
     }
+    // shiroikuma fork: Home asks YouTube once, when it is first shown, and an empty answer used to
+    // stay on the "Can't connect" page for good. A firewall that lets the app out only a moment after
+    // it comes to the front (Kōjiki's block-background-apps rule) fails exactly that first request.
+    // While Home is empty and in front it tries again on a widening schedule, starting over on every
+    // return to the front. Switch: Fork behaviour › Reload Home by itself.
+    val homeAutoReload = LocalOngakuUi.current.let { it.enabled && it.homeAutoReload }
+    var homeReloadAttempt by remember { mutableIntStateOf(0) }
+    val homeInFront =
+        homeLifecycle.isAtLeast(
+            if (getPlatform() == Platform.Desktop) Lifecycle.State.STARTED else Lifecycle.State.RESUMED,
+        )
+    LaunchedEffect(homeInFront) { if (homeInFront) homeReloadAttempt = 0 }
+    LaunchedEffect(homeData.isNotEmpty()) { if (homeData.isNotEmpty()) homeReloadAttempt = 0 }
     LaunchedEffect(key1 = reloadDestination) {
         if (reloadDestination == HomeDestination::class) {
             if (scrollState.firstVisibleItemIndex > 1) {
@@ -589,6 +606,14 @@ fun HomeScreen(
             Crossfade(targetState = loading, label = "Home Shimmer") { loading ->
                 if (!loading) {
                     if (homeData.isEmpty()) {
+                        LaunchedEffect(homeInFront, homeAutoReload) {
+                            if (!homeInFront || !homeAutoReload) return@LaunchedEffect
+                            val wait = HOME_RELOAD_DELAYS_MS[homeReloadAttempt.coerceAtMost(HOME_RELOAD_DELAYS_MS.lastIndex)]
+                            delay(wait)
+                            homeReloadAttempt++
+                            Logger.i("HomeScreen", "Home is empty: reloading by itself (attempt $homeReloadAttempt, after ${wait / 1000} s)")
+                            onRefresh()
+                        }
                         OfflineErrorState(
                             onRetry = onRefresh,
                             onOpenDownloaded = {
