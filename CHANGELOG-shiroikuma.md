@@ -14,6 +14,24 @@ upstream commit the build sits on, and `NNN` restarts at `+000` on every new pin
 
 ## Unreleased
 
+## 2.7.0+2026-12-08.04-11.g15b28272+021 — 2026-12-08
+
+### 白い熊 音楽乙
+
+- **Brought in line with the global fork skills.** Sync, commit and release are now the global
+  skills “up”, “c” and “p”; the repository's local skills (ours and upstream's 23) are gone.
+- **The versionCode is a plain number**, `FORK_VERSION_CODE` in `gradle.properties`, one higher
+  with every build: `640021` for this build, exactly where the old formula would have put it, so the
+  phone sees no downgrade. The build counter now restarts at `+000` on every new upstream pin.
+- **A build never overwrites an older APK**: `buildFork` fails if the file already exists.
+- **This changelog is `CHANGELOG-shiroikuma.md`**, one section per release with our changes and
+  the upstream notes it newly contains; nothing was dropped in the move.
+- The app itself is unchanged since `+020`.
+
+### Upstream SimpMusic
+
+Same upstream base as `+020`; nothing new from upstream.
+
 ## 2.7.0+2026-12-08.04-11.g15b28272+020 — 2026-12-08
 
 ### 白い熊 音楽乙
