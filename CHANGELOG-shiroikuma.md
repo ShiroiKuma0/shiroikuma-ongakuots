@@ -16,6 +16,14 @@ upstream commit the build sits on, and `NNN` restarts at `+000` on every new pin
 
 ### 白い熊 音楽乙
 
+- **Home reloads by itself when it could not load.** Home asked YouTube once, when first shown, and
+  a failed first request (for example while a firewall such as Kōjiki's block-background-apps rule
+  still holds the app back) left it on “Can't connect” until Retry. While Home is empty and in
+  front it now tries again after 2, 5 and 10 seconds and then every 30 seconds, starting over each
+  time the app returns to the front. Switch: UI page › Fork behaviour › Loading › “Reload Home by
+  itself”, on by default.
+- **The Retry button on “Can't connect” has its label again**: it was drawn in the page colour,
+  black on our outlined pill.
 - **Upstream sync.** The pin moves from `40e2a3b4` to `71bf2339` (2026-12-08): one upstream commit,
   and one new commit in `core` (`1332ef9`); upstream still 2.7.0 / 64. The build counter restarts at
   `+000`; the versionCode goes on to `640023`.
