@@ -1,5 +1,6 @@
 package com.maxrave.simpmusic.ui.screen.home.analytics
 
+import com.maxrave.simpmusic.shiroikuma.SkWhite
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -219,7 +220,7 @@ internal fun ListeningCalendarGrid(
                         )
                         if (day == selected) {
                             drawRoundRect(
-                                color = Color.White,
+                                color = SkWhite,
                                 topLeft = topLeft - Offset(ringPx, ringPx),
                                 size = Size(cellPx + 2 * ringPx, cellPx + 2 * ringPx),
                                 cornerRadius = CornerRadius(cornerPx + ringPx),
@@ -271,7 +272,7 @@ internal fun MilestoneCard(
             .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
             .padding(10.dp),
     ) {
-        Text("${milestone.reached ?: milestone.total}", style = typo().labelMedium, color = Color.White, maxLines = 1)
+        Text("${milestone.reached ?: milestone.total}", style = typo().labelMedium, color = SkWhite, maxLines = 1)
         Text(label, style = typo().bodySmall, maxLines = 2)
         Spacer(Modifier.height(8.dp))
         // Pushes the bar down to the same line in all three cards when one label wraps.
