@@ -12,7 +12,10 @@ upstream commit the build sits on, and `NNN` restarts at `+000` on every new pin
 `versionCode` is a plain number, one higher with every build; builds up to `+020` used
 `<upstream code> * 10000 + <build>` instead.
 
-## Unreleased
+## 2.7.0+2026-12-08.12-57.g71bf2339+001 — 2026-12-09
+
+Builds `+020` and `+021` (pin `15b28272`) and `+000` (pins `40e2a3b4` and `71bf2339`) were not
+released; their changes are all here.
 
 ### 白い熊 音楽乙
 
@@ -24,74 +27,28 @@ upstream commit the build sits on, and `NNN` restarts at `+000` on every new pin
   itself”, on by default.
 - **The Retry button on “Can't connect” has its label again**: it was drawn in the page colour,
   black on our outlined pill.
-- **Upstream sync.** The pin moves from `40e2a3b4` to `71bf2339` (2026-12-08): one upstream commit,
-  and one new commit in `core` (`1332ef9`); upstream still 2.7.0 / 64. The build counter restarts at
-  `+000`; the versionCode goes on to `640023`.
-- Upstream's usage statistics reach nothing in this FOSS build: `crashlytics-empty` installs no
+- **Upstream syncs.** The pin moves from `95461b15` (2026-12-07) through `15b28272` and `40e2a3b4` to
+  `71bf2339` (2026-12-08): 5 upstream commits in the app and 5 in `core`. Upstream is still 2.7.0 /
+  64. Nothing of ours was dropped.
+- **Upstream's usage statistics reach nothing in this FOSS build**: `crashlytics-empty` installs no
   reporter, so every `Telemetry` call does nothing and the YouTube country lookup never runs. Its
   “Share usage statistics” row is not added to About us, and its telemetry calls in the launch
-  banner and the lyrics promo line go with those removed surfaces. The two new strings have Japanese.
-- **Upstream sync.** The pin moves from `15b28272` to `40e2a3b4` (2026-12-08): one upstream commit,
-  nothing new in `core`, upstream still 2.7.0 / 64. The build counter restarts at `+000`; the
-  versionCode goes on to `640022`.
-- Upstream fixed the `SectionHeader` parameter order itself, so our fix from `+020` is dropped in
-  favour of theirs. The calendar's fixed whites are routed through `SkWhite` again.
-
-### Upstream SimpMusic `40e2a3b4..71bf2339`
-
-- **Usage statistics for Full builds** (`71bf2339`, core `1332ef9`): Full builds count screens,
-  feature use, promo actions and the settings through Sentry Application Metrics, behind a “Share
-  usage statistics” switch in About us that is on by default. FOSS builds install no reporter and
-  show no switch.
-- **Player error reports carry more detail** (Full builds): the stack trace, the HTTP status YouTube
-  answered with, and which extractor tier served the stream.
-- Dev runs report `environment: development` to Sentry, everything else `production`.
-
-### Upstream SimpMusic `15b28272..40e2a3b4`
-
-- **The listening calendar fills the width**: the year grid's cells grow to the screen width
-  instead of staying at 11dp and scrolling; on a narrow screen it still scrolls and opens on the
-  current week. Corners scale with the cell.
-- **The month labels above the calendar show** again.
-- **Fix**: the Analytics screen builds again (`SectionHeader` takes `trailing` before `onMore`).
-
-## 2.7.0+2026-12-08.04-11.g15b28272+021 — 2026-12-08
-
-### 白い熊 音楽乙
-
-- **Brought in line with the global fork skills.** Sync, commit and release are now the global
-  skills “up”, “c” and “p”; the repository's local skills (ours and upstream's 23) are gone.
-- **The versionCode is a plain number**, `FORK_VERSION_CODE` in `gradle.properties`, one higher
-  with every build: `640021` for this build, exactly where the old formula would have put it, so the
-  phone sees no downgrade. The build counter now restarts at `+000` on every new upstream pin.
-- **A build never overwrites an older APK**: `buildFork` fails if the file already exists.
-- **This changelog is `CHANGELOG-shiroikuma.md`**, one section per release with our changes and
-  the upstream notes it newly contains; nothing was dropped in the move.
-- The app itself is unchanged since `+020`.
-
-### Upstream SimpMusic
-
-Same upstream base as `+020`; nothing new from upstream.
-
-## 2.7.0+2026-12-08.04-11.g15b28272+020 — 2026-12-08
-
-### 白い熊 音楽乙
-
-**Upstream sync.** The pin moves from `95461b15` (2026-12-07) to `15b28272` (2026-12-08): 3
-upstream commits in the app and 4 in `core`. Upstream made no release in between — it is still
-2.7.0 / 64 — so versionCode simply continues, `640020`. Nothing of ours was dropped; two stops in
-the rebase (`MainActivity.kt`, `strings.xml`, then the `core` pointer), all resolved in place.
-
-- **The new Analytics blocks take the theme**: their fixed whites go through the role-backed
-  `SkWhite` (`apply_imports.py`).
-- **All 27 new strings are translated into Japanese.**
+  banner and the lyrics promo line go with those removed surfaces.
 - **The "unofficial build" lock and the start-up update check stay out** of the reworked
   `MainActivity.onCreate`.
-- **Upstream's tip did not compile**: `SectionHeader` in `AnalyticsScreen.kt` gained a `trailing`
-  parameter after `onMore`, so three trailing-lambda calls bound to the wrong one. The two
-  parameters are swapped.
+- **The new Analytics blocks take the theme**: their fixed whites go through the role-backed
+  `SkWhite` (`apply_imports.py`).
+- **Every new upstream string is translated into Japanese** (29).
+- **The versionCode is a plain number**, `FORK_VERSION_CODE` in `gradle.properties`, one higher
+  with every build (`640024` for this build), and the build counter restarts at `+000` on every
+  new upstream pin. The phone sees no downgrade.
+- **A build never overwrites an older APK**: `buildFork` fails if the file already exists.
+- **Sync, commit and release are the global skills** “up”, “c” and “p”; the repository's local
+  skills (ours and upstream's 23) are gone.
+- **This changelog is `CHANGELOG-shiroikuma.md`**, one section per release with our changes and
+  the upstream notes it newly contains.
 
-### Upstream SimpMusic `95461b15..15b28272`
+### Upstream SimpMusic `95461b15..71bf2339`
 
 - **ListenBrainz scrobbling, in every build.** Settings gains a ListenBrainz group: paste your own
   user token, it is checked, and plays are then sent to your profile. It needs no app secret, so —
@@ -104,11 +61,17 @@ the rebase (`MainActivity.kt`, `strings.xml`, then the `core` pointer), all reso
   While on, the AiSList blocklist is fetched at most once a day and matching channels are dropped
   from radio queues. Playlists and albums are not affected.
 - **Listening calendar and milestones on Analytics** — a year grid of plays (tap a day for its
-  count), and the steps passed in minutes, songs and artists.
+  count), and the steps passed in minutes, songs and artists. The grid fills the width, and its
+  month labels show.
 - **One `SharedViewModel` per process.** A rotation, theme or language change no longer leaves a
   second instance running, which had asked for lyrics, canvas and the translation twice per track.
 - **Lyrics, canvas and the AI translation are asked once per track**, and a crossfade reports the
   incoming track's length (in `core`).
+- **Usage statistics for Full builds**: Full builds count screens, feature use, promo actions and
+  the settings through Sentry, behind a “Share usage statistics” switch. FOSS builds, this one
+  included, install no reporter and show no switch.
+- **Player error reports carry more detail** (Full builds): the stack trace, the HTTP status YouTube
+  answered with, and which extractor tier served the stream.
 
 ## 2.7.0+2026-12-07.03-11.g95461b15+019 — 2026-12-08
 
