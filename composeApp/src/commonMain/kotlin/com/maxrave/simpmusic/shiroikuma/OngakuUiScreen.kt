@@ -315,6 +315,10 @@ fun OngakuUiScreen(
                                     SwitchRow(SimpIcons.Tune, SkIconRole.VIEW, sk("House mini player", "専用のミニプレイヤー").s, sk("Off: the pill follows the artwork palette and picks its text by luminance.", "オフ: アートワークの色に従い、文字色は明るさで決まります。").s, ui.housePill) { on ->
                                         state.edit { it.copy(housePill = on) }
                                     }
+                                    GroupLabel(sk("Loading", "読み込み").s)
+                                    SwitchRow(SimpIcons.Tune, SkIconRole.VIEW, sk("Reload Home by itself", "ホームを自動で再読み込み").s, sk("When Home could not load, it tries again after 2, 5, 10 and then every 30 seconds while the app is in front, and afresh each time you return to it. Off: it waits for Retry or pull to refresh, as upstream does.", "ホームを読み込めなかった時、アプリが前面にある間は 2 秒・5 秒・10 秒後、その後は 30 秒ごとに読み込み直し、アプリに戻るたびに最初からやり直します。オフ: 本家と同じく、「再試行」か引っ張って更新するまで待ちます。").s, ui.homeAutoReload) { on ->
+                                        state.edit { it.copy(homeAutoReload = on) }
+                                    }
                                     GroupLabel(sk("Edges", "縁").s)
                                     SwitchRow(SimpIcons.Tune, SkIconRole.VIEW, sk("Band side rules", "帯の左右の線").s, sk("The left and right lines down the content strip and the player sheet.", "内容の帯とプレイヤーの左右に引く線です。").s, ui.sideRules) { on ->
                                         state.edit { it.copy(sideRules = on) }
