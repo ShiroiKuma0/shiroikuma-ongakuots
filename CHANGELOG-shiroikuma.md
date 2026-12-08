@@ -1,23 +1,38 @@
-# Changelog
+# Changelog — 白い熊 音楽乙
 
-This file carries **both histories**: 白い熊 音楽乙's releases first, then upstream SimpMusic's own
-release notes below. Upstream keeps no `CHANGELOG.md` of its own — its notes live one file per
-versionCode in `fastlane/metadata/android/en-US/changelogs/` plus the GitHub release bodies, and
-every sync folds the new ones in (see `.claude/skills/upstream-new-version`, Step 7). Our entries
-are never mixed into theirs.
+白い熊 音楽乙's own history, newest first. Every release has a section `## <version> — <date>`
+with our changes under `### 白い熊 音楽乙` and the upstream SimpMusic notes it newly contains under
+`### Upstream SimpMusic <range>`. Upstream keeps no `CHANGELOG.md` of its own; its notes come from
+`changelogs/<version>/`, `fastlane/metadata/android/en-US/changelogs/`, its GitHub release bodies,
+and between releases from the commit bodies on `upstream/dev` and in the `core` fork. Upstream's
+full release history: <https://github.com/maxrave-dev/SimpMusic/releases>.
 
-Fork versions read `<upstream>+<base date>.<HH-MM UTC>.g<sha8>+<build>`: the middle group pins the
-upstream commit the build sits on, and moves only on a sync. The installed `versionCode` is
-`<upstream code> * 10000 + <build>`, independent of the pin.
+Fork versions read `<upstream>+<base date>.<HH-MM UTC>.g<sha8>+<NNN>`: the middle group pins the
+upstream commit the build sits on, and `NNN` restarts at `+000` on every new pin. The installed
+`versionCode` is a plain number, one higher with every build; builds up to `+020` used
+`<upstream code> * 10000 + <build>` instead.
 
-## 白い熊 音楽乙 2.7.0+2026-12-08.04-11.g15b28272+020 — 2026-12-08
+## Unreleased
+
+## 2.7.0+2026-12-08.04-11.g15b28272+020 — 2026-12-08
+
+### 白い熊 音楽乙
 
 **Upstream sync.** The pin moves from `95461b15` (2026-12-07) to `15b28272` (2026-12-08): 3
 upstream commits in the app and 4 in `core`. Upstream made no release in between — it is still
 2.7.0 / 64 — so versionCode simply continues, `640020`. Nothing of ours was dropped; two stops in
 the rebase (`MainActivity.kt`, `strings.xml`, then the `core` pointer), all resolved in place.
 
-### What arrived from upstream
+- **The new Analytics blocks take the theme**: their fixed whites go through the role-backed
+  `SkWhite` (`apply_imports.py`).
+- **All 27 new strings are translated into Japanese.**
+- **The "unofficial build" lock and the start-up update check stay out** of the reworked
+  `MainActivity.onCreate`.
+- **Upstream's tip did not compile**: `SectionHeader` in `AnalyticsScreen.kt` gained a `trailing`
+  parameter after `onMore`, so three trailing-lambda calls bound to the wrong one. The two
+  parameters are swapped.
+
+### Upstream SimpMusic `95461b15..15b28272`
 
 - **ListenBrainz scrobbling, in every build.** Settings gains a ListenBrainz group: paste your own
   user token, it is checked, and plays are then sent to your profile. It needs no app secret, so —
@@ -36,25 +51,26 @@ the rebase (`MainActivity.kt`, `strings.xml`, then the `core` pointer), all reso
 - **Lyrics, canvas and the AI translation are asked once per track**, and a crossfade reports the
   incoming track's length (in `core`).
 
-### What the fork did with it
+## 2.7.0+2026-12-07.03-11.g95461b15+019 — 2026-12-08
 
-- **The new Analytics blocks take the theme**: their fixed whites go through the role-backed
-  `SkWhite` (`apply_imports.py`).
-- **All 27 new strings are translated into Japanese.**
-- **The "unofficial build" lock and the start-up update check stay out** of the reworked
-  `MainActivity.onCreate`.
-- **Upstream's tip did not compile**: `SectionHeader` in `AnalyticsScreen.kt` gained a `trailing`
-  parameter after `onMore`, so three trailing-lambda calls bound to the wrong one. The two
-  parameters are swapped.
-
-## 白い熊 音楽乙 2.7.0+2026-12-07.03-11.g95461b15+019 — 2026-12-08
+### 白い熊 音楽乙
 
 **Upstream sync.** The pin moves from `1f6cae32` (2026-11-27) to `95461b15` (2026-12-07): 17
 upstream commits in the app and 5 in `core`. Upstream made no release in between — it is still
 2.7.0 / 64 — so versionCode simply continues, `640019`. Nothing of ours was dropped; three stops in
 the rebase, all resolved in place.
 
-### What arrived from upstream
+- **Our font still wins.** A font chosen on the 白い熊 音楽乙 UI page overrides both Poppins and
+  upstream's new switch; with no font chosen there, the switch decides.
+- **The new + glyph takes the player's colour** (`skOnPlayer()`) in the Classic and Apple Music
+  styles instead of upstream's fixed white.
+- **Our UI page goes through upstream's new `screen<T>` wrapper** like every other destination, so
+  it too stays opaque during predictive back.
+- **De-branding**: the three new Listen Together texts that named SimpMusic name 白い熊 音楽乙.
+- **Japanese**: all 16 new strings are translated; the key sets match again.
+- The room QR code stays black on white on purpose — it has to scan.
+
+### Upstream SimpMusic `1f6cae32..95461b15`
 
 - **Listen Together: QR codes and a room link.** The host can show the room as a QR code, Android
   scans one with the camera, and a `simpmusic://listen-together` link fills in the form (it never
@@ -72,19 +88,9 @@ the rebase, all resolved in place.
 - Desktop only, and not part of our build: Windows F11 full screen, a blank language tag after a
   backup restore, the MSIX minimum, a ProGuard rule for the Japanese dictionary.
 
-### What the fork did with it
+## 2.7.0+2026-11-27.03-19.g1f6cae32+018 — 2026-11-29
 
-- **Our font still wins.** A font chosen on the 白い熊 音楽乙 UI page overrides both Poppins and
-  upstream's new switch; with no font chosen there, the switch decides.
-- **The new + glyph takes the player's colour** (`skOnPlayer()`) in the Classic and Apple Music
-  styles instead of upstream's fixed white.
-- **Our UI page goes through upstream's new `screen<T>` wrapper** like every other destination, so
-  it too stays opaque during predictive back.
-- **De-branding**: the three new Listen Together texts that named SimpMusic name 白い熊 音楽乙.
-- **Japanese**: all 16 new strings are translated; the key sets match again.
-- The room QR code stays black on white on purpose — it has to scan.
-
-## 白い熊 音楽乙 2.7.0+2026-11-27.03-19.g1f6cae32+018 — 2026-11-29
+### 白い熊 音楽乙
 
 **The black-yellow family look, applied in full.** The upstream pin is unchanged (`1f6cae32`,
 upstream 2.7.0 / 64); this release is entirely our own. versionCode `640018`. Until now the fork
@@ -93,7 +99,7 @@ its chip index, pills for every button, the outlined switch, pill rows in sheets
 on every settings row, and a colour role for every item. Compared in the code only — not yet checked
 on the device.
 
-### The UI page — rebuilt
+#### The UI page — rebuilt
 
 - **A folding accordion with a draggable chip index.** Twenty-one sections, every one with a chip
   and folded by default. A tap on a chip unfolds its section and scrolls to it; a long-press lifts
@@ -116,7 +122,7 @@ on the device.
 - **Maintenance**: Reset section order, Reset all colours, Reset everything on this page — the two
   that wipe behind a confirmation with a red pill.
 
-### Every item its own colour
+#### Every item its own colour
 
 - **56 item roles** beside the 24 foundation colours: a button's frame, label and ground, a
   dialog's ground, frame, title and text, both states of a switch, check boxes, radio buttons and
@@ -129,7 +135,7 @@ on the device.
   Compose's own `Color.White`, `Color.Black`, the greys, red and green in upstream's screens to
   role-backed names that are exactly the literal while the fork's theme is off.
 
-### Buttons, dialogs, switches, menus, lists
+#### Buttons, dialogs, switches, menus, lists
 
 - **Every button is an outlined pill.** A button upstream drew filled is the main one — 3 dp and
   bold; a text button is a regular pill, and the main one in a dialog's confirming slot; an action
@@ -149,20 +155,20 @@ All of this reaches upstream's screens without their call sites changing: the wi
 drop-ins that carry Material's names and parameters, taken by one import line per file, which the
 script writes again after every sync.
 
-### Two more switches under Fork behaviour
+#### Two more switches under Fork behaviour
 
 - **Flat surfaces instead of liquid glass** — on by default. Upstream's blurred glass on sheets,
   chips and round buttons is a fill; the family look frames a surface instead.
 - **Players in the theme's colours** — on by default. The M3 Expressive and SoundCloud players
   read the roles instead of a scheme seeded from each cover.
 
-### Japanese
+#### Japanese
 
 - The fork's own text — the whole UI page, the Export / Import panel, both pickers, every role and
   section — was English literals. All of it is now written as English–Japanese pairs in the code,
   so a string cannot exist without its Japanese.
 
-### Not done, and named
+#### Not done, and named
 
 - Upstream's own colour constants written as hex (`Color(0x…)`, about a hundred in thirty files —
   chart series, brand colours, theme tables) are not roles.
@@ -173,7 +179,13 @@ script writes again after every sync.
 - Platform-drawn and therefore left in XML: the launcher icon, the window before code runs, the
   home-screen widgets, vector icon mask fills. Android Auto is drawn by the car host.
 
-## 白い熊 音楽乙 2.7.0+2026-11-27.03-19.g1f6cae32+017 — 2026-11-29
+### Upstream SimpMusic
+
+Same upstream base as the build before; nothing new from upstream.
+
+## 2.7.0+2026-11-27.03-19.g1f6cae32+017 — 2026-11-29
+
+### 白い熊 音楽乙
 
 **Upstream sync, and the largest one so far.** The pin moves from `e600d8d3` (2026-08-31) to
 `1f6cae32` (2026-11-27) — 200 commits on `upstream/dev` and 108 in the `core` fork, seven upstream
@@ -184,7 +196,7 @@ Kotlin 2.4.21, Compose Multiplatform 1.13.0-rc01, `compileSdk` 37 minor level 2.
 Everything upstream shipped in those releases is in — see the upstream section below. What follows
 is only what the fork did about it.
 
-### Removed — three things upstream added that a fork cannot carry
+#### Removed — three things upstream added that a fork cannot carry
 
 - **The "unofficial build" lock.** Since 2.2.0 upstream compares the package name against
   `com.maxrave.simpmusic` and the signing certificate against keys it fetches from F-Droid's
@@ -201,7 +213,7 @@ is only what the fork did about it.
   also have changed the launcher component of an installed copy), the aliases are gone, and the
   Settings row hides itself exactly as it does on Desktop.
 
-### Re-taken — the customization layer on upstream's new structure
+#### Re-taken — the customization layer on upstream's new structure
 
 - **The long-press entry point moved with the cog.** Upstream replaced the Home app bar with an
   avatar row and put Settings inside the Create pill; `CreateActions` gained `onSettingsLongClick`,
@@ -224,21 +236,139 @@ is only what the fork did about it.
   colour — four gradient-mask stops, one `remember`ed pill tint, two light-theme-only header tints
   and one veil over animated artwork in a non-composable function.
 
-### Translations
+#### Translations
 
 - **Japanese is complete again: 149 strings and 2 plurals added** for everything upstream
   introduced since 2.0.0 that its own Japanese file lacks.
 - The name sweep ran over the three locales upstream added (Swedish, Croatian, Hebrew) and over
   every new string that names the app, in all locales.
 
-## 白い熊 音楽乙 2.0.0+2026-08-31.19-55.ge600d8d3+016 — 2026-09-04
+### Upstream SimpMusic 2.1.0 – 2.7.0 (`e600d8d3..1f6cae32`)
+
+#### SimpMusic v2.7.0 — versionCode 64 (upstream, 2026-11-27)
+
+New:
+- Radio builder and Replay Mix
+- Delete lyrics, an animated lyrics background
+- Search in Settings, more AI providers with a model picker
+- AMOLED theme, a switch to stop scrolling text
+- Android: choose the app icon. Desktop: full screen
+
+Improved:
+- AutoMix keeps the first half of the last drop
+- Liquid glass sheets, Android Auto: Play all in playlists
+
+Fixed:
+- Android Auto: a crash, the wrong song from search, no sound
+- Desktop Discord login, Mix for you stuck loading, shuffle
+
+#### SimpMusic v2.6.0 — versionCode 63 (upstream, 2026-11-14)
+
+New:
+- Library sync between your phone and your computer
+- SoundCloud Now Playing style, 8D audio
+- Word-by-word lyrics from LRCLIB, music app colours
+- Desktop: import sign-ins from a browser
+
+Improved:
+- AutoMix follows each song's structure, Remove download in the song menu
+- Discord login on Discord's own page (Full), Desktop scrollbars
+
+Fixed:
+- Playback stopping after a network drop, FOSS player stopping after 10 minutes
+- macOS window across displays, keyboard after a search suggestion
+
+#### SimpMusic v2.5.0 — versionCode 62 (upstream, 2026-11-01)
+
+New:
+- Song recognition (Android)
+- Add lyrics to songs that have none
+
+Improved:
+- Desktop uses far less CPU and GPU, Liquid glass switch on Desktop
+- Repeat One, mouse dragging on Desktop, Linux and macOS icons
+
+Fixed:
+- Previous on the first song, log-in page crash, offline lyrics with LRCLIB
+
+#### SimpMusic v2.4.0 — versionCode 61 (upstream, 2026-10-25)
+
+New:
+- Your library sidebar on Desktop, Smart downloads
+- YouTube comments and Dislike
+- New Home header with a Create button, Cached songs
+- Search in Add to playlist, new app icon
+
+Improved:
+- Home glass chips and backdrop, dark theme without pure black
+- Radio names, LIVE badges, Apple Music player artwork, even icon sizes
+
+Fixed:
+- FOSS launch crash, sign-in crashes and freezes, failed downloads shown as done
+- Add to queue on an empty queue, Android Auto shuffle icon, Hebrew/RTL, banners
+
+#### SimpMusic v2.3.0 — versionCode 60 (upstream, 2026-10-10)
+
+New:
+- Redesigned Apple Music player and Apple Music-style lyrics
+- Redesigned Home and Library cards
+- Listening receipt, AI taste card, audio output picker
+- Live broadcasts, animated artist artwork, App log
+
+Improved:
+- Classic and M3E animated artwork, Settings cards, queue song menu
+- Lyrics offset in lyrics view, Windows title bar, offline artwork
+
+Fixed:
+- Windows settings crash, desktop file picker crash, Android 11 crash
+- Fedora sound, seek bar while paused, search history, RTL lyrics
+
+#### SimpMusic v2.2.0 — versionCode 59 (upstream, 2026-09-26)
+
+New:
+- QR sign-in transfer from Android to desktop
+- Landscape fullscreen lyrics, timing offset, interlude dots, word lighting
+- Home Browse/More, liked songs by artist, preferred audio language
+- Android system EQ, artist Canvas/share controls
+- Swedish and Croatian
+
+Improved:
+- Mini player, artist pages, library grids, desktop scrolling, radio queue, search re-tap
+
+Fixed:
+- Brand accounts, proxy switching, playlist reorder/download state, system theme, analytics, Linux
+  windows, Intel Mac SQLite
+
+#### SimpMusic v2.1.0 — versionCode 58 (upstream, 2026-09-07)
+
+New:
+- Animated album art from Apple Music
+- Delay and Reverb audio effects
+- Change the cover of a synced YouTube playlist
+
+Improved:
+- More reliable streaming
+- Listen Together connects more reliably
+- Desktop notifications
+
+Fixed:
+- Unsynced lyrics blurring the whole sheet
+- SponsorBlock forgetting unticked categories
+- SponsorBlock looping on very short segments
+- Long setting descriptions cut off
+- Artwork jumping as the queue grows
+- Pitch control on Linux desktop
+
+## 2.0.0+2026-08-31.19-55.ge600d8d3+016 — 2026-09-04
+
+### 白い熊 音楽乙
 
 **Backup automation, contract v2.** The upstream pin is unchanged (`e600d8d3`, upstream 2.0.0 / 57);
 this release is entirely our own. Two things changed and one is new: the automation answers by
 default, the token became optional, and a **data door** was added so 白い熊 応用管理 can back this app
 up *with its data* and put it back on a wiped phone. versionCode `570016`.
 
-### The gate — a switch that is on, and a token that is off
+#### The gate — a switch that is on, and a token that is off
 
 - **`automation_enabled` now defaults to true and `automation_require_token` is new, defaulting to
   false.** v1 shipped closed: a caller also had to present a 48-character secret pasted from this
@@ -255,7 +385,7 @@ up *with its data* and put it back on a wiped phone. versionCode `570016`.
   token row is shown only while it is on**: a 48-character secret sitting under an off switch invites
   it to be pasted somewhere it will do nothing.
 
-### The data door — a provider, a verified caller, and a file descriptor
+#### The data door — a provider, a verified caller, and a file descriptor
 
 - **A `ContentProvider` at `shiroikuma.ongakuots.automation`**, exported with no permission, offering
   `describe` / `export` / `import` / `cancel`. A provider rather than another broadcast action for two
@@ -274,7 +404,7 @@ up *with its data* and put it back on a wiped phone. versionCode `570016`.
 - Capability discovery is three manifest `<meta-data>` entries rather than a query intent, because a
   frozen app cannot be asked anything and this one is frozen often.
 
-### What this app had to do differently
+#### What this app had to do differently
 
 - **A truncated archive is refused instead of half-restored.** The import spools to `cacheDir` and
   requires the ZIP end-of-central-directory signature `50 4b 05 06` before unpacking a single entry.
@@ -303,14 +433,20 @@ up *with its data* and put it back on a wiped phone. versionCode `570016`.
   `ForegroundServiceDidNotStartInTimeException` against the app being backed up. A refused background
   start closes the caller's descriptor instead of holding their file open for the life of the process.
 
-### Fixed on the way through
+#### Fixed on the way through
 
 - **The manifest's `<queries>` named only the upstream package.** Package visibility filters
   `getPackageInfo`, so neither automation caller could be identified at all — both would have been
   refused as `ERROR:caller signature unreadable`, and any reply to them would have failed silently on
   Android 11+. Both callers are now named.
 
-## 白い熊 音楽乙 2.0.0+2026-08-31.19-55.ge600d8d3+014 — 2026-09-01
+### Upstream SimpMusic
+
+Same upstream base as the build before; nothing new from upstream.
+
+## 2.0.0+2026-08-31.19-55.ge600d8d3+014 — 2026-09-01
+
+### 白い熊 音楽乙
 
 **Upstream sync.** The pin moves from `e290d734` to `e600d8d3` — one commit on `upstream/dev` and
 one in the `core` fork, both halves of the same feature. Upstream's `version-name` and
@@ -320,7 +456,7 @@ The rebase touched nothing of ours: the only conflict was the `core` submodule p
 `ModalBottomSheet.kt` merged clean despite carrying fourteen of our theming edits. The
 unthemed-literal census held at **5** and all four load-bearing invariants still hold.
 
-### What we picked up
+#### What we picked up
 
 - **Playlist covers are cropped before use, and now survive the sync to YouTube.** A cover slot is
   square, so an uncropped 16:9 photo was being squashed to fit; a new cropper dialog sits in front
@@ -331,7 +467,7 @@ unthemed-literal census held at **5** and all four load-bearing invariants still
   timestamp would leave a new file behind every time the same picture was re-picked. The `core` half
   uploads the cover to the synced YouTube playlist.
 
-### Fork work in this build
+#### Fork work in this build
 
 - **The new cropper dialog is in the house colours.** It shipped with a black stage, a
   `Color.Black @ 60%` scrim and a white crop frame — none of which any colour scheme reaches, and it
@@ -342,7 +478,17 @@ unthemed-literal census held at **5** and all four load-bearing invariants still
   cropper shows a stage taller than the square it cuts; a house colour over it would stop reading as
   "this part is being thrown away".
 
-## 白い熊 音楽乙 2.0.0+2026-08-31.19-05.ge290d734+013 — 2026-08-31
+### Upstream SimpMusic `dev` `e290d734..e600d8d3`
+
+#### SimpMusic `dev` after v2.0.0 — versionCode still 57 (upstream, 2026-09-01)
+
+- `feat(playlist)` — crop a picked cover before it is used, and upload it to the synced YouTube
+  playlist (client half plus a `core` half: `ImageUploadResponse`, `EditPlaylistBody`, and the
+  `Ytmusic`/`YouTube` calls that carry it)
+
+## 2.0.0+2026-08-31.19-05.ge290d734+013 — 2026-08-31
+
+### 白い熊 音楽乙
 
 **Upstream sync.** The pin moves from `62472bfa` (2026-08-28) to `e290d734` (2026-08-31) — 7 commits
 on `upstream/dev` and 4 in the `core` fork. Upstream's own `version-name` and `version-code` did
@@ -354,7 +500,7 @@ The rebase cost the fork nothing. One conflict — upstream inserted two new str
 unthemed-literal census held at **5**, unchanged, so upstream added no new grey this time and all
 four load-bearing theming invariants still hold.
 
-### What we picked up
+#### What we picked up
 
 - **Animated album artwork as a second canvas source** — opt-in, off by default, and notably
   **account-free**: it plays Apple Music's animated album cover in the slot a Spotify Canvas fills,
@@ -376,18 +522,36 @@ four load-bearing theming invariants still hold.
   and the artwork pager no longer parks between two pages when the radio appends to the queue (its
   effect was keyed on the queue size, and a changing key cancels the scroll in flight).
 
-### Fork work in this build
+#### Fork work in this build
 
 The colour pass that followed the 2.0.0 restructure is committed here rather than left in the
 working tree — see its own commit for the detail. In short: the word-by-word lyric renderer, the
 Apple Music lyric palette, the three players' backdrops, Analytics, the three new widgets and the
 like burst all reach the fork's slots now, and the census went 107 → 5.
 
-## 白い熊 音楽乙 2.0.0+2026-08-28.15-40.g62472bfa+012 — 2026-08-29
+### Upstream SimpMusic `dev` `62472bfa..e290d734`
+
+#### SimpMusic `dev` after v2.0.0 — versionCode still 57 (upstream, 2026-08-31)
+
+No release and no version bump; upstream keeps no changelog file for bleeding-branch work, so this
+is taken from the commits themselves:
+
+- `feat(canvas)` — animated album artwork alongside Spotify Canvas, with Apple Music as the source
+  and no account required; falls back to Canvas, then to the still cover
+- `fix(extractor)` — try the `api.pipepipe.dev` tier before falling back to BravePipe, as three
+  separate extractions rather than one
+- `fix(settings)` — reset login-gated flags at logout instead of on display; save unticked
+  SponsorBlock categories; stop cutting off long setting descriptions
+- `fix(lyrics)` — stop blurring the whole sheet when lyrics are not time-synced
+- `fix(player)` — stop the queue growing from cancelling the artwork pager animation
+
+## 2.0.0+2026-08-28.15-40.g62472bfa+012 — 2026-08-29
+
+### 白い熊 音楽乙
 
 Same upstream base as `+011`; this is the colour work that build left undone. versionCode `570012`.
 
-### Lyrics
+#### Lyrics
 
 - **The word-by-word renderer was entirely unthemed.** Upstream replaced our two-layer wipe with
   AMLL's per-character emphasis, and neither end of it reached a slot: the resting text took the raw
@@ -409,7 +573,7 @@ Same upstream base as `+011`; this is the colour work that build left undone. ve
   colour, and the Gray-on-DarkGray buffering bar and white seek slider go through `skProgress()` /
   `skProgressTrack()` — grey on grey all but vanished once the sheet was flat black.
 
-### Player
+#### Player
 
 - The three players' **backdrops and scrim termini** were hard black, so a `PLAYER_BG` set to
   anything else would have shown black bands at the edges. They read `skPlayerBackdrop()` now. The
@@ -418,7 +582,7 @@ Same upstream base as `+011`; this is the colour work that build left undone. ve
 - The artist card's `#212121`, the buffering spinner's `LightGray` and the seek track's grey now
   route through `skSurface()` / `skProgress()` / `skProgressTrack()`.
 
-### Everything else new upstream
+#### Everything else new upstream
 
 - **Wrapped, the equalizer, Listen Together and the selection sheet turned out to need nothing** —
   they are written against `MaterialTheme.colorScheme`, so `applyTo()` already reaches them. Only
@@ -434,13 +598,19 @@ Same upstream base as `+011`; this is the colour work that build left undone. ve
 - **The like burst** drew gold/pink/white confetti — the one moment the app went pink. With the
   theme on it is struck from `FAVOURITE`, `ACCENT`, `TEXT` and `LYRIC_ACTIVE` instead.
 
-### Census
+#### Census
 
 `Color.White` across the player and immersive screens: **5**, unchanged from `+011` and all
 deliberate — three crossfade-shimmer gleams and two `lerp` computations. All four load-bearing
 theming invariants verified.
 
-## 白い熊 音楽乙 2.0.0+2026-08-28.15-40.g62472bfa+011 — 2026-08-29
+### Upstream SimpMusic
+
+Same upstream base as the build before; nothing new from upstream.
+
+## 2.0.0+2026-08-28.15-40.g62472bfa+011 — 2026-08-29
+
+### 白い熊 音楽乙
 
 **Upstream sync.** The pin moves from `9155f673` (2026-08-15) to `62472bfa` (2026-08-28) — 86
 commits on `upstream/dev` and 27 in the `core` fork's upstream, carrying SimpMusic all the way from
@@ -448,7 +618,7 @@ commits on `upstream/dev` and 27 in the `core` fork's upstream, carrying SimpMus
 largest upstream move since the fork began, and most of the work below is re-taking ground the
 restructure would otherwise have cost us silently.
 
-### The player was rebuilt underneath us
+#### The player was rebuilt underneath us
 
 Upstream split Now Playing into **three selectable styles**. `NowPlayingScreen.kt` went from 2629
 lines to 747: the classic body moved wholesale into `content/NowPlayingContentSpotify.kt`, joined by
@@ -460,7 +630,7 @@ that was gutted, not to the code that moved. So the shell keeps what still belon
 `PLAYER_BG` backdrop and the `PROGRESS` seek colour, both of which survived the merge), and the
 colour work was re-derived onto the new structure.
 
-### The re-theming pass
+#### The re-theming pass
 
 The unthemed-literal census across the player and the immersive screens went **0 → 107** on the
 rebase (upstream's own base carries 178). It is back to **5**, all deliberate:
@@ -478,7 +648,7 @@ rebase (upstream's own base carries 178). It is back to **5**, all deliberate:
   routing them through the text slot would erase the gleam against a yellow label) and two
   `lerp(…, white, …)` colour computations.
 
-### Two regressions the rebase would not have flagged
+#### Two regressions the rebase would not have flagged
 
 - **The blog-promo dialog came back** as an unresolved import in `HomeScreen.kt` — our removal of the
   call site merged cleanly while upstream's import merged back in. Exactly the silent-loss shape the
@@ -489,7 +659,7 @@ rebase (upstream's own base carries 178). It is back to **5**, all deliberate:
   Analytics screen now resolves the fork's flat background in composable scope and uses it inside the
   effect.
 
-### Reconciled by hand, not by git
+#### Reconciled by hand, not by git
 
 - **Settings item 0.** Upstream's new ambient glow tracks item 0's offset and folded a 64 dp spacer
   into `user_interface` to make it tall enough. Our 白い熊 音楽乙 UI row *is* item 0, so it carries
@@ -509,26 +679,54 @@ rebase (upstream's own base carries 178). It is back to **5**, all deliberate:
   rewritten word-by-word renderer (AMLL emphasis, glow, per-character flare) replaces our two-layer
   wipe. Our lyric colours are not yet inside that renderer.
 
-### Not yet themed
+#### Not yet themed
 
 Everything upstream added new: **Wrapped**, the **equalizer**, the three **widgets**, the rewritten
 **Analytics** charts, **Listen Together**, the selection bars, and the two new player styles beyond
 their content colours. None has a **Fork behaviour** flag yet either.
 
-## 白い熊 音楽乙 1.7.0+2026-08-15.17-42.g9155f673+010 — 2026-08-17
+### Upstream SimpMusic 1.7.0 – 2.0.0 (`9155f673..62472bfa`)
+
+#### SimpMusic v2.0.0 — versionCode 57 (upstream, 2026-08-28)
+
+From `fastlane/metadata/android/en-US/changelogs/57.txt`:
+
+- Three Now Playing styles, including Apple Music
+- Ten-band equalizer with AutoEq headphone profiles
+- Wrapped: your year in music and monthly recaps
+- Lyrics romanization, word glow and share as image
+- Redesigned Analytics with charts and history
+- New turntable, playlist and insight widgets
+- Multi-select songs and search in your playlists
+- More reliable streaming with a local decoder
+- Listen Together: play music in sync with friends
+- Desktop: floating capsule player and glass UI
+
+Beyond the release note, this sync also carried: the Linux libmpv slice no longer bundling glib
+(PR #2359, closing the `java.awt.Desktop` breakage), high audio quality split into Opus and AAC,
+artist follows mirrored to the signed-in YouTube account, an audio-only option for radio queues,
+liquid glass reworked behind a `LocalLiquidGlassEnabled` gate with the classic bottom bar rebuilt in
+the glass capsule form, a softer app-wide ripple, the light page background moved to `#FAFAFA`, and
+two new `core` service modules — `:autoEqService` (AutoEq profiles from GitHub raw) and
+`:listenTogether` (Metrolist-compatible rooms, server supplied by the user). The Japanese
+romanization dictionary is fetched on demand rather than shipped, keeping ~13 MB out of the APK.
+
+## 1.7.0+2026-08-15.17-42.g9155f673+010 — 2026-08-17
+
+### 白い熊 音楽乙
 
 Still on upstream **1.7.0** at `upstream/dev` `9155f673` — upstream has not moved, so the pin is
 unchanged and only the build counter did. versionCode `560010`. Everything here is the delta
 since `+008`; build `+009` was not published.
 
-### The last white surface
+#### The last white surface
 
 - **The fullscreen video player** was the one immersive screen the theming sweep never reached: 17
   `Color.White` sites — the transport tints, both sliders' thumb and track, the title and the
   overlay icons — plus `Color.DarkGray` on the unavailable previous/next, which is the same class of
   literal. It rendered white-on-artwork while the rest of the app was already black-yellow.
 
-### Traced action buttons
+#### Traced action buttons
 
 - The album and playlist **Play pill** and the round **shuffle / download** actions were filled
   solid, so tinting the fill with the accent gave a solid yellow lozenge rather than the house look.
@@ -538,7 +736,7 @@ since `+008`; build `+009` was not published.
   artist's name-logo *image*, so they came out in whatever colour that artwork happened to be. With
   the theme on it resolves to the border colour, and the filled "following" state stops filling.
 
-### Fork behaviour, settable
+#### Fork behaviour, settable
 
 A new **Fork behaviour** section on the UI page, above Colours, in three groups:
 
@@ -555,7 +753,7 @@ blog-promo dialog and blog-RSS worker are removals rather than preferences — t
 ever offer upstream's APK, which cannot install over ours — and Cast and Last.fm are gated by
 `isFullBuild` at **build** time, so they cannot be runtime switches.
 
-### Documentation
+#### Documentation
 
 - The **`core` submodule being our fork** is now recorded in `CLAUDE.md` and both skills, with the
   sync step, the push order (core before the parent, since the parent records a sha in it) and the
@@ -571,12 +769,18 @@ ever offer upstream's APK, which cannot install over ours — and Cast and Last.
   excludes, so a future one opts out by saying what it is instead of the grep growing a list of
   special cases.
 
-## 白い熊 音楽乙 1.7.0+2026-08-15.17-42.g9155f673+008 — 2026-08-17
+### Upstream SimpMusic
+
+Same upstream base as the build before; nothing new from upstream.
+
+## 1.7.0+2026-08-15.17-42.g9155f673+008 — 2026-08-17
+
+### 白い熊 音楽乙
 
 The first published build, on upstream **1.7.0** at `upstream/dev` `9155f673` (2026-08-15 17:42 UTC).
 versionCode `560008`, `arm64-v8a`. Everything the fork adds, in full — later entries are deltas.
 
-### Identity & packaging
+#### Identity & packaging
 
 - **`shiroikuma.ongakuots`**, label **白い熊 音楽乙**, installable beside the official SimpMusic. The
   Kotlin namespace stays `com.maxrave.simpmusic` — build-time only, and renaming it would break
@@ -603,7 +807,7 @@ versionCode `560008`, `arm64-v8a`. Everything the fork adds, in full — later e
 - The **`core` submodule is forked too** (`ShiroiKuma0/shiroikuma-ongakuots-core`), because the
   Android Auto code lives there.
 
-### 白い熊 音楽乙 UI — the fork's configuration hub
+#### 白い熊 音楽乙 UI — the fork's configuration hub
 
 - A settings page in the kxkb grammar: bold headings underlined to their own text width, a thin
   full-width hairline opening each section, a 24 dp-per-level indent ladder, and row padding that is
@@ -623,14 +827,14 @@ versionCode `560008`, `arm64-v8a`. Everything the fork adds, in full — later e
   persist after, so nothing waits on a DataStore round-trip.
 - **Reset** returns every colour, font, size and shape to stock black-yellow in one row.
 
-### External fonts
+#### External fonts
 
 - Import any font file through the picker; it is copied into the app's own store rather than
   referenced in place, because a SAF grant on someone else's file does not survive a reboot.
 - Every option in the picker is **drawn in its own glyphs**.
 - Imported fonts are carried by the backup, and can be removed from the picker.
 
-### The black-yellow theme, app-wide
+#### The black-yellow theme, app-wide
 
 The house look is the **default**, not an option layered over one; the master switch falls back to
 stock Material with every edit kept.
@@ -668,7 +872,7 @@ stock Material with every edit kept.
 - The mini-player pill is black with a yellow border instead of following the artwork palette; the
   seek bar takes the Played and Remaining slots; the in-app note badge is yellow.
 
-### Export / Import
+#### Export / Import
 
 - A **category ZIP** — `manifest.json` plus one entry or entry tree per category: the UI theme,
   imported fonts, all app settings, the library and listening history, and downloaded audio (off by
@@ -686,7 +890,7 @@ stock Material with every edit kept.
 - The engine is headless — it takes an `OutputStream` and a progress callback — so the panel and the
   automation drive one implementation.
 
-### 保存復元 backup automation
+#### 保存復元 backup automation
 
 The sister-app export contract, so 白い熊 自由作業盤 can back this app up as part of a batch.
 
@@ -711,7 +915,7 @@ The sister-app export contract, so 白い熊 自由作業盤 can back this app u
   file that is never exported. The switch defaults **off**, and both rows sit inside the
   Export/Import section per the contract.
 
-### Android Auto
+#### Android Auto
 
 - A car theme resource makes `CarColor.PRIMARY`/`SECONDARY` the house yellow.
 - A runtime colour follows the two Auto slots on the UI page, mirrored into two plain hex DataStore
@@ -720,7 +924,7 @@ The sister-app export contract, so 白い熊 自由作業盤 can back this app u
   row marker — the two places the templates let an app choose a colour. Everything else on an Auto
   screen is the host's, by driver-distraction rule.
 
-### De-branding
+#### De-branding
 
 - The app names itself **白い熊 音楽乙** across all 27 locales, and every user-visible GitHub link
   points at this fork: the Credit screen's source and issue buttons, the Settings author row, the
@@ -739,168 +943,7 @@ The sister-app export contract, so 白い熊 自由作業盤 can back this app u
   would misattribute someone else's servers. Upstream's copyright line stays with our fork line
   beneath it, and the Credit screen links to the upstream project.
 
-## Upstream — SimpMusic
+### Upstream SimpMusic 1.7.0 (`dev` at `9155f673`)
 
-Upstream's notes are folded in here on each sync, newest first. At fork time the base was
-`upstream/dev` at `9155f673` (2026-08-15 17:42 UTC), one release past **v1.7.0** (versionCode 56,
-released 2026-08-07). Upstream's full release history:
-<https://github.com/maxrave-dev/SimpMusic/releases>.
-
-### SimpMusic v2.7.0 — versionCode 64 (upstream, 2026-11-27)
-
-New:
-- Radio builder and Replay Mix
-- Delete lyrics, an animated lyrics background
-- Search in Settings, more AI providers with a model picker
-- AMOLED theme, a switch to stop scrolling text
-- Android: choose the app icon. Desktop: full screen
-
-Improved:
-- AutoMix keeps the first half of the last drop
-- Liquid glass sheets, Android Auto: Play all in playlists
-
-Fixed:
-- Android Auto: a crash, the wrong song from search, no sound
-- Desktop Discord login, Mix for you stuck loading, shuffle
-
-### SimpMusic v2.6.0 — versionCode 63 (upstream, 2026-11-14)
-
-New:
-- Library sync between your phone and your computer
-- SoundCloud Now Playing style, 8D audio
-- Word-by-word lyrics from LRCLIB, music app colours
-- Desktop: import sign-ins from a browser
-
-Improved:
-- AutoMix follows each song's structure, Remove download in the song menu
-- Discord login on Discord's own page (Full), Desktop scrollbars
-
-Fixed:
-- Playback stopping after a network drop, FOSS player stopping after 10 minutes
-- macOS window across displays, keyboard after a search suggestion
-
-### SimpMusic v2.5.0 — versionCode 62 (upstream, 2026-11-01)
-
-New:
-- Song recognition (Android)
-- Add lyrics to songs that have none
-
-Improved:
-- Desktop uses far less CPU and GPU, Liquid glass switch on Desktop
-- Repeat One, mouse dragging on Desktop, Linux and macOS icons
-
-Fixed:
-- Previous on the first song, log-in page crash, offline lyrics with LRCLIB
-
-### SimpMusic v2.4.0 — versionCode 61 (upstream, 2026-10-25)
-
-New:
-- Your library sidebar on Desktop, Smart downloads
-- YouTube comments and Dislike
-- New Home header with a Create button, Cached songs
-- Search in Add to playlist, new app icon
-
-Improved:
-- Home glass chips and backdrop, dark theme without pure black
-- Radio names, LIVE badges, Apple Music player artwork, even icon sizes
-
-Fixed:
-- FOSS launch crash, sign-in crashes and freezes, failed downloads shown as done
-- Add to queue on an empty queue, Android Auto shuffle icon, Hebrew/RTL, banners
-
-### SimpMusic v2.3.0 — versionCode 60 (upstream, 2026-10-10)
-
-New:
-- Redesigned Apple Music player and Apple Music-style lyrics
-- Redesigned Home and Library cards
-- Listening receipt, AI taste card, audio output picker
-- Live broadcasts, animated artist artwork, App log
-
-Improved:
-- Classic and M3E animated artwork, Settings cards, queue song menu
-- Lyrics offset in lyrics view, Windows title bar, offline artwork
-
-Fixed:
-- Windows settings crash, desktop file picker crash, Android 11 crash
-- Fedora sound, seek bar while paused, search history, RTL lyrics
-
-### SimpMusic v2.2.0 — versionCode 59 (upstream, 2026-09-26)
-
-New:
-- QR sign-in transfer from Android to desktop
-- Landscape fullscreen lyrics, timing offset, interlude dots, word lighting
-- Home Browse/More, liked songs by artist, preferred audio language
-- Android system EQ, artist Canvas/share controls
-- Swedish and Croatian
-
-Improved:
-- Mini player, artist pages, library grids, desktop scrolling, radio queue, search re-tap
-
-Fixed:
-- Brand accounts, proxy switching, playlist reorder/download state, system theme, analytics, Linux
-  windows, Intel Mac SQLite
-
-### SimpMusic v2.1.0 — versionCode 58 (upstream, 2026-09-07)
-
-New:
-- Animated album art from Apple Music
-- Delay and Reverb audio effects
-- Change the cover of a synced YouTube playlist
-
-Improved:
-- More reliable streaming
-- Listen Together connects more reliably
-- Desktop notifications
-
-Fixed:
-- Unsynced lyrics blurring the whole sheet
-- SponsorBlock forgetting unticked categories
-- SponsorBlock looping on very short segments
-- Long setting descriptions cut off
-- Artwork jumping as the queue grows
-- Pitch control on Linux desktop
-
-### SimpMusic `dev` after v2.0.0 — versionCode still 57 (upstream, 2026-09-01)
-
-- `feat(playlist)` — crop a picked cover before it is used, and upload it to the synced YouTube
-  playlist (client half plus a `core` half: `ImageUploadResponse`, `EditPlaylistBody`, and the
-  `Ytmusic`/`YouTube` calls that carry it)
-
-### SimpMusic `dev` after v2.0.0 — versionCode still 57 (upstream, 2026-08-31)
-
-No release and no version bump; upstream keeps no changelog file for bleeding-branch work, so this
-is taken from the commits themselves:
-
-- `feat(canvas)` — animated album artwork alongside Spotify Canvas, with Apple Music as the source
-  and no account required; falls back to Canvas, then to the still cover
-- `fix(extractor)` — try the `api.pipepipe.dev` tier before falling back to BravePipe, as three
-  separate extractions rather than one
-- `fix(settings)` — reset login-gated flags at logout instead of on display; save unticked
-  SponsorBlock categories; stop cutting off long setting descriptions
-- `fix(lyrics)` — stop blurring the whole sheet when lyrics are not time-synced
-- `fix(player)` — stop the queue growing from cancelling the artwork pager animation
-
-### SimpMusic v2.0.0 — versionCode 57 (upstream, 2026-08-28)
-
-From `fastlane/metadata/android/en-US/changelogs/57.txt`:
-
-- Three Now Playing styles, including Apple Music
-- Ten-band equalizer with AutoEq headphone profiles
-- Wrapped: your year in music and monthly recaps
-- Lyrics romanization, word glow and share as image
-- Redesigned Analytics with charts and history
-- New turntable, playlist and insight widgets
-- Multi-select songs and search in your playlists
-- More reliable streaming with a local decoder
-- Listen Together: play music in sync with friends
-- Desktop: floating capsule player and glass UI
-
-Beyond the release note, this sync also carried: the Linux libmpv slice no longer bundling glib
-(PR #2359, closing the `java.awt.Desktop` breakage), high audio quality split into Opus and AAC,
-artist follows mirrored to the signed-in YouTube account, an audio-only option for radio queues,
-liquid glass reworked behind a `LocalLiquidGlassEnabled` gate with the classic bottom bar rebuilt in
-the glass capsule form, a softer app-wide ripple, the light page background moved to `#FAFAFA`, and
-two new `core` service modules — `:autoEqService` (AutoEq profiles from GitHub raw) and
-`:listenTogether` (Metrolist-compatible rooms, server supplied by the user). The Japanese
-romanization dictionary is fetched on demand rather than shipped, keeping ~13 MB out of the APK.
-
+At fork time the base was `upstream/dev` at `9155f673` (2026-08-15 17:42 UTC), one release past
+**v1.7.0** (versionCode 56, released 2026-08-07).
