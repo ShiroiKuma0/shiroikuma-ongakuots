@@ -14,6 +14,22 @@ upstream commit the build sits on, and `NNN` restarts at `+000` on every new pin
 
 ## Unreleased
 
+### 白い熊 音楽乙
+
+- **Upstream sync.** The pin moves from `15b28272` to `40e2a3b4` (2026-12-08): one upstream commit,
+  nothing new in `core`, upstream still 2.7.0 / 64. The build counter restarts at `+000`; the
+  versionCode goes on to `640022`.
+- Upstream fixed the `SectionHeader` parameter order itself, so our fix from `+020` is dropped in
+  favour of theirs. The calendar's fixed whites are routed through `SkWhite` again.
+
+### Upstream SimpMusic `15b28272..40e2a3b4`
+
+- **The listening calendar fills the width**: the year grid's cells grow to the screen width
+  instead of staying at 11dp and scrolling; on a narrow screen it still scrolls and opens on the
+  current week. Corners scale with the cell.
+- **The month labels above the calendar show** again.
+- **Fix**: the Analytics screen builds again (`SectionHeader` takes `trailing` before `onMore`).
+
 ## 2.7.0+2026-12-08.04-11.g15b28272+021 — 2026-12-08
 
 ### 白い熊 音楽乙
