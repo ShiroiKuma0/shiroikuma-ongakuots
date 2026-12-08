@@ -174,7 +174,7 @@ title shrinks to one character.
 the fork's behavioural departures from stock are switches under **Fork behaviour** rather than
 decisions hardcoded: flat player backdrop, flat page backgrounds, flat surfaces instead of liquid
 glass, players in the theme's colours, traced transport button, traced action buttons, house mini
-player, band side rules, and frames. Each defaults to the fork's
+player, band side rules, frames, and Home reloading by itself after a failed load. Each defaults to the fork's
 behaviour and restores upstream's when turned off — which also makes the section a way to see
 exactly what the fork changed, one switch at a time.
 
