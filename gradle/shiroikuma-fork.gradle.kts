@@ -9,7 +9,8 @@
 // READ, never edited — an upstream bump therefore flows in by itself on a rebase, with no
 // hand-editing and no conflict.
 //
-// See .claude/skills/build-apk and the global git-versioning skill.
+// Rules: ~/.claude/skills/up/RULES.md (heading 3); this fork's facts: ~/.claude/skills/up/repos/
+// shiroikuma-ongakuots.md.
 // ---------------------------------------------------------------------------------------------
 
 import org.gradle.api.artifacts.VersionCatalogsExtension
@@ -74,12 +75,15 @@ val catalog = rootProject.extensions.getByType(VersionCatalogsExtension::class.j
 val upstreamVersionName = catalog.findVersion("version-name").get().requiredVersion
 val upstreamVersionCode = catalog.findVersion("version-code").get().requiredVersion.toInt()
 
-val forkBuildNumber = (providers.gradleProperty("BUILD_NUMBER").orNull ?: "1").trim().toInt()
-val forkLastBuiltVersionCode = (providers.gradleProperty("LAST_BUILT_VERSION_CODE").orNull ?: "0").trim().toInt()
+// Both are the NEXT build's numbers, tracked in gradle.properties and raised by buildFork.
+// BUILD_NUMBER restarts at 0 on every new upstream pin (the sync sets it); FORK_VERSION_CODE is a
+// plain number that only ever rises — nothing is computed from upstream's version code, which
+// stands still on upstream/dev between releases.
+val forkBuildNumber = providers.gradleProperty("BUILD_NUMBER").get().trim().toInt()
+val forkVersionCode = providers.gradleProperty("FORK_VERSION_CODE").get().trim().toInt()
 
-// Zero-padded in the NAME only, so +002 sorts before +010; versionCode keeps the plain integer.
+// Zero-padded in the NAME only, so +002 sorts before +010.
 val forkVersionName = "$upstreamVersionName$upstreamPin+${forkBuildNumber.toString().padStart(3, '0')}"
-val forkVersionCode = upstreamVersionCode * 10000 + forkBuildNumber
 
 rootProject.extra["forkVersionName"] = forkVersionName
 rootProject.extra["forkVersionCode"] = forkVersionCode
@@ -87,11 +91,11 @@ rootProject.extra["forkBuildNumber"] = forkBuildNumber
 rootProject.extra["forkUpstreamVersionCode"] = upstreamVersionCode
 
 // --- buildFork ---------------------------------------------------------------------------------
-// Build the signed release APK, copy it to ~/tmp under the house filename, then bump BUILD_NUMBER
-// and record the code we just shipped.
+// Build the signed release APK, copy it to ~/tmp under the house filename, then raise BUILD_NUMBER
+// and FORK_VERSION_CODE by one.
 tasks.register("buildFork") {
     group = "build"
-    description = "Build the signed release APK, copy it to ~/tmp, and bump BUILD_NUMBER."
+    description = "Build the signed release APK, copy it to ~/tmp, and raise BUILD_NUMBER and FORK_VERSION_CODE."
     dependsOn(":androidApp:assembleRelease")
 
     // Captured at configuration time — the configuration cache forbids touching `project` from a
@@ -101,19 +105,15 @@ tasks.register("buildFork") {
     val targetDir = File(System.getProperty("user.home"), "tmp")
     val apkName = "shiroikuma-ongakuots_${forkVersionName}_arm64-v8a.apk"
     val builtCode = forkVersionCode
-    val lastBuiltCode = forkLastBuiltVersionCode
     val nextBuildNumber = forkBuildNumber + 1
+    val nextVersionCode = forkVersionCode + 1
+    val target = File(targetDir, apkName)
 
     doFirst {
-        // `master` tracks the bleeding upstream/dev, whose versionCode stands still between
-        // upstream releases — so BUILD_NUMBER never resets. This guard turns the one way it could
-        // still go backwards (a hand-edited counter) into a build failure rather than a silent
-        // downgrade the installer would refuse.
-        if (builtCode <= lastBuiltCode) {
-            throw GradleException(
-                "versionCode $builtCode would not exceed the highest already built ($lastBuiltCode). " +
-                    "Raise BUILD_NUMBER past the last built tail.",
-            )
+        // A build never reuses a number and never overwrites an older artefact: an APK already
+        // under this name means the counter was not raised, so fail instead of copying over it.
+        if (target.exists()) {
+            throw GradleException("$target already exists. Raise BUILD_NUMBER; an older build is never overwritten.")
         }
     }
 
@@ -125,8 +125,7 @@ tasks.register("buildFork") {
                 ?: throw GradleException("No APK found in $releaseApkDir")
 
         targetDir.mkdirs()
-        val target = File(targetDir, apkName)
-        apk.copyTo(target, overwrite = true)
+        apk.copyTo(target, overwrite = false)
         println("[1;36m>>> ${target.absolutePath}[0m")
         println("[1;36m>>> versionCode $builtCode[0m")
 
@@ -134,8 +133,8 @@ tasks.register("buildFork") {
             propsFile
                 .readText()
                 .replace(Regex("(?m)^BUILD_NUMBER=\\d+$"), "BUILD_NUMBER=$nextBuildNumber")
-                .replace(Regex("(?m)^LAST_BUILT_VERSION_CODE=\\d+$"), "LAST_BUILT_VERSION_CODE=$builtCode"),
+                .replace(Regex("(?m)^FORK_VERSION_CODE=\\d+$"), "FORK_VERSION_CODE=$nextVersionCode"),
         )
-        println("[1;36m>>> BUILD_NUMBER bumped to $nextBuildNumber[0m")
+        println("[1;36m>>> BUILD_NUMBER bumped to $nextBuildNumber, FORK_VERSION_CODE to $nextVersionCode[0m")
     }
 }
