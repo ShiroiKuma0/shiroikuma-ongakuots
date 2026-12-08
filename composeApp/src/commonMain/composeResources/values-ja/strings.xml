@@ -500,6 +500,8 @@
     <string name="do_not_show_again">再び表示しない</string>
     <string name="auto_check_for_update">最新版を自動で確認</string>
     <string name="auto_check_for_update_description">アプリを開いた時に更新を確認します</string>
+    <string name="usage_statistics">利用統計を送信</string>
+    <string name="usage_statistics_description">再生がどれだけ正常に動くか、どの機能が使われているかといった件数です。曲・検索語・アカウントは送信しません。クラッシュレポートは常に送信されます。</string>
     <string name="playback_speed_pitch"><![CDATA[再生速度とピッチ]]></string>
     <string name="playback_speed_pitch_disabled"><![CDATA[再生速度とピッチ（クロスフェードが有効の場合は無効）]]></string>
     <string name="playback_speed">再生速度</string>

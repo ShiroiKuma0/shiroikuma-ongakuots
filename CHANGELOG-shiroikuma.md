@@ -16,11 +16,28 @@ upstream commit the build sits on, and `NNN` restarts at `+000` on every new pin
 
 ### 白い熊 音楽乙
 
+- **Upstream sync.** The pin moves from `40e2a3b4` to `71bf2339` (2026-12-08): one upstream commit,
+  and one new commit in `core` (`1332ef9`); upstream still 2.7.0 / 64. The build counter restarts at
+  `+000`; the versionCode goes on to `640023`.
+- Upstream's usage statistics reach nothing in this FOSS build: `crashlytics-empty` installs no
+  reporter, so every `Telemetry` call does nothing and the YouTube country lookup never runs. Its
+  “Share usage statistics” row is not added to About us, and its telemetry calls in the launch
+  banner and the lyrics promo line go with those removed surfaces. The two new strings have Japanese.
 - **Upstream sync.** The pin moves from `15b28272` to `40e2a3b4` (2026-12-08): one upstream commit,
   nothing new in `core`, upstream still 2.7.0 / 64. The build counter restarts at `+000`; the
   versionCode goes on to `640022`.
 - Upstream fixed the `SectionHeader` parameter order itself, so our fix from `+020` is dropped in
   favour of theirs. The calendar's fixed whites are routed through `SkWhite` again.
+
+### Upstream SimpMusic `40e2a3b4..71bf2339`
+
+- **Usage statistics for Full builds** (`71bf2339`, core `1332ef9`): Full builds count screens,
+  feature use, promo actions and the settings through Sentry Application Metrics, behind a “Share
+  usage statistics” switch in About us that is on by default. FOSS builds install no reporter and
+  show no switch.
+- **Player error reports carry more detail** (Full builds): the stack trace, the HTTP status YouTube
+  answered with, and which extractor tier served the stream.
+- Dev runs report `environment: development` to Sentry, everything else `production`.
 
 ### Upstream SimpMusic `15b28272..40e2a3b4`
 
