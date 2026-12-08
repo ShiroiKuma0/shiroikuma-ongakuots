@@ -10,6 +10,43 @@ Fork versions read `<upstream>+<base date>.<HH-MM UTC>.g<sha8>+<build>`: the mid
 upstream commit the build sits on, and moves only on a sync. The installed `versionCode` is
 `<upstream code> * 10000 + <build>`, independent of the pin.
 
+## 白い熊 音楽乙 2.7.0+2026-12-08.04-11.g15b28272+020 — 2026-12-08
+
+**Upstream sync.** The pin moves from `95461b15` (2026-12-07) to `15b28272` (2026-12-08): 3
+upstream commits in the app and 4 in `core`. Upstream made no release in between — it is still
+2.7.0 / 64 — so versionCode simply continues, `640020`. Nothing of ours was dropped; two stops in
+the rebase (`MainActivity.kt`, `strings.xml`, then the `core` pointer), all resolved in place.
+
+### What arrived from upstream
+
+- **ListenBrainz scrobbling, in every build.** Settings gains a ListenBrainz group: paste your own
+  user token, it is checked, and plays are then sent to your profile. It needs no app secret, so —
+  unlike Last.fm — it works in our FOSS build. Nothing is sent until a token is saved.
+- **Offline scrobble queue.** A scrobble that fails for want of a network waits (up to 500 per
+  service) and is sent first the next time.
+- **Lyrics translation with no API key, through Kilo** — a new AI provider, "Kilo (free, no API
+  key)". Used only when picked; the default stays Gemini, and the taste card refuses to run on it.
+- **"Skip AI-generated artists in radio"** — a switch under Settings › Content, off by default.
+  While on, the AiSList blocklist is fetched at most once a day and matching channels are dropped
+  from radio queues. Playlists and albums are not affected.
+- **Listening calendar and milestones on Analytics** — a year grid of plays (tap a day for its
+  count), and the steps passed in minutes, songs and artists.
+- **One `SharedViewModel` per process.** A rotation, theme or language change no longer leaves a
+  second instance running, which had asked for lyrics, canvas and the translation twice per track.
+- **Lyrics, canvas and the AI translation are asked once per track**, and a crossfade reports the
+  incoming track's length (in `core`).
+
+### What the fork did with it
+
+- **The new Analytics blocks take the theme**: their fixed whites go through the role-backed
+  `SkWhite` (`apply_imports.py`).
+- **All 27 new strings are translated into Japanese.**
+- **The "unofficial build" lock and the start-up update check stay out** of the reworked
+  `MainActivity.onCreate`.
+- **Upstream's tip did not compile**: `SectionHeader` in `AnalyticsScreen.kt` gained a `trailing`
+  parameter after `onMore`, so three trailing-lambda calls bound to the wrong one. The two
+  parameters are swapped.
+
 ## 白い熊 音楽乙 2.7.0+2026-12-07.03-11.g95461b15+019 — 2026-12-08
 
 **Upstream sync.** The pin moves from `1f6cae32` (2026-11-27) to `95461b15` (2026-12-07): 17
