@@ -4,6 +4,7 @@ import com.maxrave.simpmusic.ui.tips.FeatureTip
 import kotlinx.datetime.plus
 import kotlinx.datetime.DatePeriod
 import com.maxrave.simpmusic.viewModel.inclusiveDays
+import com.maxrave.simpmusic.shiroikuma.SkWhite
 import com.maxrave.simpmusic.shiroikuma.SkBlack
 import com.maxrave.simpmusic.shiroikuma.m3.DropdownMenuItem
 import androidx.compose.foundation.background
@@ -1276,7 +1277,7 @@ private fun ListeningCalendarSection(
                     selected?.let { day -> "${year.playsByDay[day] ?: 0} $plays · ${formatChartDay(day)}" }
                         ?: stringResource(Res.string.analytics_calendar_hint),
                 style = typo().bodySmall,
-                color = if (selected != null) Color.White else Color.Unspecified,
+                color = if (selected != null) SkWhite else Color.Unspecified,
                 maxLines = 1,
                 modifier = Modifier.weight(1f),
             )
