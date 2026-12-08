@@ -190,6 +190,8 @@ data class OngakuUi(
     val flatSurfaces: Boolean = true,
     /** Off: the M3 Expressive and SoundCloud players colour themselves from each cover, as upstream does. */
     val rolePlayers: Boolean = true,
+    /** Off: an empty Home stays on its "Can't connect" page until Retry or pull to refresh, as upstream does. */
+    val homeAutoReload: Boolean = true,
 
     // ---- per-item colours and the page's own arrangement ------------------------------------------
     /** Colours set for single items, keyed by [SkRole.id]. A role that is not here follows its default. */
