@@ -1280,4 +1280,20 @@
     <string name="library_sync_send_logins_paired">組になっている接続で %1$s に送信</string>
     <string name="library_sync_logins_waiting">%1$s の承認を待っています。パソコンで確認してください。</string>
     <string name="library_sync_logins_declined">%1$s はログイン情報を受け取りませんでした。</string>
+    <string name="use_system_font">システムのフォントを使う</string>
+    <string name="use_system_font_description">文字を Poppins ではなく端末のフォントで表示します</string>
+    <string name="lt_required">必須</string>
+    <string name="lt_display_name_required">部屋を作るか参加するには、表示名を入力してください</string>
+    <string name="lt_room_code_incomplete">ルームコードを入力してください（英数字 %1$d 文字）</string>
+    <string name="lt_show_qr">QR コードを表示</string>
+    <string name="lt_qr_title">読み取って参加</string>
+    <string name="lt_qr_desc">白い熊 音楽乙 で読み取るか、白い熊 音楽乙 が入っているスマートフォンのカメラアプリで読み取ってください。全員が同じサーバーにいる必要があります。</string>
+    <string name="lt_scan_qr">QR コードを読み取る</string>
+    <string name="lt_scan_qr_image">画像から QR コードを読み取る</string>
+    <string name="lt_scan_hint">カメラを部屋の QR コードに向けてください</string>
+    <string name="lt_scan_not_a_room">この QR コードは「一緒に聴こう」の部屋のものではありません</string>
+    <string name="lt_scan_unreadable">この画像に「一緒に聴こう」の QR コードは見つかりませんでした</string>
+    <string name="lt_scan_camera_needed">白い熊 音楽乙 は、部屋の QR コードを読み取るためだけにカメラを使います。</string>
+    <string name="lt_scan_camera_blocked">白い熊 音楽乙 のカメラへのアクセスがオフになっています。コードを読み取るには、設定でオンにしてください。</string>
+    <string name="lt_already_in_room">別の部屋に参加する前に、この部屋から退出してください</string>
 </resources>
