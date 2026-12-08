@@ -10,6 +10,43 @@ Fork versions read `<upstream>+<base date>.<HH-MM UTC>.g<sha8>+<build>`: the mid
 upstream commit the build sits on, and moves only on a sync. The installed `versionCode` is
 `<upstream code> * 10000 + <build>`, independent of the pin.
 
+## 白い熊 音楽乙 2.7.0+2026-12-07.03-11.g95461b15+019 — 2026-12-08
+
+**Upstream sync.** The pin moves from `1f6cae32` (2026-11-27) to `95461b15` (2026-12-07): 17
+upstream commits in the app and 5 in `core`. Upstream made no release in between — it is still
+2.7.0 / 64 — so versionCode simply continues, `640019`. Nothing of ours was dropped; three stops in
+the rebase, all resolved in place.
+
+### What arrived from upstream
+
+- **Listen Together: QR codes and a room link.** The host can show the room as a QR code, Android
+  scans one with the camera, and a `simpmusic://listen-together` link fills in the form (it never
+  joins by itself). Create and Join no longer go grey over a missing name or code: they say what is
+  missing. Metrolist's share links are accepted.
+- **"Use system font"** — a Settings switch that shows text in the device's font instead of Poppins.
+- **The add-to-YouTube-Liked button shows that it is working**, and its state now comes from
+  YouTube's own answer, so it no longer stays a + after a successful add.
+- **Android Auto plays songs and playlists asked for by voice** (in `core`).
+- **Playlist track counts** written with thousands separators or in compact form are read
+  correctly (in `core`).
+- **Fixes**: a link that launches the app no longer crashes before the navigation graph is set;
+  screens stay opaque during the predictive-back gesture; a liquid-glass sheet no longer computes a
+  negative corner radius on displays with small corners.
+- Desktop only, and not part of our build: Windows F11 full screen, a blank language tag after a
+  backup restore, the MSIX minimum, a ProGuard rule for the Japanese dictionary.
+
+### What the fork did with it
+
+- **Our font still wins.** A font chosen on the 白い熊 音楽乙 UI page overrides both Poppins and
+  upstream's new switch; with no font chosen there, the switch decides.
+- **The new + glyph takes the player's colour** (`skOnPlayer()`) in the Classic and Apple Music
+  styles instead of upstream's fixed white.
+- **Our UI page goes through upstream's new `screen<T>` wrapper** like every other destination, so
+  it too stays opaque during predictive back.
+- **De-branding**: the three new Listen Together texts that named SimpMusic name 白い熊 音楽乙.
+- **Japanese**: all 16 new strings are translated; the key sets match again.
+- The room QR code stays black on white on purpose — it has to scan.
+
 ## 白い熊 音楽乙 2.7.0+2026-11-27.03-19.g1f6cae32+018 — 2026-11-29
 
 **The black-yellow family look, applied in full.** The upstream pin is unchanged (`1f6cae32`,
