@@ -655,8 +655,8 @@
     <string name="lastfm_paste_callback_title">Не відновилося автоматично?</string>
     <string name="lastfm_paste_callback_hint">Вставте посилання, на яке ваш браузер було перенаправлено</string>
     <string name="lastfm_paste_callback_confirm">Продовжити з цим посиланням</string>
-    <string name="discord_login_step_1">Відкрийте Discord та дозвольте SimpMusic показати те, що ви слухаєте.</string>
-    <string name="discord_login_step_2">SimpMusic знову відкривається самостійно після того, як ви надасте доступ.</string>
+    <string name="discord_login_step_1">Відкрийте Discord та дозвольте 白い熊 音楽乙 показати те, що ви слухаєте.</string>
+    <string name="discord_login_step_2">白い熊 音楽乙 знову відкривається самостійно після того, як ви надасте доступ.</string>
     <string name="discord_open_authorize_page">Відкрити Discord</string>
     <string name="discord_login_failed">Не вдалося увійти в Discord. Будь ласка, спробуйте ще раз.</string>
     <string name="logged_in_as">Ви увійшли як %1$s</string>
@@ -941,13 +941,13 @@
     <string name="library_sync_peer_not_synced">%1$s · не синхронізовано</string>
     <string name="library_sync_just_now">щойно</string>
     <string name="library_sync_minutes_ago">%1$d хвилину тому</string>
-    <string name="library_sync_desktop_instructions">На вашому пристрої відкрийте SimpMusic → Налаштування → Синхронізація Бібліотеки, потім скануйте цей код.</string>
+    <string name="library_sync_desktop_instructions">На вашому пристрої відкрийте 白い熊 音楽乙 → Налаштування → Синхронізація Бібліотеки, потім скануйте цей код.</string>
     <string name="library_sync_windows_public">Windows блокує ваші телефони. Ця мережа налаштована на публічні, тому Windows відмовляється від підключень з інших пристроїв. Встановіть її для приватності.</string>
     <string name="library_sync_open_network_settings">Налаштування мережі</string>
     <string name="library_sync_port_in_use">Інший додаток використовує порт 48517. Закрийте та повторіть спробу.</string>
     <string name="library_sync_failed">Щось пішло не так: %1$s</string>
     <string name="library_sync_paired_with">Підключено до %1$s.</string>
-    <string name="library_sync_first_sync_desktop">Перша синхронізація працює на вашому телефоні. Залиште функцію SimpMusic відкритою на обох пристроях до її закінчення.</string>
+    <string name="library_sync_first_sync_desktop">Перша синхронізація працює на вашому телефоні. Залиште функцію 白い熊 音楽乙 відкритою на обох пристроях до її закінчення.</string>
     <string name="library_sync_remove">Видалити</string>
     <string name="library_sync_remove_title">Видалити %1$s?</string>
     <string name="library_sync_remove_message">%1$s зупиняє синхронізацію з цим комп'ютером. Внесені зміни збережені на ньому, оскільки остання синхронізація залишиться на цьому телефоні. Нічого не видаляється на будь-якому пристрої.</string>
@@ -1072,7 +1072,7 @@
     <string name="recognize_listening">Прослуховування…</string>
     <string name="recognize_listening_hint">Тримай телефон біля музики</string>
     <string name="recognize_identifying">Ідентифікація…</string>
-    <string name="recognize_find">Знайти у SimpMusic</string>
+    <string name="recognize_find">Знайти у 白い熊 音楽乙</string>
     <string name="recognize_listen_again">Слухати знову</string>
     <string name="recognize_no_match">Збігів не знайдено</string>
     <string name="recognize_no_match_hint">Спробуйте ще раз ближче до музики</string>
@@ -1080,7 +1080,7 @@
     <string name="recognize_failed_hint">Перевірте з'єднання і спробуйте ще раз</string>
     <string name="recognize_try_again">Спробувати знову</string>
     <string name="recognize_mic_needed">Потрібен доступ до мікрофона</string>
-    <string name="recognize_mic_hint">SimpMusic слухає протягом декількох секунд, щоб знайти пісню, яка грає поруч з вами</string>
+    <string name="recognize_mic_hint">白い熊 音楽乙 слухає протягом декількох секунд, щоб знайти пісню, яка грає поруч з вами</string>
     <string name="recognize_allow_mic">Дозволити мікрофон</string>
     <string name="browser_login_youtube">YouTube</string>
     <string name="browser_login_description">Виберіть профіль браузера для імпортування його профілю %1$s. Імпортуються лише %1$s cookie; Ваш браузер не змінюється.</string>
