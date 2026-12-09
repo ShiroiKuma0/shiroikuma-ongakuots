@@ -12,6 +12,47 @@ upstream commit the build sits on, and `NNN` restarts at `+000` on every new pin
 `versionCode` is a plain number, one higher with every build; builds up to `+020` used
 `<upstream code> * 10000 + <build>` instead.
 
+## Unreleased
+
+### 白い熊 音楽乙
+
+- **Upstream sync.** The pin moves from `71bf2339` (2026-12-08) to `5f4321aa` (2026-12-09): 25
+  upstream commits in the app and 16 in `core`, nearly all of them the iOS port. Upstream is still
+  2.7.0 / 64. The build counter restarts at `+000`.
+- **Upstream's new Japanese translation is not taken where we already had our own.** Upstream
+  pulled a Japanese translation for about 150 strings that the fork had translated itself; ours
+  stays for every one of them. For the two strings upstream had translated before and now
+  reworded (`keep_backups_format`, `login_sync_unreachable`) its new wording is taken.
+- **The new translations are de-branded** in 17 locales: every newly translated string whose
+  English text names the app carries “白い熊 音楽乙”, by the same rule as the English file.
+- **Upstream's promotion rows and updater subtitle stay out of Settings**, although upstream
+  edited inside those blocks in this range.
+- **The usage-statistics ledger stays unused**: the settings report returns before it reaches the
+  new `UsageStatisticsRepository`, because this FOSS build installs no reporter. No
+  `usage_statistics.preferences_pb` is written.
+- “Other devices” in the output sheet reads 「ほかの端末」.
+
+### Upstream SimpMusic 71bf2339..5f4321aa (`core` 1332ef9..56112e8)
+
+- **iOS port** (#3042, `core` #80): an iPhone app with its own `iosApp`, `iosFramework` and
+  `iosMain` sources, AVAudioEngine playback, crash reporting and IPA workflows. It is built only
+  with the Gradle property `enableIos`; the Android build does not contain it.
+- **Shared code no longer calls the JDK directly**: time stamps, number and speed formatting, file
+  writes and text normalisation go through per-platform functions. Nothing changes on Android.
+- **Bottom sheets on displays with a small corner radius** (#2990): a sheet gets square corners
+  instead of crashing with a negative radius, as on the Galaxy S24 Ultra.
+- **Output sheet**: a row “Other devices” / “AirPlay and Bluetooth” that opens the system's route
+  picker on iOS; on Android it does nothing.
+- **Settings**: the Android-only rows also show on iOS, which gets an Audio group of its own.
+- **Usage statistics** (Full builds only): settings are counted once per device per day with a
+  +1/−1 ledger kept in `usage_statistics.preferences_pb`; an `app_version` attribute is added.
+- **Login Sync and Library sync**: the network-interface and socket code moved into per-platform
+  files; the wire format is unchanged.
+- **Translations**: new strings pulled from Crowdin in 20 locales; Hebrew and Indonesian copied to
+  the legacy `iw` and `in` directories.
+- **Build**: `sentry-kmp` 0.30.0 and `coil-network-core` in the version catalogue, two
+  Kotlin/Native cache flags in `gradle.properties`.
+
 ## 2.7.0+2026-12-08.12-57.g71bf2339+001 — 2026-12-09
 
 Builds `+020` and `+021` (pin `15b28272`) and `+000` (pins `40e2a3b4` and `71bf2339`) were not
