@@ -803,7 +803,7 @@
     <string name="taste_regenerate">재생성</string>
     <string name="taste_share_title">내 음악 취향 공유하기</string>
     <string name="taste_card_title">내 음악 취향</string>
-    <string name="taste_card_subtitle">SimpMusic에서 보낸 12개월</string>
+    <string name="taste_card_subtitle">白い熊 音楽乙에서 보낸 12개월</string>
     <string name="receipt_open">재생 영수증</string>
     <string name="receipt_share_title">영수증 공유</string>
     <string name="receipt_order">%2$s 님의 주문 #%1$s</string>
