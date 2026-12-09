@@ -689,8 +689,8 @@
     <string name="lastfm_paste_callback_title">¿No regresó automáticamente?</string>
     <string name="lastfm_paste_callback_hint">Pegar el enlace al que fue redirigido el navegador</string>
     <string name="lastfm_paste_callback_confirm">Continuar con este enlace</string>
-    <string name="discord_login_step_1">Abre Discord y permite a SimpMusic mostrar lo que estás escuchando.</string>
-    <string name="discord_login_step_2">SimpMusic va a abrirse de vuelta por sí solo una vez que lo hayas permitido.</string>
+    <string name="discord_login_step_1">Abre Discord y permite a 白い熊 音楽乙 mostrar lo que estás escuchando.</string>
+    <string name="discord_login_step_2">白い熊 音楽乙 va a abrirse de vuelta por sí solo una vez que lo hayas permitido.</string>
     <string name="discord_open_authorize_page">Abrir Discord</string>
     <string name="discord_login_failed">No se pudo iniciar sesión en Discord. Por favor inténtelo de nuevo.</string>
     <string name="logged_in_as">Conectado como %1$s</string>
@@ -899,7 +899,7 @@
     <string name="wrapped_share">Compartir</string>
     <string name="wrapped_save">Guardar</string>
     <string name="wrapped_opening_title">Tu año en la música</string>
-    <string name="wrapped_opening_lead">Abriste SimpMusic</string>
+    <string name="wrapped_opening_lead">Abriste 白い熊 音楽乙</string>
     <string name="wrapped_opening_days">%1$s días de %2$s</string>
     <string name="wrapped_opening_tracks">Pasaron %1$s canciones.</string>
     <string name="wrapped_minutes_title">Has pasado gran parte del año escuchando</string>
@@ -969,10 +969,10 @@
     <string name="month_full_dec">Diciembre</string>
     <string name="login_sync_section">Dispositivos</string>
     <string name="login_sync_desktop_title">Inicia sesión desde tu teléfono</string>
-    <string name="login_sync_desktop_description">Escanea un código QR con SimpMusic en Android para traer tu inicio de sesión aquí</string>
+    <string name="login_sync_desktop_description">Escanea un código QR con 白い熊 音楽乙 en Android para traer tu inicio de sesión aquí</string>
     <string name="login_sync_android_title">Enviar inicio de sesión al escritorio</string>
-    <string name="login_sync_android_description">Escanea el código QR mostrado por SimpMusic en tu ordenador</string>
-    <string name="login_sync_desktop_instructions">En tu teléfono, abre SimpMusic → Ajustes → %1$s, luego escanea este código.</string>
+    <string name="login_sync_android_description">Escanea el código QR mostrado por 白い熊 音楽乙 en tu ordenador</string>
+    <string name="login_sync_desktop_instructions">En tu teléfono, abre 白い熊 音楽乙 → Ajustes → %1$s, luego escanea este código.</string>
     <string name="login_sync_pick_address">Elije una dirección accesible para tu teléfono (en la misma red o mediante Tailscale).</string>
     <string name="login_sync_phone_connected">Teléfono conectado. Confirma en su teléfono para continuar.</string>
     <string name="login_sync_received">Sesión iniciada en %1$s</string>
@@ -991,9 +991,9 @@
     <string name="login_sync_sending">Enviando…</string>
     <string name="login_sync_sent">Iniciado sesión en %1$s: %2$s</string>
     <string name="login_sync_nothing_signed_in">Aún no has iniciado sesión en ningún servicio.</string>
-    <string name="login_sync_camera_needed">SimpMusic sólo utiliza la cámara  para escanear el código mostrado en tu ordenador.</string>
+    <string name="login_sync_camera_needed">白い熊 音楽乙 sólo utiliza la cámara  para escanear el código mostrado en tu ordenador.</string>
     <string name="login_sync_allow_camera">Permitir cámara</string>
-    <string name="login_sync_camera_blocked">El acceso a la cámara está desactivado para SimpMusic. Actívalo en Ajustes para escanear el código.</string>
+    <string name="login_sync_camera_blocked">El acceso a la cámara está desactivado para 白い熊 音楽乙. Actívalo en Ajustes para escanear el código.</string>
     <string name="login_sync_open_settings">Abrir configuración</string>
     <string name="login_sync_no_camera">No hay cámara disponible para escanear el código.</string>
     <string name="login_sync_unreachable">No se pudo conectar con el ordenador. Asegúrate de que tu teléfono está en la misma red o tailnet e inténtalo de nuevo.</string>
@@ -1069,7 +1069,7 @@
     <string name="taste_regenerate">Regenerar</string>
     <string name="taste_share_title">Comparte tu gusto musical</string>
     <string name="taste_card_title">Mi gusto musical</string>
-    <string name="taste_card_subtitle">12 meses en SimpMusic</string>
+    <string name="taste_card_subtitle">12 meses en 白い熊 音楽乙</string>
     <string name="receipt_open">Recibo de escuchas</string>
     <string name="receipt_share_title">Comparte tu recibo</string>
     <string name="receipt_order">Pedido #%1$s para %2$s</string>

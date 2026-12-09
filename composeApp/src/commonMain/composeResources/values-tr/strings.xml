@@ -386,7 +386,7 @@
     <string name="reverb_help_predelay_meaning">Ön gecikme, reverb başlamadan önceki sessizliktir. Daha uzun bir boşluk kuru sesi net tutar ve duvarları uzaklaştırır.</string>
     <string name="reverb_help_damping_meaning">Sönümleme, kuyruğun tizlerini kaybetmeye başladığı noktadır. Havanın ve yumuşak yüzeylerin tizleri emmesi gibi, söndükçe daha da koyulaşır.</string>
     <string name="reverb_help_mix">Mix ıslak paydır: kaydırıcı, kuru sinyale karşı odanın ne kadarını duyacağınızı Android ve masaüstünde aynı şekilde ayarlar.</string>
-    <string name="sync_follow_to_youtube_description">Bir sanatçıyı SimpMusic'de takip edersen aynı zamanda YouTube hesabından da o sanatçıya abone olmuş olursun</string>
+    <string name="sync_follow_to_youtube_description">Bir sanatçıyı 白い熊 音楽乙'de takip edersen aynı zamanda YouTube hesabından da o sanatçıya abone olmuş olursun</string>
     <string name="sync_follow_failed">YouTube aboneliği senkronize edilemedi</string>
     <string name="subscribed_on_youtube">YouTube'dan abone olundu</string>
     <string name="unsubscribed_on_youtube">YouTube'da abonelikten çıkıldı</string>
@@ -689,8 +689,8 @@
     <string name="lastfm_paste_callback_title">Otomatik olarak geri dönmedi mi?</string>
     <string name="lastfm_paste_callback_hint">Tarayıcınızın yönlendirildiği bağlantıyı yapıştırın</string>
     <string name="lastfm_paste_callback_confirm">Bu link ile devam et</string>
-    <string name="discord_login_step_1">Discord'u aç ve SimpMusic'in ne dinlediğini göstermesine izin ver.</string>
-    <string name="discord_login_step_2">İzin verdikten sonra SimpMusic kendiliğinden geri açılacak.</string>
+    <string name="discord_login_step_1">Discord'u aç ve 白い熊 音楽乙'in ne dinlediğini göstermesine izin ver.</string>
+    <string name="discord_login_step_2">İzin verdikten sonra 白い熊 音楽乙 kendiliğinden geri açılacak.</string>
     <string name="discord_open_authorize_page">Discord'u Aç</string>
     <string name="discord_login_failed">Discord'a giriş yapılamadı. Lütfen tekrar deneyin.</string>
     <string name="logged_in_as">%1$s olarak oturum açıldı</string>
@@ -969,10 +969,10 @@
     <string name="month_full_dec">Aralık</string>
     <string name="login_sync_section">Cihazlar</string>
     <string name="login_sync_desktop_title">Telefonundan giriş yap</string>
-    <string name="login_sync_desktop_description">Giriş yaptığınız platformları kurmak için Android'inizde SimpMusic ile bir QR kodu taratın</string>
+    <string name="login_sync_desktop_description">Giriş yaptığınız platformları kurmak için Android'inizde 白い熊 音楽乙 ile bir QR kodu taratın</string>
     <string name="login_sync_android_title">Giriş bilgilerini bilgisayara gönder</string>
     <string name="login_sync_android_description">Bilgisayarınızda SimpMusic'in gösterdiği QR kodunu tarayın</string>
-    <string name="login_sync_desktop_instructions">Telefonunuzda, SimpMusic'i açın → Ayarlar → %1$s, ardından bu kodu taratın</string>
+    <string name="login_sync_desktop_instructions">Telefonunuzda, 白い熊 音楽乙'i açın → Ayarlar → %1$s, ardından bu kodu taratın</string>
     <string name="login_sync_pick_address">Telefonunuzun ulaşabileceği bir adres seçin — aynı ağda ya da Tailscale üzerinden.</string>
     <string name="login_sync_phone_connected">Telefon bağlandı. Devam etmek için telefonundan onay ver.</string>
     <string name="login_sync_received">%1$s olarak oturum açıldı</string>
@@ -991,9 +991,9 @@
     <string name="login_sync_sending">Gönderiliyor...</string>
     <string name="login_sync_sent">%1$s: %2$s olarak giriş yapıldı</string>
     <string name="login_sync_nothing_signed_in">Henüz herhangi bir servis ile giriş yapmadınız.</string>
-    <string name="login_sync_camera_needed">SimpMusic kamerayı yalnızca bilgisayardaki kodu taramak için kullanır.</string>
+    <string name="login_sync_camera_needed">白い熊 音楽乙 kamerayı yalnızca bilgisayardaki kodu taramak için kullanır.</string>
     <string name="login_sync_allow_camera">Kameraya izin ver</string>
-    <string name="login_sync_camera_blocked">SimpMusic'in kameraya erişimi kapalı durumda. Kodu taratabilmek için ayarlardan kameraya erişim izni vermelisin.</string>
+    <string name="login_sync_camera_blocked">白い熊 音楽乙'in kameraya erişimi kapalı durumda. Kodu taratabilmek için ayarlardan kameraya erişim izni vermelisin.</string>
     <string name="login_sync_open_settings">Ayarları aç</string>
     <string name="login_sync_no_camera">Kodu taratacak uygun bir kamera bulunamadı.</string>
     <string name="login_sync_unreachable">Bilgisayara ulaşılamadı. Telefonunuzun aynı ağda ya da tailnet'te olduğundan emin olun ve tekrar deneyin.</string>
@@ -1019,7 +1019,7 @@
     <string name="library_sync_settings_from">%1$s ayarları</string>
     <string name="library_sync_settings_differ_desktop">Bunlar bu bilgisayarınkinden farklı:</string>
     <string name="library_sync_settings_differ_android">Bunlar bu telefonunkinden farklı:</string>
-    <string name="library_sync_apply_question">Uygulansın mı? SimpMusic yeniden başlar.</string>
+    <string name="library_sync_apply_question">Uygulansın mı? 白い熊 音楽乙 yeniden başlar.</string>
     <string name="library_sync_not_now">Şimdi değil</string>
     <string name="library_sync_apply_restart">Uygula ve yeniden başlat</string>
     <string name="library_sync_desktop_footer">SimpMusic bu bilgisayarda açıkken telefonlarınız, üzerlerinde SimpMusic açıldığında ve her 15 dakikada bir kendiliğinden senkronize olur. İndirmeler ve cihaz ayarları her cihazda kalır.</string>
@@ -1069,7 +1069,7 @@
     <string name="taste_regenerate">Yeniden oluştur</string>
     <string name="taste_share_title">Müzik zevkini paylaş</string>
     <string name="taste_card_title">Benim müzik zevkim</string>
-    <string name="taste_card_subtitle">SimpMusic'de 12 ay</string>
+    <string name="taste_card_subtitle">白い熊 音楽乙'de 12 ay</string>
     <string name="receipt_open">Dinleme fişi</string>
     <string name="receipt_share_title">Fişinizi paylaşın</string>
     <string name="receipt_order">%2$s için sipariş #%1$s</string>
@@ -1167,7 +1167,7 @@
     <string name="recognize_listening">Dinleniyor…</string>
     <string name="recognize_listening_hint">Telefonunuzu müziğin yakınına tutun</string>
     <string name="recognize_identifying">Tanımlanıyor...</string>
-    <string name="recognize_find">SimpMusic'de bul</string>
+    <string name="recognize_find">白い熊 音楽乙'de bul</string>
     <string name="recognize_listen_again">Tekrar dinle</string>
     <string name="recognize_no_match">Eşleşme bulunamadı</string>
     <string name="recognize_no_match_hint">Müziğe daha yakın olacak şekilde tekrar deneyin</string>
@@ -1175,7 +1175,7 @@
     <string name="recognize_failed_hint">İnternet bağlantınızı kontrol edin ve tekrar deneyin</string>
     <string name="recognize_try_again">Tekrar dene</string>
     <string name="recognize_mic_needed">Mikrofon erişimi gerekli</string>
-    <string name="recognize_mic_hint">SimpMusic çevrende çalmakta olan müziği bulmak için birkaç saniye dinleme yapar</string>
+    <string name="recognize_mic_hint">白い熊 音楽乙 çevrende çalmakta olan müziği bulmak için birkaç saniye dinleme yapar</string>
     <string name="recognize_allow_mic">Mikrofona izin ver</string>
     <string name="browser_login_youtube">YouTube</string>
     <string name="browser_login_description">%1$s oturumunu içe aktarmak için bir tarayıcı profili seçin. Yalnızca %1$s çerezleri içe aktarılır; tarayıcınız değişmez.</string>
