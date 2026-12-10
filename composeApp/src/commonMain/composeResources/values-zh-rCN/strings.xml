@@ -620,7 +620,7 @@
     <string name="backup_downloaded">备份已下载数据</string>
     <string name="backup_downloaded_description">备份所有已下载的歌曲数据</string>
     <string name="auto_backup">自动备份</string>
-    <string name="auto_backup_description">自动备份您的数据到 Downloads/白い熊 音楽乙 文件夹</string>
+    <string name="auto_backup_description">自动备份您的数据到 Downloads/shiroikuma-ongakuots 文件夹</string>
     <string name="backup_frequency">备份频率</string>
     <string name="daily">每天</string>
     <string name="weekly">每周</string>
@@ -805,7 +805,7 @@
     <string name="audio_output_hdmi">HDMI 特性</string>
     <string name="import_data">导入播放列表</string>
     <string name="import_playlists_from_other_apps">从另一个应用程序导入播放列表</string>
-    <string name="import_data_intro">导入可添加从 Spotify、Apple Music 或其他 YT Music 客户端应用转换的播放列表，包括来自 Spotify 或 Apple Music 链接的播放列表和专辑。\n转换工具：https://www.simpmusic.org/tools\n在 SimpMusic 中，只能导入我们自有格式的播放列表文件</string>
+    <string name="import_data_intro">导入可添加从 Spotify、Apple Music 或其他 YT Music 客户端应用转换的播放列表，包括来自 Spotify 或 Apple Music 链接的播放列表和专辑。\n转换工具：https://www.simpmusic.org/tools\n在 白い熊 音楽乙 中，只能导入我们自有格式的播放列表文件</string>
     <string name="import_reading_file">正在读取文件…</string>
     <string name="import_progress_matching">正在 YouTube Music 上查找歌曲：%1$d / %2$d</string>
     <string name="import_progress_songs">%1$d 首歌曲中的 %2$d 首</string>
@@ -869,14 +869,14 @@
     <string name="lt_room_code_incomplete">请输入由 %1$d 位字母和数字组成的房间码</string>
     <string name="lt_show_qr">显示二维码</string>
     <string name="lt_qr_title">扫码加入</string>
-    <string name="lt_qr_desc">在 SimpMusic 中扫码。手机已安装 SimpMusic 时，也可以用系统相机扫码。所有人必须连接同一个服务器。</string>
+    <string name="lt_qr_desc">在 白い熊 音楽乙 中扫码。手机已安装 白い熊 音楽乙 时，也可以用系统相机扫码。所有人必须连接同一个服务器。</string>
     <string name="lt_scan_qr">扫描二维码</string>
     <string name="lt_scan_qr_image">识别图片中的二维码</string>
     <string name="lt_scan_hint">将相机对准房间二维码</string>
     <string name="lt_scan_not_a_room">这不是一起听房间的二维码</string>
     <string name="lt_scan_unreadable">图片中未找到一起听房间的二维码</string>
-    <string name="lt_scan_camera_needed">SimpMusic 仅使用相机扫描房间二维码。</string>
-    <string name="lt_scan_camera_blocked">SimpMusic 的相机权限已关闭。请在系统设置中开启权限后扫码。</string>
+    <string name="lt_scan_camera_needed">白い熊 音楽乙 仅使用相机扫描房间二维码。</string>
+    <string name="lt_scan_camera_blocked">白い熊 音楽乙 的相机权限已关闭。请在系统设置中开启权限后扫码。</string>
     <string name="lt_already_in_room">加入其他房间前，请先退出当前房间</string>
     <string name="share_lyrics">分享歌词</string>
     <string name="share_lyrics_select_title">选择行</string>

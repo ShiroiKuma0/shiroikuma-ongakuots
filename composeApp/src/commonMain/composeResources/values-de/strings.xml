@@ -623,7 +623,7 @@
     <string name="backup_downloaded">Backup der heruntergeladenen Daten</string>
     <string name="backup_downloaded_description">Backup aller heruntergeladenen Songs</string>
     <string name="auto_backup">Automatisches Backup</string>
-    <string name="auto_backup_description">Sichere deine Daten automatisch in den Downloads/白い熊 音楽乙 Ordner</string>
+    <string name="auto_backup_description">Sichere deine Daten automatisch in den Downloads/shiroikuma-ongakuots Ordner</string>
     <string name="backup_frequency">Backup-Häufigkeit</string>
     <string name="daily">Täglich</string>
     <string name="weekly">Wöchentlich</string>
@@ -807,7 +807,7 @@
     <string name="audio_output_hdmi">HDMI</string>
     <string name="import_data">Playlists importieren</string>
     <string name="import_playlists_from_other_apps">Playlisten von einer anderen App importieren</string>
-    <string name="import_data_intro">Mit der Importfunktion kannst Du Playlists einlesen, die aus Spotify, Apple Music oder einer anderen YT Music-Client-App konvertiert wurden, auch Playlists und Alben aus einem Spotify- oder Apple Music-Link.\nKonvertierungstool: https://www.simpmusic.org/tools\nIn SimpMusic können nur Playlist-Dateien in unserem eigenen Format importiert werden</string>
+    <string name="import_data_intro">Mit der Importfunktion kannst Du Playlists einlesen, die aus Spotify, Apple Music oder einer anderen YT Music-Client-App konvertiert wurden, auch Playlists und Alben aus einem Spotify- oder Apple Music-Link.\nKonvertierungstool: https://www.simpmusic.org/tools\nIn 白い熊 音楽乙 können nur Playlist-Dateien in unserem eigenen Format importiert werden</string>
     <string name="import_reading_file">Datei wird gelesen…</string>
     <string name="import_progress_matching">Songs auf YouTube Music suchen: %1$d von %2$d</string>
     <string name="import_progress_songs">%1$d von %2$d Songs</string>
@@ -871,14 +871,14 @@
     <string name="lt_room_code_incomplete">Gib den Raumcode ein, %1$d Buchstaben und Ziffern</string>
     <string name="lt_show_qr">QR-Code anzeigen</string>
     <string name="lt_qr_title">Zum Beitreten scannen</string>
-    <string name="lt_qr_desc">Scanne ihn in SimpMusic oder mit der Kamera-App eines Handys, auf dem SimpMusic installiert ist. Alle müssen auf demselben Server sein.</string>
+    <string name="lt_qr_desc">Scanne ihn in 白い熊 音楽乙 oder mit der Kamera-App eines Handys, auf dem 白い熊 音楽乙 installiert ist. Alle müssen auf demselben Server sein.</string>
     <string name="lt_scan_qr">QR-Code scannen</string>
     <string name="lt_scan_qr_image">QR-Code aus einem Bild lesen</string>
     <string name="lt_scan_hint">Richte die Kamera auf den QR-Code des Raums</string>
     <string name="lt_scan_not_a_room">Dieser QR-Code gehört zu keinem Raum für Gemeinsam hören</string>
     <string name="lt_scan_unreadable">In diesem Bild wurde kein QR-Code für Gemeinsam hören gefunden</string>
-    <string name="lt_scan_camera_needed">SimpMusic nutzt die Kamera nur, um den QR-Code des Raums zu scannen.</string>
-    <string name="lt_scan_camera_blocked">Der Kamerazugriff ist für SimpMusic deaktiviert. Aktiviere ihn in den Einstellungen, um den Code zu scannen.</string>
+    <string name="lt_scan_camera_needed">白い熊 音楽乙 nutzt die Kamera nur, um den QR-Code des Raums zu scannen.</string>
+    <string name="lt_scan_camera_blocked">Der Kamerazugriff ist für 白い熊 音楽乙 deaktiviert. Aktiviere ihn in den Einstellungen, um den Code zu scannen.</string>
     <string name="lt_already_in_room">Verlasse diesen Raum, bevor du einem anderen beitrittst</string>
     <string name="share_lyrics">Songtext teilen</string>
     <string name="share_lyrics_select_title">Zeilen auswählen</string>
