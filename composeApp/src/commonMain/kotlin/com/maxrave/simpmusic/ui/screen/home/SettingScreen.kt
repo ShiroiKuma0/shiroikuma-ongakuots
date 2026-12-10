@@ -14,6 +14,7 @@ import simpmusic.composeapp.generated.resources.librefm
 import simpmusic.composeapp.generated.resources.scrobbling_summary_none
 import simpmusic.composeapp.generated.resources.scrobbling
 import com.maxrave.simpmusic.ui.navigation.destination.home.ScrobblingDestination
+import com.maxrave.simpmusic.shiroikuma.m3.Slider
 import com.maxrave.simpmusic.shiroikuma.SkDestructiveIf
 import com.maxrave.simpmusic.shiroikuma.SkWhite
 import com.maxrave.simpmusic.shiroikuma.SkLightGray
@@ -74,7 +75,6 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TopAppBar
