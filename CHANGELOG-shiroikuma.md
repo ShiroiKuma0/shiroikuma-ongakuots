@@ -12,6 +12,20 @@ upstream commit the build sits on, and `NNN` restarts at `+000` on every new pin
 `versionCode` is a plain number, one higher with every build; builds up to `+020` used
 `<upstream code> * 10000 + <build>` instead.
 
+## Unreleased
+
+### 白い熊 音楽乙
+
+- **Upstream sync.** The pin moves from `be0b1980` to `db8a0340` (both 2026-12-10): 1 upstream
+  commit in the app and none in `core`. Upstream is still 2.7.0 / 64. The build counter restarts at
+  `+000`. Nothing changes in the Android app.
+
+### Upstream SimpMusic be0b1980..db8a0340
+
+- **iOS builds take their version from the version catalog** (`db8a0340`). An Xcode build phase
+  writes `version-name` and `version-code` from `gradle/libs.versions.toml` into the built
+  `Info.plist`, so an IPA no longer reports 1.0. iOS only; the Android app is untouched.
+
 ## 2.7.0+2026-12-10.10-25.gbe0b1980+000 — 2026-12-10
 
 ### 白い熊 音楽乙
