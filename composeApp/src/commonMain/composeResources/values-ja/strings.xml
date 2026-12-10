@@ -637,6 +637,10 @@
     <string name="update_channel">更新チャンネル</string>
     <string name="enable_liquid_glass_effect">Liquid Glassを有効にする (BETA)</string>
     <string name="enable_liquid_glass_effect_description">iOSのLiquid Glass効果を一部の箇所で有効にします (Android 13以上)</string>
+    <string name="liquid_glass_look">Liquid Glassの見た目</string>
+    <string name="liquid_glass_look_description">ガラスをより透明に、またはより濃くします</string>
+    <string name="liquid_glass_clear">透明</string>
+    <string name="liquid_glass_tinted">濃いめ</string>
     <string name="scroll_long_text">長い文字を流して表示</string>
     <string name="scroll_long_text_description">行に収まらない曲名や名前を横に流して表示します。無効にすると動きません</string>
     <string name="your_library">あなたのライブラリ</string>
