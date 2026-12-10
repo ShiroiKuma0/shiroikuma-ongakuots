@@ -623,7 +623,7 @@
     <string name="backup_downloaded">Säkerhetskopiera hämtade data</string>
     <string name="backup_downloaded_description">Säkerhetskopiera data för alla hämtade låtar</string>
     <string name="auto_backup">Automatisk säkerhetskopiering</string>
-    <string name="auto_backup_description">Säkerhetskopiera dina data automatiskt till mappen Downloads/SimpMusic</string>
+    <string name="auto_backup_description">Säkerhetskopiera dina data automatiskt till mappen Downloads/shiroikuma-ongakuots</string>
     <string name="backup_frequency">Intervall för säkerhetskopiering</string>
     <string name="daily">Dagligen</string>
     <string name="weekly">Varje vecka</string>
@@ -807,7 +807,7 @@
     <string name="audio_output_hdmi">HDMI</string>
     <string name="import_data">Importera spellistor</string>
     <string name="import_playlists_from_other_apps">Importera spellistor från en annan app</string>
-    <string name="import_data_intro">Du kan importera spellistor som konverterats från Spotify, Apple Music eller en annan YouTube Music-klient, inklusive spellistor och album från en Spotify- eller Apple Music-länk.\nKonverteringsverktyg: https://www.simpmusic.org/tools\nI SimpMusic kan bara spellistfiler i vårt eget format importeras</string>
+    <string name="import_data_intro">Du kan importera spellistor som konverterats från Spotify, Apple Music eller en annan YouTube Music-klient, inklusive spellistor och album från en Spotify- eller Apple Music-länk.\nKonverteringsverktyg: https://www.simpmusic.org/tools\nI 白い熊 音楽乙 kan bara spellistfiler i vårt eget format importeras</string>
     <string name="import_reading_file">Läser filen…</string>
     <string name="import_progress_matching">Söker efter låtar på YouTube Music: %1$d av %2$d</string>
     <string name="import_progress_songs">Låtar: %1$d av %2$d</string>
@@ -871,14 +871,14 @@
     <string name="lt_room_code_incomplete">Ange rumskoden, %1$d bokstäver och siffror</string>
     <string name="lt_show_qr">Visa QR-kod</string>
     <string name="lt_qr_title">Skanna för att gå med</string>
-    <string name="lt_qr_desc">Skanna den i SimpMusic, eller med kameraappen på en telefon där SimpMusic är installerat. Alla måste vara på samma server.</string>
+    <string name="lt_qr_desc">Skanna den i 白い熊 音楽乙, eller med kameraappen på en telefon där 白い熊 音楽乙 är installerat. Alla måste vara på samma server.</string>
     <string name="lt_scan_qr">Skanna QR-kod</string>
     <string name="lt_scan_qr_image">Läs QR-kod från en bild</string>
     <string name="lt_scan_hint">Rikta kameran mot rummets QR-kod</string>
     <string name="lt_scan_not_a_room">Den QR-koden hör inte till något rum i Lyssna tillsammans</string>
     <string name="lt_scan_unreadable">Ingen QR-kod för Lyssna tillsammans hittades i bilden</string>
-    <string name="lt_scan_camera_needed">SimpMusic använder kameran bara för att skanna rummets QR-kod.</string>
-    <string name="lt_scan_camera_blocked">Kameraåtkomst är avstängd för SimpMusic. Slå på den i Inställningar för att skanna koden.</string>
+    <string name="lt_scan_camera_needed">白い熊 音楽乙 använder kameran bara för att skanna rummets QR-kod.</string>
+    <string name="lt_scan_camera_blocked">Kameraåtkomst är avstängd för 白い熊 音楽乙. Slå på den i Inställningar för att skanna koden.</string>
     <string name="lt_already_in_room">Lämna det här rummet innan du går med i ett annat</string>
     <string name="share_lyrics">Dela låttext</string>
     <string name="share_lyrics_select_title">Markera rader</string>
