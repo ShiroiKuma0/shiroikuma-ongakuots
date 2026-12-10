@@ -12,6 +12,33 @@ upstream commit the build sits on, and `NNN` restarts at `+000` on every new pin
 `versionCode` is a plain number, one higher with every build; builds up to `+020` used
 `<upstream code> * 10000 + <build>` instead.
 
+## Unreleased
+
+### 白い熊 音楽乙
+
+- **Upstream sync.** The pin moves from `5f4321aa` (2026-12-09) to `be0b1980` (2026-12-10): 2
+  upstream commits in the app and 1 in `core`. Upstream is still 2.7.0 / 64. The build counter
+  restarts at `+000`.
+- **The new “Liquid glass look” slider is themed and translated.** It takes the family's slider
+  (`apply_imports.py`), its glass veil reads the role-backed black and white, and its four strings
+  have their Japanese. It shows only while liquid glass is on, that is with “Flat surfaces instead
+  of liquid glass” turned off under Fork behaviour.
+- **The usage statistics stay inert** on this FOSS build, as before.
+
+### Upstream SimpMusic 5f4321aa..be0b1980
+
+- **Liquid glass look slider** (`be0b1980`). Settings › User interface gets a Clear ↔ Tinted slider
+  under the liquid glass switch, after iOS 27's Appearance › Liquid Glass, shown only while glass
+  is on. The middle is the look glass always had; towards Clear the blur and the veil thin out,
+  towards Tinted the glass frosts over. The glass on screen follows the thumb while it is dragged,
+  and the value is stored on release.
+- **Usage statistics send no country of the app's own any more** (`245447a1`, Full builds only).
+  The daily lookup of the country YouTube places the connection in is removed, and the settings
+  report gains the slider's value. In `core` (`66ff6a4`) `detectedCountry()` and
+  `getYouTubeCountry()` are deleted with it.
+- **iOS** sends an `app.open` transaction per launch and turns on `sendDefaultPii`, like Android
+  and Desktop (`245447a1`). Not built here.
+
 ## 2.7.0+2026-12-09.16-54.g5f4321aa+000 — 2026-12-09
 
 ### 白い熊 音楽乙
