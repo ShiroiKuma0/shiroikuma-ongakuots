@@ -280,18 +280,18 @@ object LiquidGlassLook {
 internal fun DrawScope.drawGlassVeil(
     isDark: Boolean,
     base: Float,
-    color: Color = if (isDark) Color.Black else Color.White,
+    color: Color = if (isDark) SkBlack else SkWhite,
 ) {
     val clear = base * lerp(1f, 0.3f, LiquidGlassLook.clearing)
     val frost = LiquidGlassLook.frosting
-    if (!isDark && color == Color.White) {
+    if (!isDark && color == SkWhite) {
         drawRect(color.copy(alpha = lerp(clear, maxOf(base, TINTED_LIGHT_ALPHA), frost)))
         return
     }
     drawRect(color.copy(alpha = clear * (1f - frost)))
     if (frost > 0f) {
         drawRect(
-            if (isDark) TintedDarkVeil.copy(alpha = TINTED_DARK_ALPHA * frost) else Color.White.copy(alpha = TINTED_LIGHT_ALPHA * frost),
+            if (isDark) TintedDarkVeil.copy(alpha = TINTED_DARK_ALPHA * frost) else SkWhite.copy(alpha = TINTED_LIGHT_ALPHA * frost),
         )
     }
 }
