@@ -12,6 +12,39 @@ upstream commit the build sits on, and `NNN` restarts at `+000` on every new pin
 `versionCode` is a plain number, one higher with every build; builds up to `+020` used
 `<upstream code> * 10000 + <build>` instead.
 
+## Unreleased
+
+### 白い熊 音楽乙
+
+- **Upstream sync.** The pin moves from `db8a0340` to `d71f3064` (both 2026-12-10): 1 upstream
+  commit in the app and 1 in `core` (`66ff6a4` → `2cf99ec`). Upstream is still 2.7.0 / 64. The
+  build counter restarts at `+000`.
+- **Upstream's Crowdin pull is de-branded in every locale.** About 11 000 new translated lines
+  arrived (Arabic, Azerbaijani, Bulgarian, Catalan, Persian, Finnish, Hindi, Dutch, Portuguese,
+  Thai and more now translated in full); every string whose English reads “白い熊 音楽乙” says so in
+  every language too. The names of upstream's own services (SimpMusic Lyrics, SimpMusic Charts)
+  stay.
+- **The automatic backup's description names the real directory** —
+  `Downloads/shiroikuma-ongakuots` — in every language; several translations said
+  `Downloads/SimpMusic` or `Downloads/白い熊 音楽乙`.
+- **Japanese**: our own translations stay where upstream now ships its own for the same keys (the
+  ListenBrainz, Listen Together QR, analytics calendar and milestones, AI-artist, liquid-glass and
+  system-font strings); upstream's reworded import description and its two new import strings are
+  taken.
+
+### Upstream SimpMusic db8a0340..d71f3064
+
+- **Import playlists from a Spotify or Apple Music link file** (`d71f3064`, `core` `2cf99ec`).
+  Settings › Import playlists also accepts the file simpmusic.org's link converter writes for a
+  Spotify or Apple Music playlist or album: every track is looked up on YouTube Music by title,
+  artist and length (never just the top hit), with a “Finding songs on YouTube Music” progress bar
+  that can be cancelled, since nothing is written until the search ends. Tracks not found are left
+  out and counted in the result.
+- **Translations synced from Crowdin** for 30 locales.
+- **The mini player asks for 30 frames a second** while it is the only thing moving — meant for iOS,
+  where every frame redraws the whole window; on Android it is only a preference.
+- **iOS** drops download marks whose file is gone. Not built here.
+
 ## 2.7.0+2026-12-10.12-31.gdb8a0340+000 — 2026-12-10
 
 ### 白い熊 音楽乙
