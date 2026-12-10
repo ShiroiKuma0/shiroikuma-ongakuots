@@ -629,7 +629,7 @@
     <string name="backup_downloaded">Резервное копирование загруженных данных</string>
     <string name="backup_downloaded_description">Резервное копирование всех загруженных данных песен</string>
     <string name="auto_backup">Авторезервирование</string>
-    <string name="auto_backup_description">Автоматически сохранять резервные копии данных в папку Downloads/白い熊 音楽乙</string>
+    <string name="auto_backup_description">Автоматически сохранять резервные копии данных в папку Downloads/shiroikuma-ongakuots</string>
     <string name="backup_frequency">Частота резервного копирования</string>
     <string name="daily">Ежедневно</string>
     <string name="weekly">Еженедельно</string>
@@ -814,7 +814,7 @@
     <string name="audio_output_hdmi">HDMI</string>
     <string name="import_data">Импортировать плейлист</string>
     <string name="import_playlists_from_other_apps">Импортирует плейлисты из других приложений</string>
-    <string name="import_data_intro">Импорт добавляет плейлисты, сконвертированные из Spotify, Apple Music или другого клиента YT Music, включая плейлисты и альбомы по ссылке Spotify или Apple Music.\nИнструмент для конвертации: https://www.simpmusic.org/tools\nВ SimpMusic можно импортировать только файлы плейлистов в нашем собственном формате</string>
+    <string name="import_data_intro">Импорт добавляет плейлисты, сконвертированные из Spotify, Apple Music или другого клиента YT Music, включая плейлисты и альбомы по ссылке Spotify или Apple Music.\nИнструмент для конвертации: https://www.simpmusic.org/tools\nВ 白い熊 音楽乙 можно импортировать только файлы плейлистов в нашем собственном формате</string>
     <string name="import_reading_file">Чтение файла…</string>
     <string name="import_progress_matching">Поиск песен в YouTube Music: %1$d из %2$d</string>
     <string name="import_progress_songs">%1$d из %2$d песен</string>
@@ -878,14 +878,14 @@
     <string name="lt_room_code_incomplete">Введите код комнаты: %1$d символов, буквы и цифры</string>
     <string name="lt_show_qr">Показать QR-код</string>
     <string name="lt_qr_title">Отсканируйте, чтобы присоединиться</string>
-    <string name="lt_qr_desc">Отсканируйте его в SimpMusic или камерой телефона, на котором установлен SimpMusic. Все должны быть на одном сервере.</string>
+    <string name="lt_qr_desc">Отсканируйте его в 白い熊 音楽乙 или камерой телефона, на котором установлен 白い熊 音楽乙. Все должны быть на одном сервере.</string>
     <string name="lt_scan_qr">Сканировать QR-код</string>
     <string name="lt_scan_qr_image">Считать QR-код с изображения</string>
     <string name="lt_scan_hint">Наведите камеру на QR-код комнаты</string>
     <string name="lt_scan_not_a_room">Этот QR-код не ведёт в комнату Listen Together</string>
     <string name="lt_scan_unreadable">На изображении не найден QR-код Listen Together</string>
-    <string name="lt_scan_camera_needed">SimpMusic использует камеру только для сканирования QR-кода комнаты.</string>
-    <string name="lt_scan_camera_blocked">Доступ к камере для SimpMusic отключён. Включите его в настройках, чтобы отсканировать код.</string>
+    <string name="lt_scan_camera_needed">白い熊 音楽乙 использует камеру только для сканирования QR-кода комнаты.</string>
+    <string name="lt_scan_camera_blocked">Доступ к камере для 白い熊 音楽乙 отключён. Включите его в настройках, чтобы отсканировать код.</string>
     <string name="lt_already_in_room">Покиньте эту комнату, прежде чем присоединиться к другой</string>
     <string name="share_lyrics">Поделиться текстом</string>
     <string name="share_lyrics_select_title">Выбор строк</string>
