@@ -12,6 +12,26 @@ upstream commit the build sits on, and `NNN` restarts at `+000` on every new pin
 `versionCode` is a plain number, one higher with every build; builds up to `+020` used
 `<upstream code> * 10000 + <build>` instead.
 
+## Unreleased
+
+### 白い熊 音楽乙
+
+- **Upstream sync.** The pin moves from `d71f3064` (2026-12-10) to `9b722042` (2026-12-11): 2
+  upstream commits in the app and 3 in `core` (`2cf99ec` → `30ff785`). Upstream is still 2.7.0 /
+  64. The build counter restarts at `+000`. The rebase was clean; no new user-visible strings.
+
+### Upstream SimpMusic d71f3064..9b722042
+
+- **Player cache limits of 16 GB and 32 GB** (`core` `d3c5a18`, PR #52 by Phoenix1808). Settings ›
+  Storage › player cache size gains two steps between 8 GB and ∞.
+- **iOS sheets get one corner radius fitted to the screen** (`9b722042`, `iosSheetCorner()` in
+  `ModalBottomSheet.kt`). Android keeps its concentric corners; nothing changes here.
+- **iOS** shows its Documents as a “SimpMusic” directory in the Files app, holding the automatic
+  backups and downloads, and moves the app's own data to Application Support (`9b722042`, `core`
+  `30ff785`); automatic backups no longer pop up the export sheet; login WebViews keep YouTube's
+  universal links inside them; the IPA is signed ad hoc so sideloaders install over an Xcode build,
+  and the Swift side moves to Swift 6 (`f4a4b745`). Not built here.
+
 ## 2.7.0+2026-12-10.17-41.gd71f3064+000 — 2026-12-10
 
 ### 白い熊 音楽乙
