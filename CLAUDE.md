@@ -73,7 +73,7 @@ impossible from this repo alone, so `maxrave-dev/core` is forked as well (白い
   `…/android-keystores/`. The repo reads it from a **gitignored** `keystore.properties` — no secret
   ever enters git.
 - **Toolchain**: JDK 21, SDK platform-37.2 + build-tools 37.x, Gradle 9.8.1 wrapper, AGP 9.5.3,
-  Kotlin 2.4.21, Compose Multiplatform 1.13.0-rc01 (as of the 2026-11-29 sync). Export `JAVA_HOME` / `ANDROID_HOME` in every invocation (the non-interactive shell
+  Kotlin 2.5.0, Compose Multiplatform 1.13.0 (as of the 2026-12-12 sync). Export `JAVA_HOME` / `ANDROID_HOME` in every invocation (the non-interactive shell
   does not source the profile).
 
 ## Fork identity (the standing customization layer)
