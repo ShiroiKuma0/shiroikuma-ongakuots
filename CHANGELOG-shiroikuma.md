@@ -12,6 +12,36 @@ upstream commit the build sits on, and `NNN` restarts at `+000` on every new pin
 `versionCode` is a plain number, one higher with every build; builds up to `+020` used
 `<upstream code> * 10000 + <build>` instead.
 
+## Unreleased
+
+### 白い熊 音楽乙
+
+- **Upstream sync onto SimpMusic 2.8.0.** The pin moves from `9b722042` (2026-12-11) to
+  `d119b35b` (2026-12-12): 10 upstream commits in the app and 3 in `core` (`30ff785` →
+  `7f5fa88`). Upstream's version moves from 2.7.0 / 64 to 2.8.0 / 65. The build counter restarts
+  at `+000`. The rebase met only the README (ours kept) and the `core` pointer; no new
+  user-visible strings.
+
+### Upstream SimpMusic 9b722042..d119b35b (2.8.0)
+
+- **Kotlin 2.5.0 and Compose Multiplatform 1.13.0 stable** (`693fff1a`, `2c8fe970`): KSP 2.3.15,
+  material3 1.5.0, `compose-bom` 2026.11.01 — the whole app is built with a new compiler and the
+  stable UI toolkit.
+- **Newer stream extractors** (`693fff1a`): PipePipe `78e6f0d162`, BravePipe `405cae1209`.
+- **Dependency updates** (`ddd09a7a`): coil 3.7.0, haze 2.2.0, liquid glass (backdrop) 2.0.2,
+  QuickJS 1.1.3, Kermit 2.2.1, Kotaml 0.114.0, Sentry 8.68.0 (not in the FOSS build).
+- **The Lyricsfile reader is rebuilt for Kotaml 0.114** (`core` `49a0ecf`), so LRCLIB's
+  word-synced lyrics keep parsing.
+- **Discord Rich Presence loads its logo from `api.simpmusic.org`** (`core` `3baf76b`).
+- **iOS** syncs over CIO so App Transport Security no longer blocks pairing, retries through the
+  Local Network alert (`core` `7f5fa88`), and runs Smart downloads when the app opens
+  (`95055d86`). Not built here.
+- Version 2.8.0 / 65 with its store changelogs, a README rewrite and a new dependency graph, and
+  the iOS IPA built in the release workflow (`ddd09a7a`, `06857e4d`…`d119b35b`). The 2.8.0
+  features listed in upstream's release notes (ListenBrainz, Kilo translation, the listening
+  calendar, playlist import, AI-artist skip, Listen Together QR codes, the liquid glass slider,
+  16/32 GB cache) already reached us through earlier syncs.
+
 ## 2.7.0+2026-12-11.09-29.g9b722042+000 — 2026-12-11
 
 ### 白い熊 音楽乙
