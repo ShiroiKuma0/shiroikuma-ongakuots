@@ -12,6 +12,59 @@ upstream commit the build sits on, and `NNN` restarts at `+000` on every new pin
 `versionCode` is a plain number, one higher with every build; builds up to `+020` used
 `<upstream code> * 10000 + <build>` instead.
 
+## Unreleased
+
+### 白い熊 音楽乙
+
+- **Upstream sync** (build `2.8.0+2026-12-13.06-15.g0f3dc8cc+000`). The pin moves from `d119b35b`
+  (2026-12-12) to `0f3dc8cc` (2026-12-13): 2 upstream commits in the app and 2 in `core`
+  (`7f5fa88` → `7db5622`). Upstream's version stays at 2.8.0 / 65. The build counter restarts
+  at `+000`.
+- **Text size works with the 白い熊 音楽乙 UI typography.** Upstream's new Small / Default / Large
+  setting scales every style that `typo()` returns, our font, size and weight from the UI page
+  included, so the two multiply instead of one overriding the other.
+- **The fork's lyric colours stay on Apple Music-style lyrics.** Upstream now draws the words
+  still to come in see-through white. With our theme on, they stay the house yellow and the
+  sung part goes white; with it off, upstream's new colours apply.
+- **The new block, lyrics-sources and Find other lyrics sheets** take the house widgets and
+  colours.
+- **Japanese** for all 38 new strings (the block list, lyrics sources, Find other lyrics,
+  sleep timer by songs, Pause when muted, Resume long tracks, Skip disliked songs, recognition
+  history, text size). The three new source names and the eight new language names stay
+  untranslated, as the existing ones do.
+
+### Upstream SimpMusic d119b35b..0f3dc8cc
+
+- **Lyrics sources in your own order** (`9b3944c8`, `core` `8f392f0`). The single “Main lyrics
+  provider” becomes a list of all eight sources, which you can reorder and switch off one by
+  one. The app asks them from the top. “Prefer word by word” keeps looking further down when a
+  source has only line-synced lyrics.
+- **Find other lyrics** in the song menu searches every source that is on, and the copy you
+  pick stays with that song until you go back to automatic lyrics (database v30).
+- **Three new lyrics sources: lrc.red, KuGou and NetEase.** All three are unofficial; KuGou
+  and NetEase credits at the start of a song are dropped.
+- **Word-timed TTML syllables are joined into words**, so BetterLyrics no longer splits
+  “beau ti ful” into three words.
+- **Romanization for eight more languages**: Bengali, Gujarati, Tamil, Telugu, Kannada,
+  Malayalam, Greek and Georgian.
+- **Text size** in Settings › Interface: Small (90%), Default or Large (110%), for the whole
+  app.
+- **Block a song or an artist** from the song menu (`0f3dc8cc`, `core` `7db5622`). Blocked songs
+  and artists stay out of radio, Endless queue, Home and the More pages; playlists, albums,
+  search and artist pages are unaffected. The list is in Settings (database v31).
+- **Skip disliked songs** (off by default): the app now keeps YouTube's own rating of each
+  song, skips the ones you disliked, and still plays one you tap yourself. The dislike row in
+  the song menu can now also remove a dislike.
+- **Pause when muted** (off by default): playback pauses when the volume reaches zero and
+  resumes when it comes back.
+- **Resume podcasts and long tracks** (on by default): podcasts and tracks of 10 minutes or
+  more start where you left off; the 200 newest positions are kept.
+- **Sleep timer by songs, End of queue and End of album**: the stop follows pauses, seeks and
+  speed changes, and the last track does not crossfade into the next.
+- **Recognition history**: the 200 newest recognized songs, behind a button in the
+  recognition sheet.
+- **Upcoming lyric lines are easier to read** in the Apple Music-style lyrics.
+
 ## 2.8.0+2026-12-12.07-15.gd119b35b+000 — 2026-12-12
 
 ### 白い熊 音楽乙
