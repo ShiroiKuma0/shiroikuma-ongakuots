@@ -88,7 +88,7 @@ internal val AppleMusicPendingWordColor: Color
         // shiroikuma fork: the fork's lyric inversion applies here exactly as in the Classic
         // renderer — the part NOT yet sung is the house yellow and the sung part goes white, so
         // the wipe reads as white travelling across yellow rather than grey lighting up.
-        return if (ui.enabled) ui.c(ColorSlot.TEXT) else Color.White.copy(alpha = 0.55f)
+        return if (ui.enabled) ui.c(ColorSlot.TEXT) else SkWhite.copy(alpha = 0.55f)
     }
 
 /** The sung half of the wipe, and the line being sung. LYRIC_ACTIVE — white by default. */
@@ -183,7 +183,7 @@ internal val AppleMusicRomanizedColor: Color
 internal val AppleMusicInactiveLineColor: Color
     @Composable get() {
         val ui = LocalOngakuUi.current
-        return if (ui.enabled) ui.c(ColorSlot.TEXT) else Color.White.copy(alpha = 0.6f)
+        return if (ui.enabled) ui.c(ColorSlot.TEXT) else SkWhite.copy(alpha = 0.6f)
     }
 
 // Passing this to a rich-synced line is what ENABLES AMLL's emphasis maths in AnimatedWord; the
