@@ -589,8 +589,8 @@ fun FullscreenLyricsContent(
                                                     sliderState = sliderState,
                                                     colors =
                                                         SliderDefaults.colors().copy(
-                                                            thumbColor = Color.White,
-                                                            activeTrackColor = Color.White,
+                                                            thumbColor = skOnPlayer(),
+                                                            activeTrackColor = skOnPlayer(),
                                                             inactiveTrackColor = Color.Transparent,
                                                         ),
                                                     thumbTrackGapSize = 0.dp,

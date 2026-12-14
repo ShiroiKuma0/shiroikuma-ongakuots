@@ -1,5 +1,7 @@
 package com.maxrave.simpmusic.ui.screen.player.content
 
+import com.maxrave.simpmusic.shiroikuma.SkWhite
+import com.maxrave.simpmusic.shiroikuma.SkBlack
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.animation.core.LinearEasing
@@ -81,8 +83,8 @@ internal fun rememberCrossfadeLight(coverColor: () -> Color): State<Color> {
 /** The palette gives a cover's dark swatch. As light it keeps the hue, at full brightness and paler. */
 private fun Color.toLight(): Color {
     val peak = maxOf(red, green, blue)
-    if (peak < 0.02f) return Color.White
-    return lerp(Color(red / peak, green / peak, blue / peak), Color.White, LIGHT_PALENESS)
+    if (peak < 0.02f) return SkWhite
+    return lerp(Color(red / peak, green / peak, blue / peak), SkWhite, LIGHT_PALENESS)
 }
 
 /**
@@ -147,7 +149,7 @@ private fun CrossfadeWord(
 ) {
     val word = stringResource(Res.string.crossfading)
     // Close to white, with a hint of the light's colour.
-    val lit = lerp(Color.White, light.value, LIT_TINT)
+    val lit = lerp(SkWhite, light.value, LIT_TINT)
     val glowRadius = with(LocalDensity.current) { style.fontSize.toPx() * WORD_GLOW_EM }
     Box {
         Text(text = word, style = style, color = lit.copy(alpha = WORD_DIM_ALPHA), maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -269,7 +271,7 @@ private fun CrossfadeCover(url: String?) {
                     val gap = COVER_GAP.toPx()
                     val corner = COVER_CORNER.toPx() + gap
                     drawRoundRect(
-                        color = Color.Black,
+                        color = SkBlack,
                         topLeft = Offset(-gap, -gap),
                         size = Size(size.width + gap * 2, size.height + gap * 2),
                         cornerRadius = CornerRadius(corner, corner),
@@ -337,7 +339,7 @@ private val PassingLightStops: Array<Pair<Float, Color>> =
             val behind = LIGHT_WAKE * (1f - i.toFloat() / WAKE_STOPS)
             val end = exp(-LIGHT_WAKE / LIGHT_WAKE_FADE)
             val alpha = (exp(-behind / LIGHT_WAKE_FADE) - end) / (1f - end)
-            (LIGHT_WAKE - behind) / (LIGHT_WAKE + LIGHT_AHEAD) to Color.Black.copy(alpha = alpha)
+            (LIGHT_WAKE - behind) / (LIGHT_WAKE + LIGHT_AHEAD) to SkBlack.copy(alpha = alpha)
         }
     }
 private const val WAKE_STOPS = 8
