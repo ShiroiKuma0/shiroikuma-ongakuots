@@ -12,7 +12,7 @@ upstream commit the build sits on, and `NNN` restarts at `+000` on every new pin
 `versionCode` is a plain number, one higher with every build; builds up to `+020` used
 `<upstream code> * 10000 + <build>` instead.
 
-## Unreleased
+## 2.8.0+2026-12-13.17-26.g0659635a+000 — 2026-12-14
 
 ### 白い熊 音楽乙
 
