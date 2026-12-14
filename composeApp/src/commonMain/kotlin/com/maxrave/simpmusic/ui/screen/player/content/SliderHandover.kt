@@ -1,5 +1,6 @@
 package com.maxrave.simpmusic.ui.screen.player.content
 
+import com.maxrave.simpmusic.shiroikuma.SkWhite
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animate
@@ -148,7 +149,7 @@ internal fun HandoverHalo(
                     if (strength <= 0f) return@onDrawBehind
                     val end = size.width * handover.shown(latestFraction).coerceIn(0f, 1f)
                     drawHalo(wide, light.value, half, reach, end, strength)
-                    drawHalo(tight, Color.White, half, reach, end, strength)
+                    drawHalo(tight, SkWhite, half, reach, end, strength)
                 }
             },
     )
