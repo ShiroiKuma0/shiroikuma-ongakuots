@@ -12,6 +12,40 @@ upstream commit the build sits on, and `NNN` restarts at `+000` on every new pin
 `versionCode` is a plain number, one higher with every build; builds up to `+020` used
 `<upstream code> * 10000 + <build>` instead.
 
+## Unreleased
+
+### 白い熊 音楽乙
+
+- **Upstream sync** (build `2.8.0+2026-12-13.17-26.g0659635a+000`). The pin moves from `0f3dc8cc`
+  (2026-12-13 06:15) to `0659635a` (2026-12-13 17:26): 3 upstream commits in the app and 1 in
+  `core` (`7db5622` → `a2fcc46`). Upstream's version stays at 2.8.0 / 65; the database moves to
+  v32 (two new tables, migrated by itself). The build counter restarts at `+000`.
+- **The seek bar keeps the house colours.** Upstream removed the player's shared seek-bar colour
+  with its crossfade rainbow; the Classic player's bar takes the PROGRESS colour again, and the
+  fullscreen lyrics page's bar the player's text colour, as before.
+- **The new equalizer, effects, crossfade label and slider handover** take the house widgets and
+  colours (`apply_imports.py`).
+- **Japanese** for all 32 new strings (saved presets, a curve per device, chorus and flanger,
+  distortion, crossfeed, night mode, mono and balance).
+
+### Upstream SimpMusic 0f3dc8cc..0659635a
+
+- **Saved equalizer presets and a curve per output** (`0659635a`, `core` `a2fcc46`). Your own
+  curves can be saved, named and deleted; with “Separate curve for each device” on, each output
+  (headphones, speaker, Bluetooth) keeps its own curve, and the panel says which one is being
+  edited.
+- **Five more audio effects**, all off by default: chorus and flanger, distortion, crossfeed
+  (bs2b, for headphones), night mode (lifts the quiet parts) and mono with balance.
+- **Now Playing no longer redraws itself every frame** (`826c5d9d`). A never-ending rainbow hue
+  recomposed the whole player in every style, paused or playing; phones ran hot with the player
+  open.
+- **A new crossfade look**: the two covers change places beside a lit “Crossfading” label, and
+  the outgoing song's bar runs back to the incoming song's place.
+- **Still backdrops are blurred once**, on a background thread (Apple Music frosted cover and
+  mesh, SoundCloud's lower cover, the band over animated artwork).
+- Desktop: no crash when the window turns narrow with liquid glass on; the Linux mpv slice gains
+  `flanger`. iOS: the 60 fps cap is gone, and backups are compressed (`2bf98ba4`).
+
 ## 2.8.0+2026-12-13.06-15.g0f3dc8cc+000 — 2026-12-13
 
 ### 白い熊 音楽乙

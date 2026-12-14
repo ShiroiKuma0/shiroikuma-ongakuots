@@ -2087,8 +2087,8 @@ internal fun ColumnScope.SpotifyPlaybackControls(
                             sliderState = sliderState,
                             colors =
                                 SliderDefaults.colors().copy(
-                                    thumbColor = Color.White,
-                                    activeTrackColor = Color.White,
+                                    thumbColor = skProgress(SkWhite),
+                                    activeTrackColor = skProgress(SkWhite),
                                     inactiveTrackColor = Color.Transparent,
                                 ),
                             thumbTrackGapSize = 0.dp,
@@ -2113,8 +2113,8 @@ internal fun ColumnScope.SpotifyPlaybackControls(
                             },
                         colors =
                             SliderDefaults.colors().copy(
-                                thumbColor = Color.White,
-                                activeTrackColor = Color.White,
+                                thumbColor = skProgress(SkWhite),
+                                activeTrackColor = skProgress(SkWhite),
                                 inactiveTrackColor = Color.Transparent,
                             ),
                         enabled = true,
