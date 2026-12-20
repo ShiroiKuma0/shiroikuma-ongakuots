@@ -38,6 +38,40 @@ upstream commit the build sits on, and `NNN` restarts at `+000` on every new pin
   - **UI page:** a new section “Filters” — the frames, the glow, the share bar's height and
     dimming, the badge, and the colours of every part, with a preview; “Reset filter order” in
     Maintenance. Open state, size, order and pins are kept per screen and travel in the export.
+- **Upstream sync** (build `2.9.0+2026-12-19.06-27.ga48c6881+000`). The pin moves from `0659635a`
+  (2026-12-13 17:26) to `a48c6881` (2026-12-19 06:27): 7 upstream commits in the app and 3 in
+  `core` (`a2fcc46` → `1670c8c`). Upstream's version moves to 2.9.0 / 66. The build counter
+  restarts at `+000`.
+- **Help & feedback removed.** Upstream's new links to SimpMusic's Discord, GitHub issues and
+  Reddit — in the Home avatar menu and at the top of Settings — are taken out, like the rest of
+  upstream's promotion.
+- **The new screens** (Media quality, Secure DNS, the download card, the date-range dialog, “You
+  and the artist”) take the house widgets and colours (`apply_imports.py`).
+- **Japanese** for all 73 new strings; “Downloaded music only” names 白い熊 音楽乙, not SimpMusic.
+
+### Upstream SimpMusic `0659635a` → `a48c6881` (2.9.0)
+
+- **Downloaded music only**: a switch that keeps the app off the internet, so only downloaded
+  songs play.
+- **Secure DNS**: names are looked up over HTTPS through Cloudflare, Google, AdGuard, Quad9 or a
+  server of your own, with no fallback to plain DNS.
+- **Proxy**: covers every connection — playback, downloads and images — and applies without a
+  restart.
+- **Media quality**: audio and video quality set separately for Wi-Fi, mobile data and downloads;
+  smaller artwork on mobile data.
+- **Downloaded playlists pick up new songs**, checked at most every 6 hours (on Wi-Fi on phones).
+- **Pause all, Resume and Retry**: a card at the top of Library → Downloaded.
+- **Analytics**: top genres, listening sessions and a custom date range; a song's info sheet lists
+  its genres.
+- **You and <artist>**: the artist page shows your plays, listening time, first play and most
+  played song.
+- **Share as image**: songs, albums, playlists, local playlists and artists as a picture card.
+- **YouTube transcript for videos** and **auto-generated captions**: two switches.
+- **Pause when muted** on Android and Desktop.
+- **Audio analysis**: with “Help build lyrics database” on (off by default), a listened song
+  also sends its loudness, length, BPM, key and genres to SimpMusic Lyrics.
+- Fixed: Endless queue stopped at the end of Favorites, Downloaded and other built-in lists;
+  NetEase and KuGou lines now end when the singing stops; Desktop fixes.
 
 ## 2.8.0+2026-12-13.17-26.g0659635a+000 — 2026-12-14
 

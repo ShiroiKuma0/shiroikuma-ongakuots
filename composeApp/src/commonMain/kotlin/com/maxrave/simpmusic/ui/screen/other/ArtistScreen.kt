@@ -1,5 +1,7 @@
 package com.maxrave.simpmusic.ui.screen.other
 
+import com.maxrave.simpmusic.shiroikuma.SkWhite
+import com.maxrave.simpmusic.shiroikuma.m3.DropdownMenuItem
 import simpmusic.composeapp.generated.resources.artist
 import simpmusic.composeapp.generated.resources.share_as_image
 import simpmusic.composeapp.generated.resources.share_link
@@ -9,7 +11,6 @@ import simpmusic.composeapp.generated.resources.artist_you_first
 import simpmusic.composeapp.generated.resources.artist_you_time
 import simpmusic.composeapp.generated.resources.artist_you_plays
 import simpmusic.composeapp.generated.resources.you_and_artist
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.DropdownMenu
 import com.maxrave.simpmusic.viewModel.ArtistYou
 import com.maxrave.simpmusic.ui.theme.ArtworkShape
@@ -1437,7 +1438,7 @@ private fun YouAndArtistSection(
         Text(
             text = stringResource(Res.string.you_and_artist, artistName),
             style = typo().labelMedium,
-            color = Color.White,
+            color = SkWhite,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp),
@@ -1493,7 +1494,7 @@ private fun ArtistYouFact(
         Text(
             text = value,
             style = typo().titleSmall,
-            color = Color.White,
+            color = SkWhite,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )

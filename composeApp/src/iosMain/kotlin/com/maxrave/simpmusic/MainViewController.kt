@@ -56,7 +56,7 @@ import com.maxrave.simpmusic.utils.ComposeResUtils
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
 import multiplatform.network.cmptoast.ToastGravity
-import multiplatform.network.cmptoast.showToast
+import com.maxrave.simpmusic.shiroikuma.m3.showToast
 import org.jetbrains.compose.resources.getString
 import simpmusic.composeapp.generated.resources.Res
 import simpmusic.composeapp.generated.resources.explicit_content_blocked
