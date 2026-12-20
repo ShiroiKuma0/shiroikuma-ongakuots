@@ -19,6 +19,7 @@
 
 package com.maxrave.simpmusic.ui.component
 
+import com.maxrave.simpmusic.shiroikuma.m3.RadioButton
 import com.maxrave.simpmusic.shiroikuma.skHeading
 import com.maxrave.simpmusic.shiroikuma.m3.Switch
 import androidx.compose.foundation.background
@@ -63,7 +64,6 @@ import com.maxrave.simpmusic.extension.greyScale
 import com.maxrave.simpmusic.getPlatform
 import com.maxrave.simpmusic.ui.theme.LocalIsDarkTheme
 import com.maxrave.simpmusic.ui.theme.typo
-import androidx.compose.material3.RadioButton
 
 @Composable
 fun SettingItem(
