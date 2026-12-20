@@ -2,6 +2,7 @@ package com.maxrave.simpmusic.ui.screen.other
 
 import com.maxrave.simpmusic.ui.component.share.ShareCardItem
 import com.maxrave.simpmusic.shiroikuma.SkBlack
+import com.maxrave.simpmusic.shiroikuma.SkFilterSearch
 import com.maxrave.simpmusic.shiroikuma.m3.TextButton
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
@@ -193,8 +194,8 @@ fun PlaylistScreen(
     val tracks by viewModel.tracks.collectAsStateWithLifecycle()
     val tracksListState by viewModel.tracksListState.collectAsStateWithLifecycle()
 
-    var showSearchBar by rememberSaveable { mutableStateOf(false) }
-    var searchBarHeightPx by remember { mutableStateOf(0) }
+    // shiroikuma fork: the height of the bar that slides in, so the held search field sits under it.
+    var skTopBarPx by remember { mutableStateOf(0) }
 
     val lazyState = rememberLazyListState()
     val firstItemVisible by remember {
@@ -212,7 +213,7 @@ fun PlaylistScreen(
 
     val filteredTrack by remember {
         derivedStateOf {
-            if (query.isEmpty() || !showSearchBar) {
+            if (query.isEmpty()) {
                 tracks
             } else {
                 tracks.filter {
@@ -228,11 +229,10 @@ fun PlaylistScreen(
         Logger.d(tag, "uiState data: ${uiState.data}")
     }
 
-    LaunchedEffect(showSearchBar) {
-        if (showSearchBar) {
-            viewModel.getFullTracks {}
-            lazyState.animateScrollToItem(0)
-        }
+    // shiroikuma fork: the search field is always there; the whole playlist is fetched once a
+    // search starts, as upstream did when its search bar opened.
+    LaunchedEffect(query.isNotEmpty()) {
+        if (query.isNotEmpty()) viewModel.getFullTracks {}
     }
 
     val shouldStartPaginate =
@@ -378,7 +378,7 @@ fun PlaylistScreen(
                             .hazeSource(hazeState),
                     state = lazyState,
                 ) {
-                    if (!showSearchBar) {
+                    run {
                         item(contentType = "header") {
                             Box(
                                 modifier =
@@ -538,13 +538,6 @@ fun PlaylistScreen(
                                                                     viewModel.onUIEvent(PlaylistUIEvent.Favorite)
                                                                 },
                                                             )
-                                                        }
-                                                        IconButton(
-                                                            onClick = {
-                                                                showSearchBar = !showSearchBar
-                                                            },
-                                                        ) {
-                                                            Icon(SimpIcons.Search, null, tint = skOnPlayer())
                                                         }
                                                         IconButton(
                                                             onClick = onPlaylistMoreClick,
@@ -835,13 +828,6 @@ fun PlaylistScreen(
                                                         )
                                                     }
                                                     IconButton(
-                                                        onClick = {
-                                                            showSearchBar = !showSearchBar
-                                                        },
-                                                    ) {
-                                                        Icon(SimpIcons.Search, null, tint = skOnPlayer())
-                                                    }
-                                                    IconButton(
                                                         onClick = onPlaylistMoreClick,
                                                     ) {
                                                         Icon(
@@ -1044,13 +1030,27 @@ fun PlaylistScreen(
                                 }
                             }
                         }
-                    } else {
-                        item {
-                            val density = LocalDensity.current
-                            Spacer(
-                                Modifier.height(
-                                    with(density) { searchBarHeightPx.toDp() },
-                                ),
+                    }
+                    // shiroikuma fork: the family's search field, always visible and held at the top
+                    // under the bar, with the count of what it lets through.
+                    stickyHeader(key = "sk_search") {
+                        val density = LocalDensity.current
+                        Box(
+                            Modifier
+                                .fillMaxWidth()
+                                .background(mutedPaletteBg)
+                                .padding(top = if (shouldHideTopBar) with(density) { skTopBarPx.toDp() } else 0.dp)
+                                .padding(horizontal = 12.dp, vertical = 6.dp),
+                        ) {
+                            val total = if (data.trackCount > 0) data.trackCount else tracks.size
+                            SkFilterSearch(
+                                query = query,
+                                onQuery = { query = it },
+                                hint = stringResource(Res.string.search),
+                                found = if (query.isNotEmpty()) filteredTrack.size else null,
+                                total = total,
+                                anyOn = query.isNotEmpty(),
+                                onClearAll = { query = "" },
                             )
                         }
                     }
@@ -1173,73 +1173,6 @@ fun PlaylistScreen(
                 )
 
                 AnimatedVisibility(
-                    visible = showSearchBar,
-                    enter = SearchBarEnter,
-                    exit = SearchBarExit,
-                ) {
-                    Box(
-                        Modifier
-                            .fillMaxWidth()
-                            .onGloballyPositioned { searchBarHeightPx = it.size.height }
-                            .hazeBlur(HazeInput.Sources(hazeState), barBlurStyle(mutedPaletteBg, 0.55f)),
-                    ) {
-                        Row(
-                            modifier =
-                                Modifier
-                                    .fillMaxWidth()
-                                    .padding(16.dp)
-                                    .windowInsetsPadding(WindowInsets.statusBars),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            RippleIconButton(
-                                imageVector = SimpIcons.ArrowBackIosNew,
-                            ) {
-                                navController.navigateUp()
-                            }
-                            SearchBar(
-                                modifier =
-                                    Modifier
-                                        .height(50.dp)
-                                        .padding(horizontal = 12.dp)
-                                        .weight(1f),
-                                colors =
-                                    SearchBarDefaults.colors().copy(
-                                        containerColor = Color.Transparent,
-                                    ),
-                                inputField = {
-                                    CompositionLocalProvider(LocalTextStyle provides typo().bodySmall) {
-                                        SearchBarDefaults.InputField(
-                                            query = query,
-                                            onQueryChange = { query = it },
-                                            onSearch = { showSearchBar = false },
-                                            expanded = showSearchBar,
-                                            onExpandedChange = { showSearchBar = it },
-                                            placeholder = {
-                                                Text(
-                                                    stringResource(Res.string.search),
-                                                    style = typo().bodyMedium,
-                                                )
-                                            },
-                                        )
-                                    }
-                                },
-                                expanded = false,
-                                onExpandedChange = {},
-                                windowInsets = WindowInsets(0, 0, 0, 0),
-                            ) {
-                            }
-                            IconButton(
-                                onClick = {
-                                    showSearchBar = !showSearchBar
-                                },
-                            ) {
-                                Icon(SimpIcons.Close, null, tint = skOnPlayer())
-                            }
-                        }
-                    }
-                }
-
-                AnimatedVisibility(
                     visible = selectionState.isActive,
                     enter = fadeIn() + slideInVertically(),
                     exit = fadeOut() + slideOutVertically(),
@@ -1336,7 +1269,7 @@ fun PlaylistScreen(
                     )
                 }
                 AnimatedVisibility(
-                    visible = shouldHideTopBar && !showSearchBar && !selectionState.isActive,
+                    visible = shouldHideTopBar && !selectionState.isActive,
                     enter = fadeIn() + slideInVertically(),
                     exit = fadeOut() + slideOutVertically(),
                 ) {
@@ -1373,21 +1306,14 @@ fun PlaylistScreen(
                                 }
                             }
                         },
-                        actions = {
-                            IconButton(
-                                onClick = {
-                                    showSearchBar = !showSearchBar
-                                },
-                            ) {
-                                Icon(SimpIcons.Search, null, tint = skOnPlayer())
-                            }
-                        },
                         colors =
                             TopAppBarDefaults.topAppBarColors(
                                 containerColor = Color.Transparent,
                             ),
                         modifier =
-                            Modifier.hazeBlur(HazeInput.Sources(hazeState), barBlurStyle(mutedPaletteBg, 0.55f)),
+                            Modifier
+                                .onGloballyPositioned { skTopBarPx = it.size.height }
+                                .hazeBlur(HazeInput.Sources(hazeState), barBlurStyle(mutedPaletteBg, 0.55f)),
                     )
                 }
             }

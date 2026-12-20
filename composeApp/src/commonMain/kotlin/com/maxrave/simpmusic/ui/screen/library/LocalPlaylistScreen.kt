@@ -2,6 +2,20 @@ package com.maxrave.simpmusic.ui.screen.library
 
 import simpmusic.composeapp.generated.resources.playlist
 import com.maxrave.simpmusic.ui.component.share.ShareCardItem
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.unit.sp
+import com.maxrave.simpmusic.shiroikuma.LocalOngakuUi
+import com.maxrave.simpmusic.shiroikuma.SkFilterChip
+import com.maxrave.simpmusic.shiroikuma.SkFilterFoldUnder
+import com.maxrave.simpmusic.shiroikuma.SkFilterGroup
+import com.maxrave.simpmusic.shiroikuma.SkFilterRow
+import com.maxrave.simpmusic.shiroikuma.SkFilterSearch
+import com.maxrave.simpmusic.shiroikuma.SkGroupPlace
+import com.maxrave.simpmusic.shiroikuma.SkPill
+import com.maxrave.simpmusic.shiroikuma.SkRole
+import com.maxrave.simpmusic.shiroikuma.r
+import com.maxrave.simpmusic.shiroikuma.sk
 import com.maxrave.simpmusic.shiroikuma.SkRed
 import com.maxrave.simpmusic.shiroikuma.SkGray
 import com.maxrave.simpmusic.shiroikuma.SkBlack
@@ -440,12 +454,47 @@ fun LocalPlaylistScreen(
         rememberDragDropState(lazyState) { from, to ->
             coroutineScope.launch {
                 Logger.d(TAG, "onMove from $from to $to")
-                viewModel.changeLocalPlaylistItemPosition(from - 1, to - 1)
+                // shiroikuma fork: three items stand before the first song (header, filter head,
+                // fold-under); a drag that starts or ends on one of them moves nothing.
+                if (from >= SK_HEAD_ITEMS && to >= SK_HEAD_ITEMS) {
+                    viewModel.changeLocalPlaylistItemPosition(from - SK_HEAD_ITEMS, to - SK_HEAD_ITEMS)
+                }
                 trackPagingItems.refresh()
             }
         }
     var overscrollJob by remember { mutableStateOf<Job?>(null) }
-    var showSearchBar by rememberSaveable { mutableStateOf(false) }
+    // shiroikuma fork: the height of the bar that slides in, so the held filter head sits under it.
+    var skTopBarPx by remember { mutableStateOf(0) }
+    val sortGroups =
+        listOf(
+            SkFilterGroup(
+                id = "sort",
+                title = stringResource(Res.string.sort_by),
+                icon = SimpIcons.Sort,
+                color = LocalOngakuUi.current.r(SkRole.FILTER_BASE),
+                place = SkGroupPlace.SORT,
+                neutral = "older_first",
+                chips =
+                    listOf(
+                        Triple(FilterState.OlderFirst, "older_first", sk("Songs in the order they were added, the first one first.", "追加した順に並べます。最初に追加した曲が先頭です。")),
+                        Triple(FilterState.NewerFirst, "newer_first", sk("Songs added last come first.", "最後に追加した曲が先頭です。")),
+                        Triple(FilterState.Title, "title", sk("Songs in the order of their titles.", "曲名の順に並べます。")),
+                        Triple(FilterState.CustomOrder, "custom_order", sk("Your own order; “Change order” lets you drag the songs.", "自分で決めた順です。「並べ替える」で曲を動かせます。")),
+                    ).map { (filter, id, about) ->
+                        SkFilterChip(
+                            id = id,
+                            label = stringResource(filter.displayNameRes()),
+                            icon = null,
+                            color = LocalOngakuUi.current.r(SkRole.FILTER_BASE),
+                            on = uiState.filterState == filter,
+                            about = about.s,
+                        ) {
+                            val next = if (uiState.filterState == filter) FilterState.OlderFirst else filter
+                            viewModel.onUIEvent(LocalPlaylistUIEvent.ChangeFilter(next))
+                        }
+                    },
+            ),
+        )
     val searchQuery by viewModel.searchQuery.collectAsStateWithLifecycle()
     val searchResults by viewModel.searchResults.collectAsStateWithLifecycle()
 //    Box {
@@ -691,15 +740,6 @@ fun LocalPlaylistScreen(
                                                             },
                                                 )
                                             }
-                                        }
-                                        IconButton(
-                                            onClick = { showSearchBar = true },
-                                        ) {
-                                            Icon(
-                                                imageVector = SimpIcons.Search,
-                                                contentDescription = "Search in playlist",
-                                                tint = skOnPlayer(),
-                                            )
                                         }
                                         IconButton(
                                             onClick = onPlaylistMoreClick,
@@ -1025,15 +1065,6 @@ fun LocalPlaylistScreen(
                                         }
                                     }
                                     IconButton(
-                                        onClick = { showSearchBar = true },
-                                    ) {
-                                        Icon(
-                                            imageVector = SimpIcons.Search,
-                                            contentDescription = "Search in playlist",
-                                            tint = skOnPlayer(),
-                                        )
-                                    }
-                                    IconButton(
                                         onClick = onPlaylistMoreClick,
                                     ) {
                                         Icon(
@@ -1280,68 +1311,98 @@ fun LocalPlaylistScreen(
                                         Spacer(modifier = Modifier.size(8.dp))
                                     }
                                 }
-                                Column {
-                                    Row(horizontalArrangement = Arrangement.SpaceBetween) {
-                                        // Match the Apple Music action buttons: flat white@12% pill, white content.
-                                        Row(
-                                            modifier =
-                                                Modifier
-                                                    .clip(CircleShape)
-                                                    .skTracedAction(CircleShape, skOnPlayer().copy(alpha = 0.12f))
-                                                    .clickable {
-                                                        sortBottomSheetShow = true
-                                                    }.padding(vertical = 8.dp, horizontal = 14.dp),
-                                            verticalAlignment = Alignment.CenterVertically,
-                                        ) {
-                                            Icon(
-                                                imageVector = SimpIcons.Sort,
-                                                contentDescription = "Sort playlist",
-                                                tint = skOnPlayer(),
-                                                modifier = Modifier.size(20.dp),
-                                            )
-                                            Spacer(modifier = Modifier.size(6.dp))
-                                            Text(
-                                                text =
-                                                    stringResource(Res.string.sort_by) + ": " +
-                                                        stringResource(
-                                                            uiState.filterState.displayNameRes(),
-                                                        ),
-                                                style = typo().bodySmall,
-                                                color = skOnPlayer(),
-                                            )
-                                        }
-                                        Spacer(Modifier.weight(1f))
-                                        AnimatedVisibility(
-                                            visible =
-                                                uiState.filterState == FilterState.CustomOrder,
-                                            enter = fadeIn(),
-                                            exit = fadeOut(),
-                                        ) {
-                                            TextButton(
-                                                onClick = {
-                                                    changingOrder = !changingOrder
-                                                },
-                                            ) {
-                                                Text(
-                                                    text =
-                                                        if (changingOrder) {
-                                                            "Done"
-                                                        } else {
-                                                            "Change order"
-                                                        },
-                                                    style = typo().bodySmall,
-                                                    color = skOnPlayer(),
-                                                )
-                                            }
-                                        }
-                                    }
-                                }
                             }
                         }
                     }
                 }
             }
         }
+        // shiroikuma fork: the family's filter head — the search field with its count and the row
+        // of what is on, held at the top under the bar — and the fold-under beneath it, which
+        // scrolls away with the list. A search shows its results in place of the paged list.
+        stickyHeader(key = "sk_filter_head", contentType = "sk_filter_head") {
+            val density = LocalDensity.current
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .background(mutedPaletteBg)
+                    .padding(top = if (shouldHideTopBar) with(density) { skTopBarPx.toDp() } else 0.dp)
+                    .padding(start = 12.dp, end = 12.dp, top = 6.dp),
+            ) {
+                SkFilterSearch(
+                    query = searchQuery,
+                    onQuery = {
+                        if (it.isNotEmpty()) changingOrder = false
+                        viewModel.setSearchQuery(it)
+                    },
+                    hint = stringResource(Res.string.search),
+                    found = if (searchQuery.isNotEmpty()) searchResults.size else null,
+                    total = uiState.trackCount,
+                    anyOn = searchQuery.isNotEmpty() || uiState.filterState != FilterState.OlderFirst,
+                    onClearAll = {
+                        viewModel.setSearchQuery("")
+                        viewModel.onUIEvent(LocalPlaylistUIEvent.ChangeFilter(FilterState.OlderFirst))
+                    },
+                )
+                SkFilterRow(
+                    screen = SK_FILTER_SCREEN,
+                    groups = sortGroups,
+                    navController = navController,
+                    defaultPins = SK_DEFAULT_PINS,
+                    trailing = {
+                        AnimatedVisibility(
+                            visible = uiState.filterState == FilterState.CustomOrder && searchQuery.isEmpty(),
+                            enter = fadeIn(),
+                            exit = fadeOut(),
+                        ) {
+                            SkPill(
+                                if (changingOrder) sk("Done", "完了").s else sk("Change order", "並べ替える").s,
+                                main = changingOrder,
+                                fontSize = 13.sp,
+                                modifier = Modifier.padding(end = 8.dp),
+                            ) { changingOrder = !changingOrder }
+                        }
+                    },
+                )
+            }
+        }
+        item(key = "sk_filter_fold_under", contentType = "sk_filter_fold_under") {
+            SkFilterFoldUnder(
+                screen = SK_FILTER_SCREEN,
+                groups = sortGroups,
+                onClear = { viewModel.onUIEvent(LocalPlaylistUIEvent.ChangeFilter(FilterState.OlderFirst)) },
+                navController = navController,
+                defaultPins = SK_DEFAULT_PINS,
+            )
+        }
+        if (searchQuery.isNotEmpty()) {
+            // Results come from LocalPlaylistViewModel.searchResults, which queries the database —
+            // filtering trackPagingItems would only ever search the pages already scrolled through.
+            items(
+                searchResults,
+                key = { (song, pair) -> "sk_found_" + song.videoId + "_" + pair.position },
+            ) { (song, pair) ->
+                val rowKey = rowSelectionKey(pair)
+                SongFullWidthItems(
+                    forceDark = true,
+                    isPlaying = playingTrack?.videoId == song.videoId && isPlaying,
+                    songEntity = song,
+                    onMoreClickListener = { onItemMoreClick(song to pair) },
+                    onClickListener = { onPlaylistItemClick(it) },
+                    onAddToQueue = { sharedViewModel.addListToQueue(arrayListOf(song.toTrack())) },
+                    selectionMode = selectionState.isActive,
+                    isSelected = selectionState.isSelected(rowKey),
+                    onLongClick = { selectionState.start(rowKey) },
+                    onSelectToggle = { selectionState.toggle(rowKey) },
+                    modifier = Modifier,
+                )
+                HorizontalDivider(
+                    modifier = Modifier.padding(start = 72.dp, end = 16.dp),
+                    thickness = 0.5.dp,
+                    color = skOnPlayer().copy(alpha = 0.12f),
+                )
+            }
+        } else {
         items(count = trackPagingItems.itemCount, key = { index ->
             val item = trackPagingItems[index]
             (item?.first?.videoId ?: "") + "item_$index" + item?.second?.inPlaylist + item?.second?.position
@@ -1402,7 +1463,7 @@ fun LocalPlaylistScreen(
                 if (changingOrder) {
                     DraggableItem(
                         dragDropState,
-                        index + 1,
+                        index + SK_HEAD_ITEMS,
                         Modifier.animateItem(),
                     ) {
                         content(Modifier)
@@ -1431,6 +1492,7 @@ fun LocalPlaylistScreen(
                     }
                 }
             }
+        }
         }
         item {
             EndOfPage()
@@ -1621,111 +1683,6 @@ fun LocalPlaylistScreen(
             },
         )
     }
-    // A sibling of the paged list, not a branch inside it. The paged reader carries drag
-    // reordering, in-place removal and its own scroll state; searching has none of that, and
-    // threading a second data source through it would put all of that at risk for a feature that
-    // only needs a flat list. This draws over it instead and leaves it untouched.
-    //
-    // Results come from LocalPlaylistViewModel.searchResults, which queries the database —
-    // filtering trackPagingItems would only ever search the pages already scrolled through.
-    AnimatedVisibility(
-        visible = showSearchBar,
-        enter = SearchBarEnter,
-        exit = SearchBarExit,
-    ) {
-        Column(
-            modifier =
-                Modifier
-                    .fillMaxSize()
-                    .background(mutedPaletteBg),
-        ) {
-            // Same bar as the one on Playlist and Album: blurred over the content behind it,
-            // back on the left, clear on the right.
-            Box(
-                Modifier
-                    .fillMaxWidth()
-                    .hazeBlur(HazeInput.Sources(hazeState), barBlurStyle(mutedPaletteBg, 0.55f)),
-            ) {
-                Row(
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .padding(16.dp)
-                            .windowInsetsPadding(WindowInsets.statusBars),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    RippleIconButton(
-                        imageVector = SimpIcons.ArrowBackIosNew,
-                    ) {
-                        navController.navigateUp()
-                    }
-                    SearchBar(
-                        modifier =
-                            Modifier
-                                .height(50.dp)
-                                .padding(horizontal = 12.dp)
-                                .weight(1f),
-                        colors =
-                            SearchBarDefaults.colors().copy(
-                                containerColor = Color.Transparent,
-                            ),
-                        inputField = {
-                            CompositionLocalProvider(LocalTextStyle provides typo().bodySmall) {
-                                SearchBarDefaults.InputField(
-                                    query = searchQuery,
-                                    onQueryChange = { viewModel.setSearchQuery(it) },
-                                    onSearch = {},
-                                    expanded = showSearchBar,
-                                    onExpandedChange = { showSearchBar = it },
-                                    placeholder = {
-                                        Text(
-                                            stringResource(Res.string.search),
-                                            style = typo().bodyMedium,
-                                        )
-                                    },
-                                )
-                            }
-                        },
-                        expanded = false,
-                        onExpandedChange = {},
-                        windowInsets = WindowInsets(0, 0, 0, 0),
-                    ) {
-                    }
-                    IconButton(
-                        onClick = {
-                            showSearchBar = false
-                            viewModel.setSearchQuery("")
-                        },
-                    ) {
-                        Icon(SimpIcons.Close, null, tint = skOnPlayer())
-                    }
-                }
-            }
-            LazyColumn(modifier = Modifier.weight(1f)) {
-                items(
-                    searchResults,
-                    key = { (song, pair) -> song.videoId + "_" + pair.position },
-                ) { (song, pair) ->
-                    val rowKey = rowSelectionKey(pair)
-                    SongFullWidthItems(
-                        forceDark = true,
-                        isPlaying = playingTrack?.videoId == song.videoId && isPlaying,
-                        songEntity = song,
-                        onMoreClickListener = { onItemMoreClick(song to pair) },
-                        onClickListener = { onPlaylistItemClick(it) },
-                        onAddToQueue = { sharedViewModel.addListToQueue(arrayListOf(song.toTrack())) },
-                        selectionMode = selectionState.isActive,
-                        isSelected = selectionState.isSelected(rowKey),
-                        onLongClick = { selectionState.start(rowKey) },
-                        onSelectToggle = { selectionState.toggle(rowKey) },
-                        // Required, no default — the paged list passes it down through `mod`.
-                        modifier = Modifier,
-                    )
-                    HorizontalDivider(modifier = Modifier.padding(start = 72.dp, end = 16.dp))
-                }
-            }
-        }
-    }
     if (sortBottomSheetShow) {
         SortPlaylistBottomSheet(
             selectedState = uiState.filterState,
@@ -1769,10 +1726,18 @@ fun LocalPlaylistScreen(
                     containerColor = Color.Transparent,
                 ),
             modifier =
-                Modifier.hazeBlur(HazeInput.Sources(hazeState), barBlurStyle(mutedPaletteBg, 0.55f)),
+                Modifier
+                    .onGloballyPositioned { skTopBarPx = it.size.height }
+                    .hazeBlur(HazeInput.Sources(hazeState), barBlurStyle(mutedPaletteBg, 0.55f)),
         )
     }
 }
+
+// shiroikuma fork: the filter head's key on the UI page, its default pins, and how many items
+// stand before the first song.
+private const val SK_FILTER_SCREEN = "local_playlist"
+private val SK_DEFAULT_PINS = listOf("sort/newer_first", "sort/title")
+private const val SK_HEAD_ITEMS = 3
 
 // Multi-select keys one playlist row, "<pair id>|<videoId>": a song in the playlist twice is two
 // rows, and picking one must pick, and remove, only that copy (#2933). videoIds never hold '|'.
