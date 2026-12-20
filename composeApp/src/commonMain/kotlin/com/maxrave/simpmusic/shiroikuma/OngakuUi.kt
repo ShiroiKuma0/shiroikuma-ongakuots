@@ -200,6 +200,22 @@ data class OngakuUi(
     val sectionOrder: List<String> = emptyList(),
     /** The sections that are unfolded. Every section starts folded. */
     val sectionsOpen: List<String> = emptyList(),
+
+    // ---- filters (SkFilters.kt) ---------------------------------------------------------------------
+    /** The frame of a filter that is on, in quarters of a dp: 12 is 3 dp. */
+    val filterOnQ: Int = 12,
+    /** The frame of a filter that is off, and of the fold-under, in quarters of a dp: 5 is 1.25 dp. */
+    val filterOffQ: Int = 5,
+    /** How strongly a chosen filter glows; 0 draws no glow. */
+    val filterGlowPct: Int = 50,
+    /** The height of the share bar's segments. */
+    val filterBarDp: Int = 6,
+    /** How bright the segments that are not chosen stay, in per cent. */
+    val filterDimPct: Int = 38,
+    /** The edge of the badge on the fold button. */
+    val filterBadgeDp: Int = 16,
+    /** Per screen: the fold-under open or folded, its size, and the order and pins of its filters. */
+    val filterScreens: Map<String, SkFilterPrefs> = emptyMap(),
 ) {
     fun color(slot: ColorSlot): SkRgba = colors[slot.id] ?: slot.default
 

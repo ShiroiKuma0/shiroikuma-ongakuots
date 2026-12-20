@@ -21,6 +21,7 @@ import com.maxrave.simpmusic.ui.icon.RestartAlt
 import com.maxrave.simpmusic.ui.icon.Sensors
 import com.maxrave.simpmusic.ui.icon.Settings
 import com.maxrave.simpmusic.ui.icon.SimpIcons
+import com.maxrave.simpmusic.ui.icon.Sort
 import com.maxrave.simpmusic.ui.icon.Star
 import com.maxrave.simpmusic.ui.icon.Subtitles
 import com.maxrave.simpmusic.ui.icon.Tune
@@ -95,6 +96,7 @@ enum class SkSection(
     LISTS("lists", sk("Lists and settings rows", "一覧と設定の行"), SkKind.FRAME, { SimpIcons.FormatListBulleted }),
     MARKS("marks", sk("Check boxes, radio buttons, sliders", "チェック・ラジオ・スライダー"), SkKind.CONTROLS, { SimpIcons.CheckCircle }),
     BARS("bars", sk("Bars", "バー"), SkKind.FRAME, { SimpIcons.LeftPanelOpen }),
+    FILTERS("filters", sk("Filters", "絞り込み"), SkKind.CONTROLS, { SimpIcons.Sort }),
     PLAYER("player", sk("Player", "プレイヤー"), SkKind.BASE, { SimpIcons.PlayCircle }),
     LYRICS("lyrics", sk("Lyrics", "歌詞"), SkKind.WORDS, { SimpIcons.Lyrics }),
     TOASTS("toasts", sk("Toasts", "トースト"), SkKind.FLASH, { SimpIcons.Notifications }),
@@ -200,6 +202,20 @@ enum class SkRole(
     SLIDER_TRACK("slider_track", SkSection.MARKS, sk("Slider, rest", "スライダー(残り)"), sk("The part of a settings slider past its handle", "つまみより先の部分"), { it.color(ColorSlot.PROGRESS_TRACK) }),
 
     // ---- bars and tabs ---------------------------------------------------------------------------
+
+    // ---- filters ---------------------------------------------------------------------------------
+    FILTER_BASE("filter_base", SkSection.FILTERS, sk("Base filters", "基本の絞り込み"), sk("“All”, the sort order and the search mark", "「すべて」、並び順、検索の印"), { it.color(ColorSlot.ACCENT) }),
+    FILTER_TEXT("filter_text", SkSection.FILTERS, sk("Filter label", "絞り込みの文字"), sk("The words on a filter chip or token", "絞り込みのチップや札の文字"), { it.color(ColorSlot.TEXT) }),
+    FILTER_FIELD("filter_field", SkSection.FILTERS, sk("Search field frame", "検索欄の枠"), sk("The line round the search field above a list", "一覧の上の検索欄を囲む線"), { it.color(ColorSlot.BORDER) }),
+    FILTER_COUNT("filter_count", SkSection.FILTERS, sk("Found", "該当数"), sk("How many items the filters let through, bold", "絞り込みで残った数(太字)"), { it.color(ColorSlot.TEXT) }),
+    FILTER_TOTAL("filter_total", SkSection.FILTERS, sk("Total", "全体数"), sk("How many items there are, and the counts on chips", "全体の数と、チップの数"), { it.color(ColorSlot.TEXT_DIM) }),
+    FILTER_PANEL("filter_panel", SkSection.FILTERS, sk("Fold-under frame", "絞り込み欄の枠"), sk("The line round the panel the fold button opens", "開閉ボタンで開く欄を囲む線"), { it.color(ColorSlot.BORDER) }),
+    FILTER_HELP("filter_help", SkSection.FILTERS, sk("Help line", "説明の行"), sk("The dim line at the foot of the fold-under", "絞り込み欄の下の薄い説明"), { it.color(ColorSlot.TEXT_DIM) }),
+    FILTER_BADGE("filter_badge", SkSection.FILTERS, sk("Badge", "バッジ"), sk("The small disc with the number of filters that are on", "有効な絞り込みの数を示す小さな丸"), { it.color(ColorSlot.ACCENT) }),
+    FILTER_BADGE_TEXT("filter_badge_text", SkSection.FILTERS, sk("Badge number", "バッジの数字"), sk("The number inside the badge", "バッジの中の数字"), { it.color(ColorSlot.ON_ACCENT) }),
+    FILTER_INFO("filter_info", SkSection.FILTERS, sk("Log level: info", "ログの重要度: 情報"), sk("Info lines of the app log", "アプリのログの情報の行"), { P_SKY }),
+    FILTER_WARN("filter_warn", SkSection.FILTERS, sk("Log level: warning", "ログの重要度: 警告"), sk("Warnings of the app log", "アプリのログの警告"), { P_ORANGE }),
+    FILTER_ERROR("filter_error", SkSection.FILTERS, sk("Log level: error", "ログの重要度: エラー"), sk("Errors of the app log", "アプリのログのエラー"), { P_RED }),
 
     // ---- toasts ----------------------------------------------------------------------------------
     TOAST_GROUND("toast_ground", SkSection.TOASTS, sk("Toast ground", "トーストの地"), sk("Behind a brief message", "短い通知の背景"), { it.color(ColorSlot.BG) }),

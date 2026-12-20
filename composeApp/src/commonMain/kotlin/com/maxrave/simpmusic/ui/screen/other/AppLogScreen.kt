@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -59,15 +60,16 @@ import com.maxrave.simpmusic.expect.copyToClipboard
 import com.maxrave.simpmusic.expect.ui.DesktopMiniPlayerClearance
 import com.maxrave.simpmusic.expect.ui.VerticalScrollBar
 import com.maxrave.simpmusic.getPlatform
-import com.maxrave.simpmusic.ui.component.Chip
 import com.maxrave.simpmusic.ui.component.EndOfPage
 import com.maxrave.simpmusic.ui.component.RippleIconButton
-import com.maxrave.simpmusic.ui.component.SearchTextField
 import com.maxrave.simpmusic.ui.icon.ArrowBackIosNew
 import com.maxrave.simpmusic.ui.icon.ContentCopy
 import com.maxrave.simpmusic.ui.icon.Delete
 import com.maxrave.simpmusic.ui.icon.Download
 import com.maxrave.simpmusic.ui.icon.Error
+import com.maxrave.simpmusic.ui.icon.Info
+import com.maxrave.simpmusic.ui.icon.Notifications
+import com.maxrave.simpmusic.ui.icon.Tune
 import com.maxrave.simpmusic.ui.icon.KeyboardDoubleArrowDown
 import com.maxrave.simpmusic.ui.icon.Pause
 import com.maxrave.simpmusic.ui.icon.PlayArrow
@@ -88,7 +90,20 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlin.time.Duration.Companion.seconds
 import multiplatform.network.cmptoast.ToastGravity
+import com.maxrave.simpmusic.shiroikuma.LocalOngakuUi
+import com.maxrave.simpmusic.shiroikuma.SkFilterChip
+import com.maxrave.simpmusic.shiroikuma.SkFilterFoldUnder
+import com.maxrave.simpmusic.shiroikuma.SkFilterGroup
+import com.maxrave.simpmusic.shiroikuma.SkFilterRow
+import com.maxrave.simpmusic.shiroikuma.SkFilterSearch
+import com.maxrave.simpmusic.shiroikuma.SkFilterText
+import com.maxrave.simpmusic.shiroikuma.SkGroupPlace
+import com.maxrave.simpmusic.shiroikuma.SkRole
+import com.maxrave.simpmusic.shiroikuma.SkShare
+import com.maxrave.simpmusic.shiroikuma.SkShareBar
 import com.maxrave.simpmusic.shiroikuma.m3.showToast
+import com.maxrave.simpmusic.shiroikuma.r
+import com.maxrave.simpmusic.shiroikuma.sk
 import org.jetbrains.compose.resources.Font
 import org.jetbrains.compose.resources.stringResource
 import simpmusic.composeapp.generated.resources.Res
@@ -136,7 +151,8 @@ fun AppLogScreen(
     val isDesktop = getPlatform() == Platform.Desktop
 
     var tab by rememberSaveable { mutableIntStateOf(0) }
-    var minLevel by rememberSaveable { mutableStateOf('I') }
+    // shiroikuma fork: one level at a time, chosen on the share bar or in the fold-under; null is all.
+    var level by rememberSaveable { mutableStateOf<String?>(null) }
     var query by rememberSaveable { mutableStateOf("") }
     var paused by rememberSaveable { mutableStateOf(false) }
     // Clearing hides what came before instead of deleting it: the writer keeps the file open.
@@ -178,10 +194,12 @@ fun AppLogScreen(
         }
     }
 
+    val liveLines = remember(appLines, clearedAt) { appLines.filter { it.epochMillis > clearedAt } }
+    val searchedLines = remember(liveLines, query) { liveLines.filter { it.matches(query) } }
+    val levelCounts = remember(searchedLines) { searchedLines.groupingBy { skLevelBucket(it.level) }.eachCount() }
     val shownLines =
-        remember(appLines, minLevel, query, clearedAt) {
-            val floor = levelRank(minLevel)
-            appLines.filter { it.epochMillis > clearedAt && levelRank(it.level) >= floor && it.matches(query) }
+        remember(searchedLines, level) {
+            if (level == null) searchedLines else searchedLines.filter { skLevelBucket(it.level) == level }
         }
     // Newest first: an error is read from the top, unlike the running log.
     val shownErrors =
@@ -291,35 +309,93 @@ fun AppLogScreen(
                     if (paused) Res.string.log_paused else Res.string.log_live,
                     shownLines.size.toString(),
                 )
-            if (wide) {
-                Row(
-                    Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    SearchTextField(query, { query = it }, stringResource(Res.string.log_search_hint), Modifier.width(360.dp))
-                    if (tab == 0) {
-                        LevelChips(minLevel) { minLevel = it }
-                        Spacer(Modifier.weight(1f))
-                        MetaText(meta)
-                    }
-                }
-            } else {
-                SearchTextField(
-                    query,
-                    { query = it },
-                    stringResource(Res.string.log_search_hint),
-                    Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp),
+            // shiroikuma fork: the family's filter look — the field with its count, the share bar of
+            // the levels, the row of what is on, and the fold-under.
+            val ui = LocalOngakuUi.current
+            val levelLabels =
+                mapOf(
+                    "I" to stringResource(Res.string.log_level_info),
+                    "W" to stringResource(Res.string.log_level_warn),
+                    "E" to stringResource(Res.string.error),
                 )
-                if (tab == 0) {
-                    Row(
-                        Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        LevelChips(minLevel) { minLevel = it }
-                    }
-                    MetaText(meta, Modifier.padding(start = 16.dp, top = 8.dp, bottom = 4.dp))
-                }
+            val levelIcons = mapOf("I" to SimpIcons.Info, "W" to SimpIcons.Notifications, "E" to SimpIcons.Error)
+            val levelColors = mapOf("I" to ui.r(SkRole.FILTER_INFO), "W" to ui.r(SkRole.FILTER_WARN), "E" to ui.r(SkRole.FILTER_ERROR))
+            val levelAbout =
+                mapOf(
+                    "I" to sk("Shows only the ordinary lines: info, and debug where there is any.", "通常の行(情報、あればデバッグも)だけを表示します。").s,
+                    "W" to sk("Shows only the warnings.", "警告だけを表示します。").s,
+                    "E" to sk("Shows only the errors.", "エラーだけを表示します。").s,
+                )
+            val levelGroup =
+                SkFilterGroup(
+                    id = "level",
+                    title = sk("Level", "重要度").s,
+                    icon = SimpIcons.Tune,
+                    color = ui.r(SkRole.SECTION_CONTROLS),
+                    place = SkGroupPlace.STATE,
+                    neutral = "all",
+                    chips =
+                        listOf(
+                            SkFilterChip(
+                                "all",
+                                SkFilterText.all.s,
+                                null,
+                                ui.r(SkRole.FILTER_BASE),
+                                on = level == null,
+                                count = searchedLines.size,
+                                about = sk("Shows every line of the log.", "ログのすべての行を表示します。").s,
+                            ) { level = null },
+                        ) +
+                            listOf("I", "W", "E").map { id ->
+                                SkFilterChip(
+                                    id,
+                                    levelLabels.getValue(id),
+                                    levelIcons.getValue(id),
+                                    levelColors.getValue(id),
+                                    on = level == id,
+                                    count = levelCounts[id] ?: 0,
+                                    about = levelAbout.getValue(id),
+                                ) { level = if (level == id) null else id }
+                            },
+                )
+            val levelPins = listOf("level/W", "level/E")
+            val forLines = tab == 0
+            SkFilterSearch(
+                query = query,
+                onQuery = { query = it },
+                hint = stringResource(Res.string.log_search_hint),
+                modifier = Modifier.padding(start = if (wide) 20.dp else 16.dp, end = if (wide) 20.dp else 16.dp, top = 12.dp).widthIn(max = 720.dp),
+                found = if (forLines) shownLines.size else shownErrors.size,
+                total = if (forLines) liveLines.size else errorCount,
+                anyOn = query.isNotEmpty() || (forLines && level != null),
+                onClearAll = {
+                    query = ""
+                    level = null
+                },
+            )
+            if (forLines) {
+                SkShareBar(
+                    shares = listOf("I", "W", "E").map { SkShare(it, levelLabels.getValue(it), levelIcons.getValue(it), levelColors.getValue(it), levelCounts[it] ?: 0) },
+                    chosen = level,
+                    onChoose = { level = it },
+                    modifier = Modifier.padding(start = if (wide) 20.dp else 16.dp, end = if (wide) 20.dp else 16.dp, top = 4.dp).widthIn(max = 720.dp),
+                )
+                SkFilterRow(
+                    screen = "app_log",
+                    groups = listOf(levelGroup),
+                    modifier = Modifier.padding(start = if (wide) 16.dp else 12.dp, end = if (wide) 20.dp else 16.dp).widthIn(max = 724.dp),
+                    navController = navController,
+                    defaultPins = levelPins,
+                )
+                SkFilterFoldUnder(
+                    screen = "app_log",
+                    groups = listOf(levelGroup),
+                    onClear = { level = null },
+                    modifier = Modifier.widthIn(max = 744.dp),
+                    navController = navController,
+                    defaultPins = levelPins,
+                )
+                MetaText(meta, Modifier.padding(start = if (wide) 20.dp else 16.dp, bottom = 4.dp))
             }
             val bottomInset = paddingValues.calculateBottomPadding() + 16.dp
             Box(Modifier.fillMaxWidth().weight(1f)) {
@@ -436,20 +512,13 @@ private fun LogTabs(
     }
 }
 
-/** The lowest level shown: Info is everything the file holds, Error the errors alone. */
-@Composable
-private fun LevelChips(
-    selected: Char,
-    onSelect: (Char) -> Unit,
-) {
-    listOf(
-        'I' to stringResource(Res.string.log_level_info),
-        'W' to stringResource(Res.string.log_level_warn),
-        'E' to stringResource(Res.string.error),
-    ).forEach { (level, label) ->
-        Chip(isSelected = selected == level, text = label) { onSelect(level) }
+/** The level a line counts under: errors with asserts, warnings, and every other line as info. */
+private fun skLevelBucket(level: Char): String =
+    when (level) {
+        'E', 'A' -> "E"
+        'W' -> "W"
+        else -> "I"
     }
-}
 
 @Composable
 private fun MetaText(

@@ -1,5 +1,7 @@
 package com.maxrave.simpmusic.ui.screen.library
 
+import com.maxrave.simpmusic.shiroikuma.SkFilterSearch
+import androidx.compose.foundation.background
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -135,7 +137,6 @@ fun LibraryDynamicPlaylistScreen(
 
     var chosenSong: SongEntity? by remember { mutableStateOf(null) }
     var showBottomSheet by rememberSaveable { mutableStateOf(false) }
-    var showSearchBar by rememberSaveable { mutableStateOf(false) }
     var query by rememberSaveable { mutableStateOf("") }
 
     val selectionState = rememberSongSelectionState()
@@ -233,14 +234,13 @@ fun LibraryDynamicPlaylistScreen(
             Spacer(Modifier.height(64.dp))
         }
         item {
-            AnimatedVisibility(showSearchBar) {
-                Spacer(Modifier.height(55.dp))
-            }
+            // shiroikuma fork: the search field is always there, so its room is too.
+            Spacer(Modifier.height(60.dp))
         }
         val type = LibraryDynamicPlaylistType.toType(type)
         if (type == LibraryDynamicPlaylistType.Followed) {
             items(
-                if (query.isNotEmpty() && showSearchBar) {
+                if (query.isNotEmpty()) {
                     tempFollowed
                 } else {
                     followed
@@ -263,7 +263,7 @@ fun LibraryDynamicPlaylistScreen(
                 is LocalResource.Success if (!analyticsUIState.topArtists.data.isNullOrEmpty()) -> {
                     val data = analyticsUIState.topArtists.data ?: emptyList()
                     items(
-                        if (query.isNotEmpty() && showSearchBar) {
+                        if (query.isNotEmpty()) {
                             tempTopArtists
                         } else {
                             data
@@ -298,7 +298,7 @@ fun LibraryDynamicPlaylistScreen(
                 is LocalResource.Success if (!analyticsUIState.topAlbums.data.isNullOrEmpty()) -> {
                     val data = analyticsUIState.topAlbums.data ?: emptyList()
                     items(
-                        if (query.isNotEmpty() && showSearchBar) {
+                        if (query.isNotEmpty()) {
                             tempTopAlbums
                         } else {
                             data
@@ -333,7 +333,7 @@ fun LibraryDynamicPlaylistScreen(
                 is LocalResource.Success if (!analyticsUIState.topTracks.data.isNullOrEmpty()) -> {
                     val data = analyticsUIState.topTracks.data ?: emptyList()
                     items(
-                        if (query.isNotEmpty() && showSearchBar) {
+                        if (query.isNotEmpty()) {
                             tempTopTracks
                         } else {
                             data
@@ -405,7 +405,7 @@ fun LibraryDynamicPlaylistScreen(
             val songs =
                 when (type) {
                     LibraryDynamicPlaylistType.Downloaded -> {
-                        if (query.isNotEmpty() && showSearchBar) {
+                        if (query.isNotEmpty()) {
                             tempDownloaded
                         } else {
                             downloaded
@@ -413,7 +413,7 @@ fun LibraryDynamicPlaylistScreen(
                     }
 
                     LibraryDynamicPlaylistType.Cached -> {
-                        if (query.isNotEmpty() && showSearchBar) {
+                        if (query.isNotEmpty()) {
                             tempCached
                         } else {
                             cached
@@ -421,7 +421,7 @@ fun LibraryDynamicPlaylistScreen(
                     }
 
                     LibraryDynamicPlaylistType.Favorite -> {
-                        if (query.isNotEmpty() && showSearchBar) {
+                        if (query.isNotEmpty()) {
                             tempFavorite
                         } else {
                             favorite
@@ -429,7 +429,7 @@ fun LibraryDynamicPlaylistScreen(
                     }
 
                     LibraryDynamicPlaylistType.MostPlayed -> {
-                        if (query.isNotEmpty() && showSearchBar) {
+                        if (query.isNotEmpty()) {
                             tempMostPlayed
                         } else {
                             mostPlayed
@@ -437,7 +437,7 @@ fun LibraryDynamicPlaylistScreen(
                     }
 
                     LibraryDynamicPlaylistType.ReplayMix -> {
-                        if (query.isNotEmpty() && showSearchBar) {
+                        if (query.isNotEmpty()) {
                             tempReplayMix
                         } else {
                             replayMix
@@ -449,7 +449,7 @@ fun LibraryDynamicPlaylistScreen(
                     // out every other object, and an `else` here would silently swallow the next
                     // case someone adds to the sealed class.
                     is LibraryDynamicPlaylistType.MonthlyRecap -> {
-                        if (query.isNotEmpty() && showSearchBar) {
+                        if (query.isNotEmpty()) {
                             tempMonthlyRecap
                         } else {
                             monthlyRecap
@@ -457,7 +457,7 @@ fun LibraryDynamicPlaylistScreen(
                     }
 
                     is LibraryDynamicPlaylistType.ArtistLiked -> {
-                        if (query.isNotEmpty() && showSearchBar) {
+                        if (query.isNotEmpty()) {
                             tempArtistLiked
                         } else {
                             artistLiked
@@ -724,17 +724,6 @@ fun LibraryDynamicPlaylistScreen(
                             }
                         }
                     }
-                    Box(Modifier.padding(horizontal = 5.dp)) {
-                        RippleIconButton(
-                            if (showSearchBar) SimpIcons.Close else SimpIcons.Search,
-                            Modifier
-                                .size(32.dp),
-                            true,
-                            tint = MaterialTheme.colorScheme.onBackground,
-                        ) {
-                            showSearchBar = !showSearchBar
-                        }
-                    }
                 },
                 modifier =
                     Modifier
@@ -754,7 +743,7 @@ fun LibraryDynamicPlaylistScreen(
                             when (type) {
                                 is LibraryDynamicPlaylistType.TopTracks ->
                                     (
-                                        if (query.isNotEmpty() && showSearchBar) {
+                                        if (query.isNotEmpty()) {
                                             tempTopTracks
                                         } else {
                                             analyticsUIState.topTracks.data ?: emptyList()
@@ -762,27 +751,27 @@ fun LibraryDynamicPlaylistScreen(
                                     ).map { it.second.videoId }
 
                                 LibraryDynamicPlaylistType.Downloaded ->
-                                    (if (query.isNotEmpty() && showSearchBar) tempDownloaded else downloaded)
+                                    (if (query.isNotEmpty()) tempDownloaded else downloaded)
                                         .map { it.videoId }
 
                                 LibraryDynamicPlaylistType.Cached ->
-                                    (if (query.isNotEmpty() && showSearchBar) tempCached else cached)
+                                    (if (query.isNotEmpty()) tempCached else cached)
                                         .map { it.videoId }
 
                                 LibraryDynamicPlaylistType.Favorite ->
-                                    (if (query.isNotEmpty() && showSearchBar) tempFavorite else favorite)
+                                    (if (query.isNotEmpty()) tempFavorite else favorite)
                                         .map { it.videoId }
 
                                 LibraryDynamicPlaylistType.MostPlayed ->
-                                    (if (query.isNotEmpty() && showSearchBar) tempMostPlayed else mostPlayed)
+                                    (if (query.isNotEmpty()) tempMostPlayed else mostPlayed)
                                         .map { it.videoId }
 
                                 LibraryDynamicPlaylistType.ReplayMix ->
-                                    (if (query.isNotEmpty() && showSearchBar) tempReplayMix else replayMix)
+                                    (if (query.isNotEmpty()) tempReplayMix else replayMix)
                                         .map { it.videoId }
 
                                 is LibraryDynamicPlaylistType.ArtistLiked ->
-                                    (if (query.isNotEmpty() && showSearchBar) tempArtistLiked else artistLiked)
+                                    (if (query.isNotEmpty()) tempArtistLiked else artistLiked)
                                         .map { it.videoId }
 
                                 else -> emptyList()
@@ -795,41 +784,36 @@ fun LibraryDynamicPlaylistScreen(
                 )
             }
         }
-        androidx.compose.animation.AnimatedVisibility(
-            visible = showSearchBar,
-            enter = SearchBarEnter,
-            exit = SearchBarExit,
-        ) {
-            SearchBar(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .height(45.dp)
-                        .padding(horizontal = 12.dp),
-                inputField = {
-                    CompositionLocalProvider(LocalTextStyle provides typo().bodySmall) {
-                        SearchBarDefaults.InputField(
-                            query = query,
-                            onQueryChange = { query = it },
-                            onSearch = { showSearchBar = false },
-                            expanded = showSearchBar,
-                            onExpandedChange = { showSearchBar = it },
-                            placeholder = {
-                                Text(
-                                    stringResource(Res.string.search),
-                                    style = typo().bodySmall,
-                                )
-                            },
-                            leadingIcon = { Icon(SimpIcons.Search, contentDescription = null) },
-                        )
-                    }
-                },
-                expanded = false,
-                onExpandedChange = {},
-                windowInsets = WindowInsets(0, 0, 0, 0),
-            ) {
+        // shiroikuma fork: the family's search field — always visible, never behind a magnifier,
+        // with the count of what it lets through.
+        val counts: Pair<Int, Int>? =
+            when (type) {
+                LibraryDynamicPlaylistType.Followed -> tempFollowed.size to followed.size
+                LibraryDynamicPlaylistType.Favorite -> tempFavorite.size to favorite.size
+                LibraryDynamicPlaylistType.MostPlayed -> tempMostPlayed.size to mostPlayed.size
+                LibraryDynamicPlaylistType.Downloaded -> tempDownloaded.size to downloaded.size
+                LibraryDynamicPlaylistType.Cached -> tempCached.size to cached.size
+                LibraryDynamicPlaylistType.ReplayMix -> tempReplayMix.size to replayMix.size
+                is LibraryDynamicPlaylistType.MonthlyRecap -> tempMonthlyRecap.size to monthlyRecap.size
+                is LibraryDynamicPlaylistType.ArtistLiked -> tempArtistLiked.size to artistLiked.size
+                is LibraryDynamicPlaylistType.TopTracks -> tempTopTracks.size to (analyticsUIState.topTracks.data?.size ?: 0)
+                is LibraryDynamicPlaylistType.TopArtists -> tempTopArtists.size to (analyticsUIState.topArtists.data?.size ?: 0)
+                is LibraryDynamicPlaylistType.TopAlbums -> tempTopAlbums.size to (analyticsUIState.topAlbums.data?.size ?: 0)
+                else -> null
             }
-        }
+        SkFilterSearch(
+            query = query,
+            onQuery = { query = it },
+            hint = stringResource(Res.string.search),
+            modifier =
+                Modifier
+                    .background(MaterialTheme.colorScheme.background)
+                    .padding(horizontal = 12.dp, vertical = 6.dp),
+            found = if (query.isNotEmpty()) counts?.first else counts?.second,
+            total = counts?.second,
+            anyOn = query.isNotEmpty(),
+            onClearAll = { query = "" },
+        )
     }
 }
 
