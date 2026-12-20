@@ -225,3 +225,8 @@
 -dontwarn io.sentry.instrumentation.file.SentryFileOutputStream$Factory
 -dontwarn io.sentry.okhttp.SentryOkHttpEventListener
 -dontwarn io.sentry.okhttp.SentryOkHttpInterceptor
+# shiroikuma fork: Ktor's server side (pulled in by core's lanCast proxy, 72c5a098) asks
+# java.lang.management whether a JVM debugger is attached. Android has no such package and Ktor
+# catches the failure; R8 only needs telling not to stop on it.
+-dontwarn java.lang.management.ManagementFactory
+-dontwarn java.lang.management.RuntimeMXBean
