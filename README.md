@@ -14,7 +14,7 @@ wiped phone; Android Auto in the house colours; and no telemetry at all.
 
 Installs **side-by-side** with the official SimpMusic (app id `shiroikuma.ongakuots`).
 
-**📥 Latest release: [`2.9.0+2026-12-19.06-27.ga48c6881+000`](https://github.com/ShiroiKuma0/shiroikuma-ongakuots/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-ongakuots/releases)
+**📥 Latest release: [`2.9.0+2026-12-20.14-06.g72c5a098+000`](https://github.com/ShiroiKuma0/shiroikuma-ongakuots/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-ongakuots/releases)
 
 </div>
 
