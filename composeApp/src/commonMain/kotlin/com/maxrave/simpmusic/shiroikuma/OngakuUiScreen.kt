@@ -70,11 +70,13 @@ import com.maxrave.simpmusic.ui.icon.ArrowBackIosNew
 import com.maxrave.simpmusic.ui.icon.ContentCopy
 import com.maxrave.simpmusic.ui.icon.Delete
 import com.maxrave.simpmusic.ui.icon.Edit
+import com.maxrave.simpmusic.ui.icon.Error
 import com.maxrave.simpmusic.ui.icon.Favorite
 import com.maxrave.simpmusic.ui.icon.History
 import com.maxrave.simpmusic.ui.icon.Home
 import com.maxrave.simpmusic.ui.icon.Info
 import com.maxrave.simpmusic.ui.icon.IosShare
+import com.maxrave.simpmusic.ui.icon.Notifications
 import com.maxrave.simpmusic.ui.icon.Refresh
 import com.maxrave.simpmusic.ui.icon.RestartAlt
 import com.maxrave.simpmusic.ui.icon.Search
@@ -270,6 +272,29 @@ fun OngakuUiScreen(
                                     RoleRows(section, ui, state) { picking = Picking.Role(it) }
                                 }
 
+                                SkSection.FILTERS -> {
+                                    PreviewFrame { FilterPreview() }
+                                    SliderRow(SimpIcons.Tune, sk("Frame of a filter that is on", "有効な絞り込みの枠").s, ui.filterOnQ, quarterLabel(ui.filterOnQ), 4f..24f) { v ->
+                                        state.edit { it.copy(filterOnQ = v) }
+                                    }
+                                    SliderRow(SimpIcons.Tune, sk("Frame of a filter that is off", "無効な絞り込みの枠").s, ui.filterOffQ, quarterLabel(ui.filterOffQ), 2f..16f) { v ->
+                                        state.edit { it.copy(filterOffQ = v) }
+                                    }
+                                    SliderRow(SimpIcons.Tune, sk("Glow of a chosen filter", "選んだ絞り込みの光彩").s, ui.filterGlowPct, if (ui.filterGlowPct == 0) sk("0 % — no glow", "0 % — 光彩なし").s else "${ui.filterGlowPct} %", 0f..100f, step = 5) { v ->
+                                        state.edit { it.copy(filterGlowPct = v) }
+                                    }
+                                    SliderRow(SimpIcons.Tune, sk("Share bar height", "割合バーの高さ").s, ui.filterBarDp, "${ui.filterBarDp} dp", 2f..16f) { v ->
+                                        state.edit { it.copy(filterBarDp = v) }
+                                    }
+                                    SliderRow(SimpIcons.Tune, sk("Segments not chosen", "選ばれていない区分の濃さ").s, ui.filterDimPct, "${ui.filterDimPct} %", 10f..100f, step = 2) { v ->
+                                        state.edit { it.copy(filterDimPct = v) }
+                                    }
+                                    SliderRow(SimpIcons.Tune, sk("Badge size", "バッジの大きさ").s, ui.filterBadgeDp, "${ui.filterBadgeDp} dp", 10f..24f) { v ->
+                                        state.edit { it.copy(filterBadgeDp = v) }
+                                    }
+                                    RoleRows(section, ui, state) { picking = Picking.Role(it) }
+                                }
+
                                 SkSection.TOASTS -> {
                                     PillRow(
                                         icon = SimpIcons.Info,
@@ -419,6 +444,12 @@ fun OngakuUiScreen(
                                         label = sk("Reset section order", "節の順序を元に戻す").s,
                                         note = sk("Puts the sections of this page back in their original order, “App language” first.", "このページの節を元の順序に戻します。「アプリの言語」が先頭です。").s,
                                     ) { state.edit { it.copy(sectionOrder = emptyList()) } }
+                                    PillRow(
+                                        icon = SimpIcons.Sort,
+                                        role = SkIconRole.CONNECT,
+                                        label = sk("Reset filter order", "絞り込みの順序を元に戻す").s,
+                                        note = sk("Every screen's filters and groups back in their original order, and the pins back to each screen's own. Open panels and their size are kept.", "すべての画面の絞り込みとまとまりを元の順序に戻し、固定も各画面の初期状態に戻します。開いている欄とその大きさは残ります。").s,
+                                    ) { state.edit { it.resetFilterOrder() } }
                                     PillRow(
                                         icon = SimpIcons.RestartAlt,
                                         role = SkIconRole.DELETE,
@@ -1122,6 +1153,34 @@ private fun weightLabel(w: Int) =
         800 -> sk("800 Extra bold", "800 特太")
         else -> sk("900 Black", "900 極太")
     }.s
+
+private fun quarterLabel(q: Int): String = "${q / 4}" + listOf("", ".25", ".5", ".75")[q % 4] + " dp"
+
+/** The filter parts in the colours and measures below: the field, a chip, a token, the fold button, a share bar. */
+@Composable
+private fun FilterPreview() {
+    val ui = LocalOngakuUi.current
+    var query by remember { mutableStateOf("") }
+    var chosen by remember { mutableStateOf<String?>("w") }
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        SkFilterSearch(query, { query = it }, sk("Search", "検索").s, found = 12, total = 340, anyOn = true)
+        SkShareBar(
+            listOf(
+                SkShare("i", sk("Info", "情報").s, SimpIcons.Info, ui.r(SkRole.FILTER_INFO), 280),
+                SkShare("w", sk("Warning", "警告").s, SimpIcons.Notifications, ui.r(SkRole.FILTER_WARN), 48),
+                SkShare("e", sk("Error", "エラー").s, SimpIcons.Error, ui.r(SkRole.FILTER_ERROR), 12),
+            ),
+            chosen,
+            { chosen = it },
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            SkFilterPill(sk("Warning", "警告").s, SimpIcons.Notifications, ui.r(SkRole.FILTER_WARN), on = true, onClose = {})
+            SkFilterPill(sk("Title", "題名").s, SimpIcons.Sort, ui.r(SkRole.FILTER_BASE), on = false, count = 7)
+            Spacer(Modifier.weight(1f))
+            SkFoldButton(open = false, badge = 1, onClick = {})
+        }
+    }
+}
 
 private fun borderLabel(dp: Int) = if (dp == 0) sk("0 dp — no borders", "0 dp — 線なし").s else "$dp dp"
 

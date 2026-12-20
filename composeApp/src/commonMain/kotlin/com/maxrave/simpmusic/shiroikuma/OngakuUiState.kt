@@ -111,6 +111,12 @@ fun OngakuUi.sane(): OngakuUi =
         sectionOrder = sectionOrder.filter { SkSection.byId(it) != null }.distinct(),
         sectionsOpen = sectionsOpen.filter { SkSection.byId(it) != null }.distinct(),
         recent = recent.take(24),
+        filterOnQ = filterOnQ.coerceIn(4, 24),
+        filterOffQ = filterOffQ.coerceIn(2, 16),
+        filterGlowPct = filterGlowPct.coerceIn(0, 100),
+        filterBarDp = filterBarDp.coerceIn(2, 16),
+        filterDimPct = filterDimPct.coerceIn(10, 100),
+        filterBadgeDp = filterBadgeDp.coerceIn(10, 24),
     )
 
 /**

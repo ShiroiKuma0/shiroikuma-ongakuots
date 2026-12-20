@@ -12,6 +12,33 @@ upstream commit the build sits on, and `NNN` restarts at `+000` on every new pin
 `versionCode` is a plain number, one higher with every build; builds up to `+020` used
 `<upstream code> * 10000 + <build>` instead.
 
+## Unreleased
+
+### 白い熊 音楽乙
+
+- **The family's filter look** (black-yellow-theme skill, “Filters”, built in
+  `2.8.0+2026-12-13.17-26.g0659635a+002`). One set of parts in `shiroikuma/SkFilters.kt`: a
+  search field that is always visible, with the count “found / total” and a ✕ that clears every
+  filter; a share bar of exclusive states; a row with only what is on as tokens (the pinned
+  filters while nothing is) and a fold button with a badge; and the fold-under, a framed panel
+  that opens in place, one line per group, with “All / Less” and “Clear”. A chosen filter has a
+  thick frame, bold text and a soft glow, never a fill. Held, a chip vibrates once and can be
+  carried within its group, or up into the row to pin it; held and let go, it says what it does,
+  with a way to the filter settings.
+  - **Your own playlists:** the search sits under the header and is held at the top, its results
+    in place of the list (no more overlay); “Sort by” moved from its sheet into the fold-under,
+    and an order other than “Older first” is a token. “Change order” / “Done” is a pill and
+    translated.
+  - **The app log:** the levels are a share bar (info, warnings, errors, each as wide as its
+    share) and a “Level” group with counts; a level shows that level only. The count shows the
+    lines found out of all.
+  - **YouTube playlists and the Library lists** (Favourite, Downloaded, Cached, Most played,
+    Replay Mix, the recaps and top lists, followed artists): the search field is always there,
+    with its count, in place of the magnifier.
+  - **UI page:** a new section “Filters” — the frames, the glow, the share bar's height and
+    dimming, the badge, and the colours of every part, with a preview; “Reset filter order” in
+    Maintenance. Open state, size, order and pins are kept per screen and travel in the export.
+
 ## 2.8.0+2026-12-13.17-26.g0659635a+000 — 2026-12-14
 
 ### 白い熊 音楽乙
