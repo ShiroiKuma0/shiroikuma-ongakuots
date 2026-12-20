@@ -618,7 +618,7 @@
     <string name="secure_dns_timeout">No answer within 5 seconds.</string>
     <string name="offline_only">Downloaded music only</string>
     <string name="offline_only_description">Plays only what you downloaded and stops using the internet</string>
-    <string name="offline_only_home_message">SimpMusic plays only what you downloaded. Turn it off to browse and stream again.</string>
+    <string name="offline_only_home_message">白い熊 音楽乙 plays only what you downloaded. Turn it off to browse and stream again.</string>
     <string name="turn_off">Turn off</string>
     <string name="pause_all">Pause all</string>
     <string name="resume_downloads">Resume</string>

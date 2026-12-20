@@ -16,6 +16,7 @@ import simpmusic.composeapp.generated.resources.scrobbling
 import com.maxrave.simpmusic.ui.navigation.destination.home.ScrobblingDestination
 import com.maxrave.simpmusic.shiroikuma.m3.Slider
 import com.maxrave.simpmusic.shiroikuma.SkDestructiveIf
+import com.maxrave.simpmusic.shiroikuma.sk
 import com.maxrave.simpmusic.shiroikuma.SkWhite
 import com.maxrave.simpmusic.shiroikuma.SkLightGray
 import com.maxrave.simpmusic.shiroikuma.SkGreen
@@ -170,7 +171,6 @@ import com.maxrave.simpmusic.ui.component.LoadingDialog
 import com.maxrave.simpmusic.ui.component.LocalSettingSearch
 import com.maxrave.simpmusic.ui.component.LyricsSourcesSheet
 import com.maxrave.simpmusic.ui.component.RippleIconButton
-import com.maxrave.simpmusic.ui.component.HelpLinks
 import com.maxrave.simpmusic.ui.component.SearchTextField
 import com.maxrave.simpmusic.ui.component.SettingGroup
 import com.maxrave.simpmusic.ui.component.SettingGroupShape
@@ -231,13 +231,6 @@ import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 import simpmusic.composeapp.generated.resources.Res
-import simpmusic.composeapp.generated.resources.help_and_feedback
-import simpmusic.composeapp.generated.resources.help_discord
-import simpmusic.composeapp.generated.resources.help_discord_description
-import simpmusic.composeapp.generated.resources.help_reddit
-import simpmusic.composeapp.generated.resources.help_reddit_description
-import simpmusic.composeapp.generated.resources.help_report_bug
-import simpmusic.composeapp.generated.resources.help_report_bug_description
 import simpmusic.composeapp.generated.resources.app_icon_close_warning
 import simpmusic.composeapp.generated.resources.app_icon_liquid_glass
 import simpmusic.composeapp.generated.resources.app_icon_minimalism_dark
@@ -916,23 +909,9 @@ fun SettingScreen(
                             onClick = { navController.navigate(OngakuUiDestination) },
                         )
                     }
-                    // First of all, so a user with a problem finds where to ask before anything else.
-                    SettingGroup(title = stringResource(Res.string.help_and_feedback)) {
-                        SettingItem(
-                            title = stringResource(Res.string.help_discord),
-                            subtitle = stringResource(Res.string.help_discord_description),
-                            onClick = { uriHandler.openUri(HelpLinks.DISCORD) },
-                        )
-                        SettingItem(
-                            title = stringResource(Res.string.help_report_bug),
-                            subtitle = stringResource(Res.string.help_report_bug_description),
-                            onClick = { uriHandler.openUri(HelpLinks.GITHUB_ISSUES) },
-                        )
-                        SettingItem(
-                            title = stringResource(Res.string.help_reddit),
-                            subtitle = stringResource(Res.string.help_reddit_description),
-                            onClick = { uriHandler.openUri(HelpLinks.REDDIT) },
-                        )
+                    // shiroikuma fork: upstream's "Help & feedback" (its Discord, GitHub issues and
+                    // Reddit) is not shown; its two tip rows keep a group of their own.
+                    SettingGroup(title = sk("Tips", "ヒント").s) {
                         SettingItem(
                             title = stringResource(Res.string.tips_turn_off),
                             subtitle = stringResource(Res.string.tips_turn_off_info),
