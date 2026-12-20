@@ -3514,7 +3514,7 @@ fun SettingScreen(
             },
             containerColor = MaterialTheme.colorScheme.surface,
             dragHandle = {},
-            scrimColor = Color.Black.copy(alpha = .5f),
+            scrimColor = SkBlack.copy(alpha = .5f),
             sheetState = sheetState,
             contentWindowInsets = { WindowInsets(0, 0, 0, 0) },
             shape = RectangleShape,

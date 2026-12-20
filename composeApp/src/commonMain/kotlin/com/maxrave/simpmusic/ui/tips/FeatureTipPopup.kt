@@ -1,5 +1,10 @@
 package com.maxrave.simpmusic.ui.tips
 
+import com.maxrave.simpmusic.shiroikuma.SkWhite
+import com.maxrave.simpmusic.shiroikuma.SkBlack
+import com.maxrave.simpmusic.shiroikuma.ColorSlot
+import com.maxrave.simpmusic.shiroikuma.LocalOngakuUi
+import androidx.compose.foundation.border
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -57,7 +62,7 @@ internal expect fun FeatureTipWindow(
 private val BubbleMargin = 14.dp
 private val BubbleCorner = 16.dp
 private val BubbleShape = RoundedCornerShape(BubbleCorner)
-private val BubbleShadow = Shadow(radius = 16.dp, color = Color.Black.copy(alpha = 0.18f), offset = DpOffset(0.dp, 4.dp))
+private val BubbleShadow = Shadow(radius = 16.dp, color = SkBlack.copy(alpha = 0.18f), offset = DpOffset(0.dp, 4.dp))
 private val BubbleText = Color(0xFF3C3C3C)
 
 private object WindowOrigin : PopupPositionProvider {
@@ -87,6 +92,16 @@ internal fun FeatureTipPopup(
         LaunchedEffect(Unit) { opacity.animateTo(1f, tween(durationMillis = 200)) }
         val fontSize = scaledSp(12)
         val lineHeight = scaledSp(16.8)
+        // shiroikuma fork: in the house theme the bubble is the menu ground framed in the border
+        // colour, with the text colour inside, and its caret is a filled triangle of the frame colour.
+        // Always framed there, whatever the frames switch says: a black bubble without a frame would
+        // vanish into the scrim. Upstream's white bubble while the theme is off.
+        val ui = LocalOngakuUi.current
+        val house = ui.enabled
+        val bubbleGround = if (house) ui.c(ColorSlot.MENU_BG) else SkWhite
+        val caretColor = if (house) ui.c(ColorSlot.BORDER) else SkWhite
+        val bubbleText = if (house) ui.c(ColorSlot.TEXT) else BubbleText
+        val bubbleFrame = if (house) Modifier.border(ui.borderWidthDp.dp.coerceAtLeast(1.dp), ui.c(ColorSlot.BORDER), BubbleShape) else Modifier
         Layout(
             modifier =
                 Modifier
@@ -108,7 +123,7 @@ internal fun FeatureTipPopup(
                                 }
                             }
                         onDrawWithContent {
-                            drawPath(outsideAnchor, Color.Black, alpha = scrimAlpha)
+                            drawPath(outsideAnchor, SkBlack, alpha = scrimAlpha)
                             // Keep the bubble's shadow off the highlighted control as well.
                             clipPath(outsideAnchor) { this@onDrawWithContent.drawContent() }
                         }
@@ -122,20 +137,21 @@ internal fun FeatureTipPopup(
                             lineTo(0f, size.height)
                             close()
                         }
-                    drawPath(caret, Color.White)
+                    drawPath(caret, caretColor)
                 }
                 Column(
                     modifier =
                         Modifier
                             .dropShadow(BubbleShape, BubbleShadow)
-                            .background(Color.White, BubbleShape)
+                            .background(bubbleGround, BubbleShape)
+                            .then(bubbleFrame)
                             .verticalScroll(rememberScrollState())
                             .padding(horizontal = 14.dp, vertical = 12.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Text(
                         text = title,
-                        color = BubbleText,
+                        color = bubbleText,
                         fontSize = fontSize,
                         lineHeight = lineHeight,
                         fontWeight = FontWeight.Bold,
@@ -143,7 +159,7 @@ internal fun FeatureTipPopup(
                     )
                     Text(
                         text = body,
-                        color = BubbleText,
+                        color = bubbleText,
                         fontSize = fontSize,
                         lineHeight = lineHeight,
                         textAlign = TextAlign.Center,

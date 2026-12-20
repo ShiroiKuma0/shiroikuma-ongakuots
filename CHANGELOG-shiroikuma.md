@@ -12,6 +12,48 @@ upstream commit the build sits on, and `NNN` restarts at `+000` on every new pin
 `versionCode` is a plain number, one higher with every build; builds up to `+020` used
 `<upstream code> * 10000 + <build>` instead.
 
+## Unreleased
+
+### 白い熊 音楽乙
+
+- **Upstream sync** (build `2.9.0+2026-12-20.14-06.g72c5a098+000`). The pin moves from `a48c6881`
+  (2026-12-19 06:27) to `72c5a098` (2026-12-20 14:06): 1 upstream commit in the app and 1 in
+  `core` (`1670c8c` → `18c06ca`). Upstream's version stays 2.9.0 / 66. The build counter restarts
+  at `+000`.
+- **Feature tips in the house look.** Upstream's coach marks draw a white bubble; with our theme
+  on, the bubble is the menu ground framed in the border colour with the text colour inside, and
+  its caret is a filled triangle of the frame colour. Always framed, so it never vanishes into the
+  scrim.
+- **No launch banner to wait for.** Upstream holds Home's tips until its promotion banner has been
+  decided; that banner is gone here, so Home's tips wait only behind Home's own dialogs.
+- **Help & feedback stays out.** Upstream moved its two tip switches into that group; they now sit
+  in a group of their own, “Tips”, at the top of Settings. The Home avatar tip no longer mentions
+  Help & feedback.
+- **The new screens** (Android Auto, Scrobbling) and the tips popup take the house widgets and
+  colours (`apply_imports.py`).
+- **Japanese** for all 144 new strings, and a Japanese file for the Android Auto strings in `core`,
+  which had none. Eight new strings name 白い熊 音楽乙, not SimpMusic, in English and Vietnamese,
+  and so does the car's “Quick add” hint.
+
+### Upstream SimpMusic `a48c6881` → `72c5a098` (2.9.0)
+
+- **LAN cast**: play to TVs and speakers on your network — DLNA/UPnP, Sonos and FCast — from the
+  Output sheet. Receivers get the music through a local proxy, never a YouTube address. No volume
+  control on receivers.
+- **Android Auto page** (Settings › Android Auto): playlists pinned on the car's Home and a
+  Quick-add action that puts the playing song into a chosen playlist.
+- **Car lights**: the app's theme colours sent to Magic CarLight lights over Bluetooth LE, with
+  auto-connect and per-zone colours. New Bluetooth permissions (location only up to Android 11).
+- **Scrobbling page** (Settings › Scrobbling): Last.fm, ListenBrainz with a custom server
+  (Maloja, Koito …), and new **Libre.fm** and **teal.fm**. Last.fm stays unavailable in this
+  FOSS build.
+- **Feature tips**: 31 one-time coach marks beside controls you have not tried; “Show tips” and
+  “Show tips again” in Settings.
+- **Fixes**: Android Auto no longer empties a queue it has just loaded (and no longer crashes the
+  cast wrapper with it); Android Auto's Home cards show the artist instead of the word “Song”.
+- **Toasts** that say why a LAN cast ended, including one that ended in the background.
+- The database moves to version 35 (`car_pinned_playlist`), migrated automatically.
+
 ## 2.9.0+2026-12-19.06-27.ga48c6881+000 — 2026-12-20
 
 ### 白い熊 音楽乙
