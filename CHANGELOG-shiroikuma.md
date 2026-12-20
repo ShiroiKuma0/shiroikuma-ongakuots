@@ -12,11 +12,11 @@ upstream commit the build sits on, and `NNN` restarts at `+000` on every new pin
 `versionCode` is a plain number, one higher with every build; builds up to `+020` used
 `<upstream code> * 10000 + <build>` instead.
 
-## Unreleased
+## 2.9.0+2026-12-19.06-27.ga48c6881+000 — 2026-12-20
 
 ### 白い熊 音楽乙
 
-- **The family's filter look** (black-yellow-theme skill, “Filters”, built in
+- **The family's filter look** (first built in
   `2.8.0+2026-12-13.17-26.g0659635a+002`). One set of parts in `shiroikuma/SkFilters.kt`: a
   search field that is always visible, with the count “found / total” and a ✕ that clears every
   filter; a share bar of exclusive states; a row with only what is on as tokens (the pinned
@@ -38,6 +38,8 @@ upstream commit the build sits on, and `NNN` restarts at `+000` on every new pin
   - **UI page:** a new section “Filters” — the frames, the glow, the share bar's height and
     dimming, the badge, and the colours of every part, with a preview; “Reset filter order” in
     Maintenance. Open state, size, order and pins are kept per screen and travel in the export.
+- **Repository:** our guide moved to `.claude/CLAUDE.md`; upstream's root `CLAUDE.md` stays as
+  upstream writes it and is no longer loaded by our sessions.
 - **Upstream sync** (build `2.9.0+2026-12-19.06-27.ga48c6881+000`). The pin moves from `0659635a`
   (2026-12-13 17:26) to `a48c6881` (2026-12-19 06:27): 7 upstream commits in the app and 3 in
   `core` (`a2fcc46` → `1670c8c`). Upstream's version moves to 2.9.0 / 66. The build counter

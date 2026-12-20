@@ -14,7 +14,7 @@ wiped phone; Android Auto in the house colours; and no telemetry at all.
 
 Installs **side-by-side** with the official SimpMusic (app id `shiroikuma.ongakuots`).
 
-**📥 Latest release: [`2.8.0+2026-12-13.17-26.g0659635a+000`](https://github.com/ShiroiKuma0/shiroikuma-ongakuots/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-ongakuots/releases)
+**📥 Latest release: [`2.9.0+2026-12-19.06-27.ga48c6881+000`](https://github.com/ShiroiKuma0/shiroikuma-ongakuots/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-ongakuots/releases)
 
 </div>
 
@@ -59,6 +59,17 @@ red deletes. A › marks a row that opens something. Settings rows carry the sam
 
 All of it reaches SimpMusic's own screens without rewriting them: the widgets are drop-ins that
 upstream's files take by a single import line, re-applied by one script after every upstream sync.
+
+---
+
+## 🔎 Filters in one look
+
+Every list you narrow looks and works the same: the search field is always there and says how many
+items it lets through (“**12** / 340”); a thin share bar shows the app log's info, warnings and
+errors, each as wide as its share; only what is on shows as tokens, one tap to take it off; and a
+fold button opens every filter in place under the row — never a sheet, and live, with no Apply.
+Chips are held and carried to reorder them or to pin them in the row; held and let go, they say
+what they do. Your own playlists, YouTube playlists, the Library lists and the app log use it.
 
 ---
 
@@ -155,8 +166,9 @@ floating action button, the now-playing row marker, the action strip.
 Built FOSS: no Sentry, no Firebase Crashlytics, no Google Cast SDK, Last.fm stubbed. The in-app
 updater is removed rather than repointed — it asks GitHub for *upstream's* newest release, which
 could only ever offer an APK that cannot install over this one. Upstream's blog-promo dialog, its
-daily blog-RSS notification worker, its remote-config launch banners and promo line, and its
-sponsor and review links are gone too. So is the check that locks any build not signed by upstream
+daily blog-RSS notification worker, its remote-config launch banners and promo line, its
+sponsor and review links, and its “Help & feedback” links to SimpMusic's Discord, issues and Reddit
+are gone too. So is the check that locks any build not signed by upstream
 out of the app, which fetched its keys from the network at every start.
 
 ---
