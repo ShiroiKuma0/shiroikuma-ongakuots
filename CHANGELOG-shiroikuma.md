@@ -12,7 +12,7 @@ upstream commit the build sits on, and `NNN` restarts at `+000` on every new pin
 `versionCode` is a plain number, one higher with every build; builds up to `+020` used
 `<upstream code> * 10000 + <build>` instead.
 
-## Unreleased
+## 2.9.0+2026-12-20.14-06.g72c5a098+000 — 2026-12-20
 
 ### 白い熊 音楽乙
 
@@ -31,6 +31,10 @@ upstream commit the build sits on, and `NNN` restarts at `+000` on every new pin
   Help & feedback.
 - **The new screens** (Android Auto, Scrobbling) and the tips popup take the house widgets and
   colours (`apply_imports.py`).
+- **Release build fixed for LAN cast.** Ktor's server code, which upstream's LAN cast proxy now
+  pulls in, refers to `java.lang.management`, which Android lacks; R8 stopped the release build on
+  it. Two `-dontwarn` lines in `androidApp/proguard-rules.pro` let it through (Ktor catches the
+  missing class at run time).
 - **Japanese** for all 144 new strings, and a Japanese file for the Android Auto strings in `core`,
   which had none. Eight new strings name 白い熊 音楽乙, not SimpMusic, in English and Vietnamese,
   and so does the car's “Quick add” hint.
