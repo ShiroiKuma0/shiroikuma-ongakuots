@@ -12,6 +12,15 @@ upstream commit the build sits on, and `NNN` restarts at `+000` on every new pin
 `versionCode` is a plain number, one higher with every build; builds up to `+020` used
 `<upstream code> * 10000 + <build>` instead.
 
+## 2.9.0+2026-12-20.14-06.g72c5a098+001 — 2026-12-23
+
+### 白い熊 音楽乙
+
+- **白い熊 車 is a car host.** The car app service of a release build accepted only the hosts on
+  the Car App Library's sample list, so 白い熊 車 (`shiroikuma.kuruma`) was refused with
+  “Unrecognized host”. It is now allowed by its release signing certificate; Google's Android
+  Auto keeps working as before.
+
 ## 2.9.0+2026-12-20.14-06.g72c5a098+000 — 2026-12-20
 
 ### 白い熊 音楽乙
