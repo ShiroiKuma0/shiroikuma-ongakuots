@@ -12,6 +12,15 @@ upstream commit the build sits on, and `NNN` restarts at `+000` on every new pin
 `versionCode` is a plain number, one higher with every build; builds up to `+020` used
 `<upstream code> * 10000 + <build>` instead.
 
+## 2.9.0+2026-12-20.14-06.g72c5a098+002 — 2026-12-23
+
+### 白い熊 音楽乙
+
+- **The car screens speak Japanese throughout.** The last English literals in the Android Auto
+  screens — the “Queue” title, “Queue is empty”, the “Search songs” hint, “No results” and
+  “Nothing to show” — are string resources now, with their Japanese (キュー, キューは空です,
+  曲を検索, 何も見つかりませんでした, 表示する項目はありません).
+
 ## 2.9.0+2026-12-20.14-06.g72c5a098+001 — 2026-12-23
 
 ### 白い熊 音楽乙
