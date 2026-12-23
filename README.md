@@ -14,7 +14,7 @@ wiped phone; Android Auto in the house colours; and no telemetry at all.
 
 Installs **side-by-side** with the official SimpMusic (app id `shiroikuma.ongakuots`).
 
-**📥 Latest release: [`2.9.0+2026-12-20.14-06.g72c5a098+000`](https://github.com/ShiroiKuma0/shiroikuma-ongakuots/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-ongakuots/releases)
+**📥 Latest release: [`2.9.0+2026-12-20.14-06.g72c5a098+001`](https://github.com/ShiroiKuma0/shiroikuma-ongakuots/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-ongakuots/releases)
 
 </div>
 
@@ -158,6 +158,9 @@ A car theme makes `CarColor.PRIMARY`/`SECONDARY` the house yellow, and a runtime
 two Auto slots on the UI page. Auto's host draws its own backgrounds and enforces its own contrast
 for driver-distraction reasons, so the yellow lands on what the app is allowed to tint — the
 floating action button, the now-playing row marker, the action strip.
+
+Besides Google's Android Auto, the car screens also open in 白い熊 車, which is accepted as a car
+host by its signing certificate.
 
 ---
 
