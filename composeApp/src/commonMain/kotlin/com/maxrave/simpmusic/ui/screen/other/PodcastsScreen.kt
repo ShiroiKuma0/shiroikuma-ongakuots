@@ -19,6 +19,7 @@
 
 package com.maxrave.simpmusic.ui.screen.other
 
+import com.maxrave.simpmusic.shiroikuma.SkWhite
 import com.maxrave.simpmusic.shiroikuma.SkBlack
 import com.maxrave.simpmusic.shiroikuma.m3.TextButton
 import androidx.compose.animation.AnimatedVisibility
@@ -226,7 +227,7 @@ fun PodcastScreen(
                             if (isPortrait) {
                                 // The glass buttons are siblings of the backdrop source, never its children:
                                 // nesting them is the render-feedback loop that kills the RuntimeShader.
-                                val artworkBackdrop = rememberBackdrop(Color.Black)
+                                val artworkBackdrop = rememberBackdrop(SkBlack)
                                 Box(
                                     modifier =
                                         Modifier
@@ -305,7 +306,7 @@ fun PodcastScreen(
                                     )
                                 }
                             } else {
-                                val headerBackdrop = rememberBackdrop(Color.Black)
+                                val headerBackdrop = rememberBackdrop(SkBlack)
                                 Box(modifier = Modifier.fillMaxWidth()) {
                                     Column(
                                         modifier =
@@ -334,7 +335,7 @@ fun PodcastScreen(
                                                 Text(
                                                     text = data.title,
                                                     style = typo().headlineSmall,
-                                                    color = Color.White,
+                                                    color = SkWhite,
                                                     maxLines = 2,
                                                 )
                                                 Spacer(modifier = Modifier.height(4.dp))
@@ -451,7 +452,7 @@ fun PodcastScreen(
                                     // Starts where the episode's text does.
                                     modifier = Modifier.padding(start = 95.dp, end = 16.dp),
                                     thickness = 0.5.dp,
-                                    color = Color.White.copy(alpha = 0.12f),
+                                    color = SkWhite.copy(alpha = 0.12f),
                                 )
                             }
                         }
@@ -594,7 +595,7 @@ private fun PodcastActionPill(
             Icon(
                 imageVector = SimpIcons.Share,
                 contentDescription = stringResource(Res.string.share),
-                tint = Color.White,
+                tint = SkWhite,
             )
         }
     }
@@ -621,14 +622,14 @@ private fun PodcastPlayCluster(
                 Modifier
                     .size(48.dp)
                     .clip(CircleShape)
-                    .background(Color.White.copy(alpha = 0.12f))
+                    .background(SkWhite.copy(alpha = 0.12f))
                     .clickable(onClick = onShuffle),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
                 imageVector = SimpIcons.Shuffle,
                 contentDescription = "Shuffle",
-                tint = Color.White,
+                tint = SkWhite,
                 modifier = Modifier.size(22.dp),
             )
         }
@@ -638,7 +639,7 @@ private fun PodcastPlayCluster(
                     .height(48.dp)
                     .widthIn(min = 110.dp)
                     .clip(CircleShape)
-                    .background(Color.White)
+                    .background(SkWhite)
                     .clickable(onClick = onPlayPause)
                     .padding(horizontal = 20.dp),
             horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
@@ -647,12 +648,12 @@ private fun PodcastPlayCluster(
             Icon(
                 imageVector = if (isPlaying) SimpIcons.Pause else SimpIcons.PlayArrow,
                 contentDescription = null,
-                tint = Color.Black,
+                tint = SkBlack,
                 modifier = Modifier.size(22.dp),
             )
             Text(
                 text = if (isPlaying) "Pause" else "Play",
-                color = Color.Black,
+                color = SkBlack,
                 style = typo().labelLarge,
             )
         }

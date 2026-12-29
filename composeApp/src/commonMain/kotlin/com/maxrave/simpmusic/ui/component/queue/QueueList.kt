@@ -19,6 +19,9 @@
 
 package com.maxrave.simpmusic.ui.component.queue
 
+import com.maxrave.simpmusic.shiroikuma.SkWhite
+import com.maxrave.simpmusic.shiroikuma.m3.FilledTonalButton
+import com.maxrave.simpmusic.shiroikuma.m3.TextButton
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.SizeTransform
@@ -54,12 +57,10 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -501,10 +502,10 @@ private fun QueuePill(
 
 @Composable
 private fun queueTextColor(forceDark: Boolean): Color =
-    if (forceDark) Color.White else MaterialTheme.colorScheme.onSurface
+    if (forceDark) SkWhite else MaterialTheme.colorScheme.onSurface
 
 @Composable
 private fun queuePillColor(forceDark: Boolean): Color =
-    if (forceDark) Color.White.copy(alpha = 0.12f) else MaterialTheme.colorScheme.surfaceContainerHigh
+    if (forceDark) SkWhite.copy(alpha = 0.12f) else MaterialTheme.colorScheme.surfaceContainerHigh
 
 internal fun List<Track>.hasQueuedRows(): Boolean = any { it.queueSource == QueueSource.QUEUED }

@@ -187,7 +187,7 @@
     <string name="log_in">Log in</string>
     <string name="log_in_to_YouTube">Log in to YouTube</string>
     <string name="youtube_session_expired_title">YouTube sign-in expired</string>
-    <string name="youtube_session_expired_message">SimpMusic can no longer use your YouTube account. Your library, playlists and recommendations need you to sign in again.</string>
+    <string name="youtube_session_expired_message">白い熊 音楽乙 can no longer use your YouTube account. Your library, playlists and recommendations need you to sign in again.</string>
     <string name="youtube_session_expired_sign_in">Sign in again</string>
     <string name="log_in_to_get_personally_data">Log in to get personally data</string>
     <string name="login_success">Login success</string>
@@ -1552,7 +1552,7 @@
     <string name="cast_incompatible">This FCast receiver needs a newer protocol version</string>
     <string name="cast_ended_in_background">Casting stopped while 白い熊 音楽乙 was in the background</string>
     <string name="ai_apps">AI apps</string>
-    <string name="ai_apps_enabled">Let AI apps control SimpMusic</string>
+    <string name="ai_apps_enabled">Let AI apps control 白い熊 音楽乙</string>
     <string name="ai_apps_enabled_summary">Claude, ChatGPT and others on this computer can find and play music, and change the queue, the sound and the page on screen</string>
     <string name="ai_apps_library">Change my library</string>
     <string name="ai_apps_library_summary">See and edit your playlists, like songs, follow artists</string>
@@ -1585,7 +1585,7 @@
     <string name="ai_apps_remote_enable">Turn on Allow other devices</string>
     <string name="ai_apps_remote_run">Run this in a terminal on the other computer, with the key in place of &lt;key&gt;</string>
     <string name="ai_apps_remote_tunnel">Claude on the web or your phone needs a tunnel of your own to this port, with HTTPS.</string>
-    <string name="ai_apps_remote_firewall">The first time, your system may ask whether to let SimpMusic take connections.</string>
+    <string name="ai_apps_remote_firewall">The first time, your system may ask whether to let 白い熊 音楽乙 take connections.</string>
     <string name="ai_apps_address_placeholder">&lt;address of this computer&gt;</string>
     <string name="ai_apps_copy">Copy</string>
     <string name="ai_apps_copied">Copied</string>
@@ -1618,7 +1618,7 @@
         <item quantity="other">YouTube did not take over %2$d changes %1$s made to "%3$s"</item>
     </plurals>
     <string name="siri_shortcuts">Siri and Shortcuts</string>
-    <string name="siri_enabled">Let Siri and Shortcuts control SimpMusic</string>
+    <string name="siri_enabled">Let Siri and Shortcuts control 白い熊 音楽乙</string>
     <string name="siri_enabled_summary">Play music, change the queue and set the sleep timer, by voice or from a shortcut</string>
     <string name="siri_library">Change my library</string>
     <string name="siri_library_summary">See and edit your playlists, like songs, follow artists</string>

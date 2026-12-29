@@ -173,7 +173,7 @@
     <string name="log_in">Đăng nhập</string>
     <string name="log_in_to_YouTube">Đăng nhập vào YouTube</string>
     <string name="youtube_session_expired_title">Phiên đăng nhập YouTube đã hết hạn</string>
-    <string name="youtube_session_expired_message">SimpMusic không còn dùng được tài khoản YouTube của bạn. Thư viện, playlist và gợi ý cần bạn đăng nhập lại.</string>
+    <string name="youtube_session_expired_message">白い熊 音楽乙 không còn dùng được tài khoản YouTube của bạn. Thư viện, playlist và gợi ý cần bạn đăng nhập lại.</string>
     <string name="youtube_session_expired_sign_in">Đăng nhập lại</string>
     <string name="log_in_to_get_personally_data">Đăng nhập để cá nhân hoá nguồn dữ liệu</string>
     <string name="login_success">Đăng nhập thành công</string>
@@ -1340,7 +1340,7 @@
     <string name="cast_incompatible">Thiết bị nhận FCast này cần phiên bản giao thức mới hơn</string>
     <string name="cast_ended_in_background">Đã dừng truyền phát khi 白い熊 音楽乙 chạy nền</string>
     <string name="siri_shortcuts">Siri và Phím tắt</string>
-    <string name="siri_enabled">Cho Siri và Phím tắt điều khiển SimpMusic</string>
+    <string name="siri_enabled">Cho Siri và Phím tắt điều khiển 白い熊 音楽乙</string>
     <string name="siri_enabled_summary">Phát nhạc, thêm vào hàng chờ và hẹn giờ ngủ bằng giọng nói hoặc từ phím tắt</string>
     <string name="siri_library">Thay đổi thư viện của tôi</string>
     <string name="siri_library_summary">Xem và sửa danh sách phát, thích bài hát, theo dõi nghệ sĩ</string>

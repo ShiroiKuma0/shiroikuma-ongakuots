@@ -12,6 +12,39 @@ upstream commit the build sits on, and `NNN` restarts at `+000` on every new pin
 `versionCode` is a plain number, one higher with every build; builds up to `+020` used
 `<upstream code> * 10000 + <build>` instead.
 
+## Unreleased
+
+### 白い熊 音楽乙
+
+- **Upstream sync** onto `98e410ac` (2026-12-28 08:35 UTC), the pin `2.9.0+2026-12-28.08-35.g98e410ac`.
+  The build counter restarts at `+000`; upstream's version stays 2.9.0 / 66.
+- **Japanese for the new strings** — AI apps (the “Let AI apps control” rows, the MCP setup steps,
+  the activity lines), Siri and Shortcuts, the YouTube sign-in expiry, the queue editing and the
+  session playlists. Names that stay in English are kept as they are.
+- **De-branding** of the four new strings that named SimpMusic, in every locale.
+- **白い熊 車** stays an accepted car host beside upstream's official AARE release.
+- The duplicate R8 keep rules for `java.lang.management` are gone; upstream carries them now.
+
+### Upstream SimpMusic 72c5a098 → 98e410ac (dev)
+
+- **Queue like Spotify's**: the queue continues and reorders the way Spotify's does, listening
+  sessions can be opened, AI tools can use SimpMusic, and the car lights are dropped.
+- **Loading and Home**: three hopping dots while loading, grid shelves on Home, and titles that
+  come to rest.
+- **Sound**: songs with a named audio track have sound again (protobuf fields kept through R8);
+  videos with no 256 kbps sound load; a picture-only stream is never played as a song's sound;
+  a video steps down to the best sound left instead of HLS.
+- **Links** to albums, podcasts and radios open the right page.
+- **Backup** no longer closes the app every few days or interrupts playback.
+- **Artwork** for YouTube mixes is asked for at the size shown; the session artwork is capped at
+  the ROM's own limit.
+- **Lyrics** draw Hindi and other Indic words.
+- **Cast** plays the next track when the receiver finishes one; Analytics counts only songs that
+  really played.
+- **iPhone**: Siri and Shortcuts, a launch-crash fix, sign-in expiry notices.
+- **Desktop** is rewritten in Rust on a headless Kotlin server (Desktop only).
+- **Licence**: section 7 terms and a licence header in every source file.
+
 ## 2.9.0+2026-12-20.14-06.g72c5a098+002 — 2026-12-23
 
 ### 白い熊 音楽乙

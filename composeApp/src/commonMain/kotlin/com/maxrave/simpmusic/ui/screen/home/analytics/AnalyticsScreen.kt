@@ -1199,7 +1199,7 @@ private fun QuickFactsSection(
                                     Icon(
                                         imageVector = SimpIcons.KeyboardArrowRight,
                                         contentDescription = null,
-                                        tint = Color.White.copy(alpha = 0.7f),
+                                        tint = SkWhite.copy(alpha = 0.7f),
                                         modifier = Modifier.padding(bottom = 2.dp).size(18.dp),
                                     )
                                 }

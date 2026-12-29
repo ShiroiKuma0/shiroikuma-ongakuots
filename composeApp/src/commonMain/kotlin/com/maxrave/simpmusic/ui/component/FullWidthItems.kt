@@ -19,6 +19,7 @@
 
 package com.maxrave.simpmusic.ui.component
 
+import com.maxrave.simpmusic.shiroikuma.SkWhite
 import com.maxrave.simpmusic.ui.component.share.ShareCardItem
 import com.maxrave.simpmusic.shiroikuma.SkBlack
 import androidx.compose.animation.AnimatedVisibility
@@ -192,8 +193,8 @@ fun SongFullWidthItems(
     var heightDp by remember { mutableStateOf(0.dp) }
     val addToQueue by rememberUpdatedState(onAddToQueue)
     val swipeAway by rememberUpdatedState(onSwipeAway)
-    val controlsColor = if (forceDark) Color.White else MaterialTheme.colorScheme.primary
-    val onControlsColor = if (forceDark) Color.Black else MaterialTheme.colorScheme.onPrimary
+    val controlsColor = if (forceDark) SkWhite else MaterialTheme.colorScheme.primary
+    val onControlsColor = if (forceDark) SkBlack else MaterialTheme.colorScheme.onPrimary
     val queueRow = dragHandleDescription != null || pinnedPlayingRow
     val selectionColor = if (queueRow) controlsColor else seed
     val ticked by animateFloatAsState(if (isSelected) 1f else 0f, if (queueRow) tween(150) else snap())

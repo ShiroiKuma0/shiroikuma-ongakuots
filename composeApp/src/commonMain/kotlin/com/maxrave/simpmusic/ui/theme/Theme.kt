@@ -31,6 +31,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LocalRippleConfiguration
 import androidx.compose.material3.RippleConfiguration
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -47,6 +48,35 @@ import com.maxrave.simpmusic.shiroikuma.LocalOngakuUi
 import com.maxrave.simpmusic.shiroikuma.OngakuUi
 import com.maxrave.simpmusic.shiroikuma.OngakuUiState
 import org.koin.compose.koinInject
+
+@Immutable
+data class AppColors(
+    val favorite: Color,
+    val lyricActive: Color,
+    val shimmerBackground: Color,
+    val shimmerLine: Color,
+    val overlay: Color,
+    val overlayHeavy: Color,
+)
+
+private val DarkAppColors =
+    AppColors(
+        favorite = favoriteColor,
+        lyricActive = lyricActiveColor,
+        shimmerBackground = shimmerBackground,
+        shimmerLine = shimmerLine,
+        overlay = overlay,
+        overlayHeavy = blackMoreOverlay,
+    )
+
+// Overlays stay dark in both themes: they cover artwork, where content is always light.
+private val LightAppColors =
+    DarkAppColors.copy(
+        shimmerBackground = shimmerBackgroundLight,
+        shimmerLine = shimmerLineLight,
+    )
+
+val LocalAppColors = staticCompositionLocalOf { DarkAppColors }
 
 /** The one corner every rounded artwork takes — covers, thumbnails, sleeves — as Spotify's 4dp. */
 val ArtworkShape = RoundedCornerShape(4.dp)

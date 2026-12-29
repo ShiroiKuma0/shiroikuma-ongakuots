@@ -19,6 +19,7 @@
 
 package com.maxrave.simpmusic.ui.component.queue
 
+import com.maxrave.simpmusic.shiroikuma.SkBlack
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
@@ -171,7 +172,7 @@ fun QueueBottomSheet(
             containerColor = Color.Transparent,
             contentColor = Color.Transparent,
             dragHandle = null,
-            scrimColor = Color.Black.copy(alpha = 0.5f),
+            scrimColor = SkBlack.copy(alpha = 0.5f),
             contentWindowInsets = { WindowInsets(0, 0, 0, 0) },
         ) {
             Box(
