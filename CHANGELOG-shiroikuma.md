@@ -12,7 +12,7 @@ upstream commit the build sits on, and `NNN` restarts at `+000` on every new pin
 `versionCode` is a plain number, one higher with every build; builds up to `+020` used
 `<upstream code> * 10000 + <build>` instead.
 
-## Unreleased
+## 2.9.0+2026-12-28.08-35.g98e410ac+000 — 2026-12-30
 
 ### 白い熊 音楽乙
 
@@ -22,6 +22,8 @@ upstream commit the build sits on, and `NNN` restarts at `+000` on every new pin
   the activity lines), Siri and Shortcuts, the YouTube sign-in expiry, the queue editing and the
   session playlists. Names that stay in English are kept as they are.
 - **De-branding** of the four new strings that named SimpMusic, in every locale.
+- **Colour tokens** of the fork’s theme (the app colours and the semantic colours) are restored after
+  the replay, so the theme compiles and paints as before.
 - **白い熊 車** stays an accepted car host beside upstream's official AARE release.
 - The duplicate R8 keep rules for `java.lang.management` are gone; upstream carries them now.
 
