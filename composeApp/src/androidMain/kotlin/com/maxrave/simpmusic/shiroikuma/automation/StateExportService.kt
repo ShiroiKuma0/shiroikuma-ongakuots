@@ -10,11 +10,11 @@ import android.os.Build
 import android.os.Environment
 import android.os.IBinder
 import android.os.PowerManager
-import androidx.documentfile.provider.DocumentFile
 import com.maxrave.logger.Logger
 import com.maxrave.simpmusic.shiroikuma.SkBackup
 import com.maxrave.simpmusic.shiroikuma.SkBackupCat
 import com.maxrave.simpmusic.shiroikuma.SkBackupDir
+import com.maxrave.simpmusic.shiroikuma.files.SkFiles
 import com.maxrave.simpmusic.shiroikuma.skHumanSize
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -23,7 +23,6 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import java.io.File
 import java.io.FileOutputStream
-import java.io.OutputStream
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
@@ -145,12 +144,12 @@ class StateExportService : Service() {
     )
 
     /**
-     * Directory precedence, per the contract: the `path` extra → our configured SAF folder →
+     * Directory precedence, per the contract: the `path` extra → our configured directory →
      * `ERROR:no-directory`.
      *
-     * Writing to an arbitrary absolute path needs All-Files-Access, which this app does not declare
-     * — a music player has no business holding it. So the grant is **checked rather than discovered
-     * by failing**: with it we honour `path`; without it we fall back to the configured folder, and
+     * Writing to an arbitrary absolute path needs All-Files-Access, which the app declares for its
+     * file dialog and 白い熊 grants. The grant is **checked rather than discovered
+     * by failing**: with it we honour `path`; without it we fall back to the configured directory, and
      * only when there is none do we answer the exact string the caller keys its
      * 「全ファイルアクセスを許可」 repair button on.
      */
@@ -184,26 +183,10 @@ class StateExportService : Service() {
             if (!pathOverride.isNullOrBlank()) error("no-storage-access")
             error("no-directory")
         }
-        val dir = DocumentFile.fromTreeUri(this, tree) ?: error("no-directory")
-        dir.findFile("$name.part")?.delete()
-        val part = dir.createFile("application/zip", "$name.part") ?: error("could not create the file")
-        try {
-            val count =
-                contentResolver.openOutputStream(part.uri).use { out: OutputStream? ->
-                    requireNotNull(out) { "could not write to the backup folder" }
-                    SkBackup.export(cats, out, ExportControl::isCancelled, onProgress)
-                }
-            if (!part.renameTo(name)) error("could not finish writing $name")
-            val written = dir.findFile(name)
-            return Written(
-                path = written?.uri?.toString() ?: name,
-                bytes = written?.length() ?: 0L,
-                count = count,
-            )
-        } catch (e: Exception) {
-            runCatching { part.delete() }
-            throw e
-        }
+        // A real path needs the same access; without it the caller is told by the string it keys its repair button on.
+        if (SkFiles.isPath(tree) && !canUseAbsolutePath) error("no-storage-access")
+        val written = SkBackupDir.write(name) { out -> SkBackup.export(cats, out, ExportControl::isCancelled, onProgress) }
+        return Written(written.path, written.bytes, written.count)
     }
 
     /** `items` absent or empty means our **default set**, not everything — §`LIST_CATEGORIES`. */

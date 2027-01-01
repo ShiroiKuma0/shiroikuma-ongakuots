@@ -30,11 +30,17 @@ interface FilePickerLauncher {
  * file path on Desktop — what restoreNative and readPickedFile open on each — or null.
  */
 @Composable
-expect fun filePickerResult(onResultUri: (String?) -> Unit): FilePickerLauncher
+expect fun filePickerResult(
+    // shiroikuma fork: [what] is the line under the file dialog's title: what the file is for.
+    what: String = "",
+    onResultUri: (String?) -> Unit,
+): FilePickerLauncher
 
 @Composable
 expect fun fileSaverResult(
     fileName: String,
     mimeType: String,
+    // shiroikuma fork: [what] is the line under the file dialog's title: what the file is for.
+    what: String = "",
     onResultUri: (String?) -> Unit,
 ): FilePickerLauncher

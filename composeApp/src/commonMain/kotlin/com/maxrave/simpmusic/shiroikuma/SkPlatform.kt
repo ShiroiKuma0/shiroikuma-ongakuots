@@ -1,6 +1,9 @@
 package com.maxrave.simpmusic.shiroikuma
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.text.font.FontFamily
 
 /** One pickable font. [id] is what the theme stores; [label] is drawn in the face it names. */
@@ -99,6 +102,34 @@ expect fun SkExportImportPanel(
 @Composable
 expect fun rememberSkFontImporter(onImported: (String) -> Unit): () -> Unit
 
+/** So that only one dialog stands at a time when the app starts. */
+object SkLaunch {
+    /** The request for the access to all files is on the screen; the app's own start dialogs wait. */
+    var asking by mutableStateOf(false)
+
+    /** Home shows a dialog of its own; the request waits. */
+    var homeDialogOpen by mutableStateOf(false)
+}
+
+/**
+ * What the platform draws over the whole app, inside its theme: on Android the share dialog and the
+ * request for the access to all files, which waits while [dialogOpen].
+ */
+@Composable
+expect fun SkPlatformHosts(dialogOpen: Boolean)
+
+/** What the UI page shows and does for the file dialog. Null where the platform has no such dialog. */
+class SkFileSetup(
+    /** The app may see all files, which its own dialog needs; null where the system knows no such access. */
+    val allowed: Boolean?,
+    val openAccess: () -> Unit,
+    val chooseTagList: () -> Unit,
+    val clearTagList: () -> Unit,
+)
+
+@Composable
+expect fun rememberSkFileSetup(): SkFileSetup?
+
 /**
  * The 保存復元 automation gate, as the UI page needs it.
  *
@@ -167,3 +198,6 @@ val SkBackupCat.note: SkText
                 else -> "ダウンロードした音声そのもの — 大きく、再取得できます"
             },
         )
+
+/** For searching: lower case, without Latin diacritics, wide and half-width forms made the same. が stays apart from か. */
+expect fun skFold(text: String): String

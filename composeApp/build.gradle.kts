@@ -89,6 +89,8 @@ kotlin {
             // shiroikuma fork: the UI page's Export / Import writes into a SAF tree the user grants
             // once, which DocumentFile is the readable way to walk.
             implementation(libs.documentfile)
+            // shiroikuma fork: the icons of the file dialog; R8 keeps only those that are used.
+            implementation("androidx.compose.material:material-icons-extended:1.7.8")
 
             implementation(libs.jetbrains.ui.tooling.preview)
             implementation(libs.constraintlayout.compose)

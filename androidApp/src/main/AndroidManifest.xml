@@ -22,6 +22,11 @@
     <uses-permission
         android:name="android.permission.WRITE_EXTERNAL_STORAGE"
         android:maxSdkVersion="28" />
+    <!-- shiroikuma fork: “All files access”, which the family's own file dialog needs (白い熊, 2026-12-31).
+         Granted on the phone; without it the app falls back to Android's picker. -->
+    <uses-permission
+        android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
+        tools:ignore="ScopedStorage" />
     <uses-permission android:name="androidx.car.app.MEDIA_TEMPLATES" />
     <!-- Login sync: scanning the QR shown by SimpMusic Desktop. -->
     <uses-permission android:name="android.permission.CAMERA" />
@@ -72,6 +77,24 @@
     <queries>
         <package android:name="shiroikuma.oyokanri" />
         <package android:name="shiroikuma.jiyusagyoban" />
+    </queries>
+    <!-- shiroikuma fork: the share dialog — the apps that take what is shared, those with direct
+         targets of their own, and (MAIN) those whose icon a pill can wear. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SEND" />
+            <data android:mimeType="*/*" />
+        </intent>
+        <intent>
+            <action android:name="shiroikuma.action.PICK_SHARE_DESTINATION" />
+        </intent>
+        <intent>
+            <action android:name="shiroikuma.action.SEND_TO_DESTINATION" />
+            <data android:mimeType="*/*" />
+        </intent>
     </queries>
     <queries>
         <intent>

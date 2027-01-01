@@ -59,6 +59,12 @@ actual fun SkExportImportPanel(
 @Composable
 actual fun rememberSkFontImporter(onImported: (String) -> Unit): () -> Unit = {}
 
+@Composable
+actual fun SkPlatformHosts(dialogOpen: Boolean) = Unit
+
+@Composable
+actual fun rememberSkFileSetup(): SkFileSetup? = null
+
 actual object SkAutomation {
     actual fun enabled(): Boolean = false
 
@@ -80,3 +86,11 @@ actual object SkAutomation {
 
 @Composable
 actual fun rememberSkCopier(): (String, String) -> Unit = { _, _ -> }
+
+private val LATIN_MARKS = Regex("[\\u0300-\\u036f]")
+
+// Taken apart to strip the Latin marks, then put together again, so that か does not find が.
+actual fun skFold(text: String): String =
+    java.text.Normalizer
+        .normalize(java.text.Normalizer.normalize(text, java.text.Normalizer.Form.NFKD).replace(LATIN_MARKS, ""), java.text.Normalizer.Form.NFC)
+        .lowercase(java.util.Locale.ROOT)

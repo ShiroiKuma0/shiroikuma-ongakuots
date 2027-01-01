@@ -27,7 +27,7 @@ import platform.UIKit.*
 import platform.darwin.NSObject
 
 @Composable
-actual fun filePickerResult(onResultUri: (String?) -> Unit): FilePickerLauncher {
+actual fun filePickerResult(what: String, onResultUri: (String?) -> Unit): FilePickerLauncher {
     val callback by rememberUpdatedState(onResultUri)
     val delegate = remember { object : NSObject(), UIDocumentPickerDelegateProtocol {
         override fun documentPicker(controller: UIDocumentPickerViewController, didPickDocumentsAtURLs: List<*>) {
@@ -46,7 +46,7 @@ actual fun filePickerResult(onResultUri: (String?) -> Unit): FilePickerLauncher 
 }
 
 @Composable
-actual fun fileSaverResult(fileName: String, mimeType: String, onResultUri: (String?) -> Unit): FilePickerLauncher {
+actual fun fileSaverResult(fileName: String, mimeType: String, what: String, onResultUri: (String?) -> Unit): FilePickerLauncher {
     val callback by rememberUpdatedState(onResultUri)
     return remember(fileName) { object : FilePickerLauncher {
         override fun launch() {

@@ -21,13 +21,13 @@ package com.maxrave.simpmusic.expect
 
 import android.content.ContentValues
 import android.content.Intent
-import android.content.Intent.FLAG_ACTIVITY_NEW_TASK
 import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.FileProvider
 import com.maxrave.logger.Logger
+import com.maxrave.simpmusic.shiroikuma.share.SkShare
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.koin.mp.KoinPlatform.getKoin
@@ -105,8 +105,8 @@ actual suspend fun shareImage(
                     // Without this the receiving app gets a uri it is not allowed to open.
                     addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 }
-            val chooser = Intent.createChooser(sendIntent, chooserTitle).apply { addFlags(FLAG_ACTIVITY_NEW_TASK) }
-            context.startActivity(chooser)
+            // shiroikuma fork: our own share dialog; [chooserTitle] was the heading of the system's sheet.
+            withContext(Dispatchers.Main) { SkShare.open(context, sendIntent) }
             true
         }.getOrElse { error ->
             Logger.e(TAG, "Could not share $fileName: ${error.message}")

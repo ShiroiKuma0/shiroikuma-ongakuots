@@ -22,6 +22,7 @@ package com.maxrave.simpmusic.ui.screen.home
 import com.maxrave.simpmusic.ui.tips.FeatureTip
 import com.maxrave.simpmusic.ui.tips.FeatureTipCoordinator
 import com.maxrave.ktorext.getEngine
+import com.maxrave.simpmusic.shiroikuma.SkLaunch
 import com.maxrave.simpmusic.shiroikuma.SkWhite
 import com.maxrave.simpmusic.shiroikuma.SkBlack
 import com.maxrave.simpmusic.shiroikuma.m3.DropdownMenuItem
@@ -87,6 +88,7 @@ import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -506,7 +508,13 @@ fun HomeScreen(
 //        )
 //    }
 
-    if (showReviewDialog) {
+    // shiroikuma fork: one dialog at a time — these wait for the request for the access to all files, and it for them.
+    val homeDialogOpen = showReviewDialog || showRequestShareLyricsPermissions || shouldShowLogInAlert
+    DisposableEffect(homeDialogOpen) {
+        SkLaunch.homeDialogOpen = homeDialogOpen
+        onDispose { SkLaunch.homeDialogOpen = false }
+    }
+    if (showReviewDialog && !SkLaunch.asking) {
         ReviewDialog(
             onDismissRequest = {
                 sharedViewModel.onDoneReview(
@@ -523,7 +531,7 @@ fun HomeScreen(
         )
     }
 
-    if (showRequestShareLyricsPermissions) {
+    if (showRequestShareLyricsPermissions && !SkLaunch.asking) {
         ShareSavedLyricsDialog(
             onDismissRequest = {
                 showRequestShareLyricsPermissions = false
@@ -548,7 +556,7 @@ fun HomeScreen(
             shouldShowLogInAlert
     val tipCoordinator = koinInject<FeatureTipCoordinator>()
     LaunchedEffect(otherDialogOpen) { tipCoordinator.setHold("home_promo", otherDialogOpen) }
-    if (shouldShowLogInAlert) {
+    if (shouldShowLogInAlert && !SkLaunch.asking) {
         var doNotShowAgain by rememberSaveable {
             mutableStateOf(false)
         }

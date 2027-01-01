@@ -216,6 +216,14 @@ data class OngakuUi(
     val filterBadgeDp: Int = 16,
     /** Per screen: the fold-under open or folded, its size, and the order and pins of its filters. */
     val filterScreens: Map<String, SkFilterPrefs> = emptyMap(),
+
+    // ---- the file dialog ----------------------------------------------------------------------------
+    /** The path of the Org file with the tag list all of 白い熊's apps share; empty: none. */
+    val tagListPath: String = "",
+
+    // ---- the share dialog ---------------------------------------------------------------------------
+    /** The order, the hidden apps, the direct targets and the edits of the pills, each as JSON; written by the share dialog. */
+    val share: Map<String, String> = emptyMap(),
 ) {
     fun color(slot: ColorSlot): SkRgba = colors[slot.id] ?: slot.default
 
@@ -323,3 +331,7 @@ data class OngakuUi(
         const val KEY = "shiroikuma_ongakuots_ui"
     }
 }
+
+/** The keys of [OngakuUi.share] that the UI page resets. */
+const val SK_SHARE_ORDER = "order"
+const val SK_SHARE_HIDDEN = "hidden"

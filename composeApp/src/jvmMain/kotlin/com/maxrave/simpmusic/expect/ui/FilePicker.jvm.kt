@@ -42,7 +42,10 @@ import javax.swing.SwingUtilities
  * jodd.net.MimeTypes broke its mime-table lookup on every OS ("Mime types file missing").
  */
 @Composable
-actual fun filePickerResult(onResultUri: (String?) -> Unit): FilePickerLauncher {
+actual fun filePickerResult(
+    what: String,
+    onResultUri: (String?) -> Unit,
+): FilePickerLauncher {
     val currentOnResultUri by rememberUpdatedState(onResultUri)
     return remember {
         object : FilePickerLauncher {
@@ -74,6 +77,7 @@ internal fun showOpenFileDialog(
 actual fun fileSaverResult(
     fileName: String,
     mimeType: String,
+    what: String,
     onResultUri: (String?) -> Unit,
 ): FilePickerLauncher =
     object : FilePickerLauncher {

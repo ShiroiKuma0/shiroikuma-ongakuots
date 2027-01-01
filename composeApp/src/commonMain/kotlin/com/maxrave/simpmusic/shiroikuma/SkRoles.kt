@@ -20,6 +20,7 @@ import com.maxrave.simpmusic.ui.icon.PlayCircle
 import com.maxrave.simpmusic.ui.icon.RestartAlt
 import com.maxrave.simpmusic.ui.icon.Sensors
 import com.maxrave.simpmusic.ui.icon.Settings
+import com.maxrave.simpmusic.ui.icon.Share
 import com.maxrave.simpmusic.ui.icon.SimpIcons
 import com.maxrave.simpmusic.ui.icon.Sort
 import com.maxrave.simpmusic.ui.icon.Star
@@ -72,6 +73,14 @@ private val P_SKY = SkRgba(0x00, 0xB0, 0xFF)
 private val P_ORANGE = SkRgba(0xFF, 0x80, 0x00)
 private val P_ROSE = SkRgba(0xFF, 0x3D, 0x7F)
 private val P_RED = SkRgba(0xFF, 0x00, 0x00)
+private val P_WHITE = SkRgba(0xFF, 0xFF, 0xFF)
+private val P_GREY = SkRgba(0x9E, 0x9E, 0x9E)
+
+/** This colour laid over [ground], [pct] per cent of it. */
+private fun SkRgba.over(
+    ground: SkRgba,
+    pct: Int,
+): SkRgba = SkRgba((r * pct + ground.r * (100 - pct)) / 100, (g * pct + ground.g * (100 - pct)) / 100, (b * pct + ground.b * (100 - pct)) / 100)
 
 /** What kind of thing a section of the UI page is — which is what its icon's colour says. */
 enum class SkKind { BASE, CONTROLS, WORDS, FRAME, REACH, WARNING, FLASH }
@@ -97,6 +106,8 @@ enum class SkSection(
     MARKS("marks", sk("Check boxes, radio buttons, sliders", "チェック・ラジオ・スライダー"), SkKind.CONTROLS, { SimpIcons.CheckCircle }),
     BARS("bars", sk("Bars", "バー"), SkKind.FRAME, { SimpIcons.LeftPanelOpen }),
     FILTERS("filters", sk("Filters", "絞り込み"), SkKind.CONTROLS, { SimpIcons.Sort }),
+    FILES("files", sk("File dialog", "ファイルダイアログ"), SkKind.REACH, { SkGlyphs.Directory }),
+    SHARE("share", sk("Share dialog", "共有ダイアログ"), SkKind.CONTROLS, { SimpIcons.Share }),
     PLAYER("player", sk("Player", "プレイヤー"), SkKind.BASE, { SimpIcons.PlayCircle }),
     LYRICS("lyrics", sk("Lyrics", "歌詞"), SkKind.WORDS, { SimpIcons.Lyrics }),
     TOASTS("toasts", sk("Toasts", "トースト"), SkKind.FLASH, { SimpIcons.Notifications }),
@@ -216,6 +227,42 @@ enum class SkRole(
     FILTER_INFO("filter_info", SkSection.FILTERS, sk("Log level: info", "ログの重要度: 情報"), sk("Info lines of the app log", "アプリのログの情報の行"), { P_SKY }),
     FILTER_WARN("filter_warn", SkSection.FILTERS, sk("Log level: warning", "ログの重要度: 警告"), sk("Warnings of the app log", "アプリのログの警告"), { P_ORANGE }),
     FILTER_ERROR("filter_error", SkSection.FILTERS, sk("Log level: error", "ログの重要度: エラー"), sk("Errors of the app log", "アプリのログのエラー"), { P_RED }),
+
+    // ---- file dialog ----------------------------------------------------------------------------
+    FILE_SURROUND("file_surround", SkSection.FILES, sk("The app around the dialog", "周りのアプリ"), sk("The veil over the app while the dialog is open", "ダイアログを開いている間、アプリにかかる幕"), { it.color(ColorSlot.BG).copy(a = 179) }),
+    FILE_SAVE("file_save", SkSection.FILES, sk("Saving", "保存"), sk("The icon of saving a file", "ファイルを保存する時のアイコン"), { P_ORANGE }),
+    FILE_OPEN("file_open", SkSection.FILES, sk("Opening a file", "ファイルを開く"), sk("The icon of opening a file", "ファイルを開く時のアイコン"), { P_SKY }),
+    FILE_DIRECTORY("file_directory", SkSection.FILES, sk("Directories", "ディレクトリ"), sk("The icon of a directory, and of choosing one", "ディレクトリと、その選択のアイコン"), { P_BLUE }),
+    FILE_NAME("file_name", SkSection.FILES, sk("File name", "ファイル名"), sk("The icons at the name field", "名前の欄のアイコン"), { P_SKY }),
+    FILE_BOX_FRAME("file_box_frame", SkSection.FILES, sk("Path and list frame", "場所と一覧の枠"), sk("The lines round the path and round the list", "場所と一覧を囲む線"), { P_DIVIDER }),
+    FILE_MARK("file_mark", SkSection.FILES, sk("Marked file", "選んだファイル"), sk("The thick frame of a file that is marked", "選んだファイルの太い枠"), { it.color(ColorSlot.ACCENT) }),
+    FILE_BACK("file_back", SkSection.FILES, sk("Files that cannot be taken", "選べないファイル"), sk("Files that stand back", "控えめに表示するファイル"), { P_SWITCH_OFF }),
+    FILE_TOOL("file_tool", SkSection.FILES, sk("Tools", "ツール"), sk("Search, order, look and hidden ones, above the path", "場所の上の検索・並び順・表示形式・隠しファイル"), { it.color(ColorSlot.ACCENT) }),
+    FILE_ROW_LINE("file_row_line", SkSection.FILES, sk("Rows · line", "行・線"), sk("The thin line between two entries of the list", "一覧の項目の間の細い線"), { it.color(ColorSlot.ACCENT).over(it.color(ColorSlot.BG), 30) }),
+    FILE_GRIP("file_grip", SkSection.FILES, sk("Scroll grip", "スクロールのつまみ"), sk("The grip at the right edge of a long list", "長い一覧の右端のつまみ"), { it.color(ColorSlot.ACCENT) }),
+    SEARCH_NAME("search_name", SkSection.FILES, sk("Search: name", "検索: 名前"), sk("The sign of the search by name", "名前で検索の印"), { P_ROSE }),
+    SEARCH_TAGS("search_tags", SkSection.FILES, sk("Search: tags", "検索: タグ"), sk("The sign of the search by tags, the tags in the field and on chips", "タグで検索の印、検索欄とチップのタグ"), { P_SKY }),
+    SEARCH_REGEX("search_regex", SkSection.FILES, sk("Search: regular expression", "検索: 正規表現"), sk("The sign of the search by regular expression", "正規表現で検索の印"), { P_ORANGE }),
+    SEARCH_HOW("search_how", SkSection.FILES, sk("Search: how to search", "検索: 使い方"), sk("The open book", "開いた本の印"), { P_BLUE }),
+    FOUND_KINDS("found_kinds", SkSection.FILES, sk("Filter: kinds", "絞り込み: 種類"), sk("The heading of the kinds", "種類の見出し"), { P_BLUE }),
+    FOUND_CODES("found_codes", SkSection.FILES, sk("Filter: codes", "絞り込み: コード"), sk("The codes in names", "名前の中のコード"), { it.color(ColorSlot.ACCENT) }),
+    FOUND_YEARS("found_years", SkSection.FILES, sk("Filter: years", "絞り込み: 年"), sk("The years in names", "名前の中の年"), { P_ORANGE }),
+    FOUND_DIRECTORIES("found_directories", SkSection.FILES, sk("Found: directories", "検索結果: ディレクトリ"), sk("Their share of what was found", "該当したうちの割合"), { P_WHITE }),
+    FOUND_PICTURES("found_pictures", SkSection.FILES, sk("Found: pictures", "検索結果: 画像"), sk("Their share of what was found", "該当したうちの割合"), { P_SKY }),
+    FOUND_VIDEOS("found_videos", SkSection.FILES, sk("Found: videos", "検索結果: 動画"), sk("Their share of what was found", "該当したうちの割合"), { P_ROSE }),
+    FOUND_AUDIO("found_audio", SkSection.FILES, sk("Found: audio", "検索結果: 音声"), sk("Their share of what was found", "該当したうちの割合"), { P_ORANGE }),
+    FOUND_DOCUMENTS("found_documents", SkSection.FILES, sk("Found: documents", "検索結果: 文書"), sk("Their share of what was found", "該当したうちの割合"), { it.color(ColorSlot.ACCENT) }),
+    FOUND_ARCHIVES("found_archives", SkSection.FILES, sk("Found: archives", "検索結果: アーカイブ"), sk("Their share of what was found", "該当したうちの割合"), { P_SWITCH_OFF }),
+    FOUND_APPS("found_apps", SkSection.FILES, sk("Found: apps", "検索結果: アプリ"), sk("Their share of what was found", "該当したうちの割合"), { P_RED }),
+    FOUND_OTHER("found_other", SkSection.FILES, sk("Found: other", "検索結果: その他"), sk("Their share of what was found", "該当したうちの割合"), { P_GREY }),
+
+    // ---- share dialog ---------------------------------------------------------------------------
+    SHARE_GRIP("share_grip", SkSection.SHARE, sk("Scroll grip", "スクロールのつまみ"), sk("The grip at the right edge of the list", "一覧の右端のつまみ"), { it.color(ColorSlot.ACCENT) }),
+    SHARE_LINE("share_line", SkSection.SHARE, sk("Line of the scroll grip", "つまみの後ろの線"), sk("The thin line the grip runs on", "つまみが動く細い線"), { P_DIVIDER }),
+    SHARE_TILE("share_tile", SkSection.SHARE, sk("Frame of icons and colours to choose", "選択用アイコンと色見本の枠"), sk("In the editor of a pill", "共有先の編集画面"), { P_DIVIDER }),
+    SHARE_CAUTION("share_caution", SkSection.SHARE, sk("Note on a protected contact", "保護された連絡先の注意書き"), sk("In the editor of a pill", "共有先の編集画面"), { P_ORANGE }),
+    COUNT_TEXT("count_text", SkSection.SHARE, sk("Floating count: digits", "一覧に重なる件数：数字"), sk("How far one is in the list", "一覧の現在位置"), { P_DIM_GOLD }),
+    COUNT_GROUND("count_ground", SkSection.SHARE, sk("Floating count: ground", "一覧に重なる件数：背景"), sk("What comes up softly behind the digits", "数字の後ろにぼかして敷く色"), { it.color(ColorSlot.BG) }),
 
     // ---- toasts ----------------------------------------------------------------------------------
     TOAST_GROUND("toast_ground", SkSection.TOASTS, sk("Toast ground", "トーストの地"), sk("Behind a brief message", "短い通知の背景"), { it.color(ColorSlot.BG) }),

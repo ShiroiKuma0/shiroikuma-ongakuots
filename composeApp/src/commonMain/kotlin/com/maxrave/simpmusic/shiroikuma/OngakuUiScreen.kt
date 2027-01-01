@@ -1,5 +1,6 @@
 package com.maxrave.simpmusic.shiroikuma
 
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -8,6 +9,7 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.awaitLongPressOrCancellation
 import androidx.compose.foundation.gestures.drag
+import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -25,23 +27,28 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
@@ -52,7 +59,9 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -86,8 +95,14 @@ import com.maxrave.simpmusic.ui.icon.Sort
 import com.maxrave.simpmusic.ui.icon.Tune
 import com.maxrave.simpmusic.ui.navigation.destination.home.SettingsDestination
 import kotlin.math.roundToInt
+import kotlin.math.abs
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import org.koin.compose.koinInject
 
 // ---- page metrics ------------------------------------------------------------------------------
@@ -164,6 +179,7 @@ fun OngakuUiScreen(
         followsSystem = SkLanguage.followsSystem(dataStore)
     }
 
+    val fileSetup = rememberSkFileSetup()
     val importFont =
         rememberSkFontImporter { id ->
             SkFonts.invalidate()
@@ -171,6 +187,46 @@ fun OngakuUiScreen(
         }
 
     val sections = SkSection.ordered(ui.sectionOrder)
+
+    // The search: the text stays after a hit was tapped, the list of hits comes back with the field.
+    var query by rememberSaveable { mutableStateOf("") }
+    var hitsOpen by remember { mutableStateOf(false) }
+    var index by remember { mutableStateOf<SkPageIndex?>(null) }
+    LaunchedEffect(Unit) {
+        index = withContext(Dispatchers.Default) { SkPageIndex(SkFonts.choices().map { sk(it.label, it.label) }) }
+    }
+    val searching = hitsOpen && query.isNotBlank() && index != null
+    val hits = remember(query, index, sections, searching) { if (searching) index?.search(query, sections).orEmpty() else emptyList() }
+    // What stands above the first section: link, field, the hits or the line that there are none, chips.
+    val above = 3 + if (searching) hits.size.coerceAtLeast(1) else 0
+    val jump = remember { SkJump() }
+    val focus = LocalFocusManager.current
+    var listTop by remember { mutableStateOf(0f) }
+
+    LaunchedEffect(jump.target) {
+        val target = jump.target ?: return@LaunchedEffect
+        val at = sections.indexOf(target.section)
+        if (at < 0) return@LaunchedEffect jump.done(target)
+        listState.scrollToItem(above + at * 2)
+        if (target.text != SK_FOUND_HEADING) {
+            val drawn = withTimeoutOrNull(1000) { snapshotFlow { jump.top }.filterNotNull().first() }
+            // A row that is not shown at the moment: its section is open, and the heading flashes.
+            if (drawn == null) return@LaunchedEffect jump.go(target.section, SK_FOUND_HEADING)
+            // More than once: what the section draws late can still move the row.
+            try {
+                for (turn in 1..3) {
+                    val way = (jump.top ?: drawn) - listTop - listState.layoutInfo.viewportSize.height * 0.25f
+                    // At the end of the page there is no more way to go.
+                    if (abs(way) > 2f && abs(listState.animateScrollBy(way, tween(350))) < 1f) break
+                    delay(60)
+                }
+            } finally {
+                // A finger on the page ends the scrolling; the item flashes all the same.
+                if (jump.target === target) jump.arrived = true
+            }
+        }
+        jump.arrived = true
+    }
     val open = ui.sectionsOpen.toSet()
 
     fun toggle(section: SkSection) =
@@ -180,7 +236,8 @@ fun OngakuUiScreen(
 
     Column(Modifier.fillMaxSize().background(ui.c(ColorSlot.BG)).padding(innerPadding)) {
         SkTopBar(title = "白い熊 音楽乙 UI") { navController.navigateUp() }
-        LazyColumn(Modifier.fillMaxSize(), state = listState, contentPadding = PaddingValues(bottom = 48.dp)) {
+        CompositionLocalProvider(LocalSkJump provides jump) {
+        LazyColumn(Modifier.fillMaxSize().onGloballyPositioned { listTop = it.positionInRoot().y }, state = listState, contentPadding = PaddingValues(bottom = 48.dp)) {
             // The link to the app's own settings: the first, thick pill.
             item(key = "settings_link") {
                 PillRow(
@@ -193,23 +250,57 @@ fun OngakuUiScreen(
                     ruled = false,
                 ) { navController.navigate(SettingsDestination) }
             }
+            item(key = "search") {
+                SkFilterSearch(
+                    query = query,
+                    onQuery = {
+                        query = it
+                        hitsOpen = true
+                    },
+                    hint = sk("Search this page", "このページを検索").s,
+                    modifier = Modifier.padding(horizontal = Edge, vertical = 4.dp).onFocusChanged { if (it.hasFocus) hitsOpen = true },
+                )
+            }
+            if (searching) {
+                if (hits.isEmpty()) {
+                    item(key = "no_hit") {
+                        Text(
+                            sk("Nothing on this page matches.", "このページに該当する項目はありません。").s,
+                            Modifier.padding(horizontal = Edge, vertical = 3.dp),
+                            fontSize = NoteSize,
+                            color = ui.r(SkRole.LIST_SUBTITLE),
+                        )
+                    }
+                }
+                items(hits, key = { "hit_${it.section.id}_${it.label?.en}" }) { hit ->
+                    SkSearchHitRow(hit, Modifier.padding(horizontal = Edge)) {
+                        focus.clearFocus()
+                        hitsOpen = false
+                        state.edit { if (hit.section.id in it.sectionsOpen) it else it.copy(sectionsOpen = it.sectionsOpen + hit.section.id) }
+                        jump.go(hit.section, hit.label?.s ?: SK_FOUND_HEADING)
+                    }
+                }
+            }
             item(key = "index") {
                 ChipIndex(
                     sections = sections,
                     onJump = { id ->
                         state.edit { if (id in it.sectionsOpen) it else it.copy(sectionsOpen = it.sectionsOpen + id) }
                         val at = sections.indexOfFirst { it.id == id }
-                        if (at >= 0) scope.launch { listState.animateScrollToItem(2 + at * 2) }
+                        if (at >= 0) scope.launch { listState.animateScrollToItem(above + at * 2) }
                     },
                     onReorder = { order -> state.edit { it.copy(sectionOrder = order) } },
                 )
             }
             sections.forEach { section ->
                 item(key = "h_${section.id}") {
-                    SectionHeading(section, open = section.id in open) { toggle(section) }
+                    CompositionLocalProvider(LocalSkSection provides section) {
+                        SectionHeading(section, open = section.id in open) { toggle(section) }
+                    }
                 }
                 item(key = "b_${section.id}") {
                     if (section.id in open) {
+                        CompositionLocalProvider(LocalSkSection provides section) {
                         Column(Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
                             when (section) {
                                 SkSection.LANGUAGE -> {
@@ -217,6 +308,7 @@ fun OngakuUiScreen(
                                         icon = SkGlyphs.Globe,
                                         role = SkIconRole.MESSAGE,
                                         label = sk("Language: ", "言語: ").s + SkLanguage.currentLabel(language, followsSystem),
+                                        found = sk("Language", "言語").s,
                                         note = sk("The language of this app only. The phone's own language is not changed.", "このアプリだけの言語です。端末の言語は変わりません。").s,
                                         main = true,
                                         opens = true,
@@ -292,6 +384,59 @@ fun OngakuUiScreen(
                                     SliderRow(SimpIcons.Tune, sk("Badge size", "バッジの大きさ").s, ui.filterBadgeDp, "${ui.filterBadgeDp} dp", 10f..24f) { v ->
                                         state.edit { it.copy(filterBadgeDp = v) }
                                     }
+                                    RoleRows(section, ui, state) { picking = Picking.Role(it) }
+                                }
+
+                                SkSection.FILES -> {
+                                    fileSetup?.let { files ->
+                                        files.allowed?.let { allowed ->
+                                            PillRow(
+                                                icon = SkGlyphs.Directory,
+                                                role = SkIconRole.MESSAGE,
+                                                label = sk("Access to all files", "すべてのファイルへのアクセス").s,
+                                                note =
+                                                    if (allowed) {
+                                                        sk("Allowed. Files and directories are chosen in the app’s own dialog.", "許可されています。ファイルとディレクトリは、アプリ自身のダイアログで選びます。").s
+                                                    } else {
+                                                        sk("Not allowed. Files and directories are chosen in Android’s picker.", "許可されていません。ファイルとディレクトリは、Android の選択画面で選びます。").s
+                                                    },
+                                                main = !allowed,
+                                                opens = true,
+                                                warn = !allowed,
+                                                onClick = files.openAccess,
+                                            )
+                                        }
+                                        PillRow(
+                                            icon = SimpIcons.Sort,
+                                            role = SkIconRole.CONTACT,
+                                            label = sk("Tag list file", "タグ一覧のファイル").s,
+                                            note =
+                                                ui.tagListPath.ifEmpty { sk("None", "なし").s } + "\n" +
+                                                    sk(
+                                                        "An Org file with one tag per list item, for instance “- 哲学 :: philosophy”. The words after “::” also find the tag. 白い熊’s other apps read the same file.",
+                                                        "1 項目に 1 つのタグを書いた Org ファイルです（例:「- 哲学 :: philosophy」）。「::」の後の語でもそのタグが見つかります。白い熊のほかのアプリも同じファイルを読みます。",
+                                                    ).s,
+                                            opens = true,
+                                            onClick = files.chooseTagList,
+                                        )
+                                        if (ui.tagListPath.isNotEmpty()) {
+                                            PillRow(icon = SimpIcons.Delete, role = SkIconRole.BLOCK, label = sk("Use no tag list", "タグ一覧を使わない").s, note = null, onClick = files.clearTagList)
+                                        }
+                                    }
+                                    RoleRows(section, ui, state) { picking = Picking.Role(it) }
+                                }
+
+                                SkSection.SHARE -> {
+                                    PillRow(
+                                        icon = SimpIcons.RestartAlt,
+                                        role = SkIconRole.CONNECT,
+                                        label = sk("Reset the arrangement", "並び順と非表示をリセット").s,
+                                        note =
+                                            sk(
+                                                "The apps stand in alphabetical order again, and hidden ones come back. Direct targets stay.",
+                                                "アプリが名前順に戻り、非表示のアプリも再び表示されます。追加した送信先は残ります。",
+                                            ).s,
+                                    ) { state.edit { it.copy(share = it.share - SK_SHARE_ORDER - SK_SHARE_HIDDEN) } }
                                     RoleRows(section, ui, state) { picking = Picking.Role(it) }
                                 }
 
@@ -483,9 +628,11 @@ fun OngakuUiScreen(
                                 else -> RoleRows(section, ui, state) { picking = Picking.Role(it) }
                             }
                         }
+                        }
                     }
                 }
             }
+        }
         }
     }
 
@@ -671,7 +818,7 @@ private fun SectionHeading(
     val ui = LocalOngakuUi.current
     val ink = ui.r(SkRole.PAGE_HEADING)
     val size = 17.sp
-    Column(Modifier.fillMaxWidth()) {
+    Column(Modifier.fillMaxWidth().skFound(SK_FOUND_HEADING)) {
         Box(Modifier.fillMaxWidth().height(1.dp).background(ui.r(SkRole.PAGE_DIVIDER)))
         Row(
             Modifier.fillMaxWidth().clickable(onClick = onToggle).padding(horizontal = Edge, vertical = 9.dp),
@@ -833,6 +980,7 @@ private fun GroupLabel(title: String) {
 /** The block of a row that carries an explanation: a thin dim-gold bar down its whole left edge. */
 @Composable
 private fun Ruled(
+    found: String,
     ruled: Boolean = true,
     onClick: (() -> Unit)? = null,
     content: @Composable () -> Unit,
@@ -841,6 +989,7 @@ private fun Ruled(
     Row(
         Modifier
             .fillMaxWidth()
+            .skFound(found)
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
             .padding(start = Edge + 6.dp, end = Edge, top = ui.rowPaddingDp.dp, bottom = ui.rowPaddingDp.dp),
     ) {
@@ -874,10 +1023,11 @@ private fun PillRow(
     destructive: Boolean = false,
     warn: Boolean = false,
     ruled: Boolean = true,
+    found: String = label,
     onClick: () -> Unit,
 ) {
     val ui = LocalOngakuUi.current
-    Ruled(ruled) {
+    Ruled(found, ruled) {
         Column(Modifier.padding(vertical = 3.dp)) {
             SkPill(label, main = main, destructive = destructive, icon = icon, iconTint = ui.r(role.role), opens = opens, fontSize = LabelSize, onClick = onClick)
             if (note != null) {
@@ -905,7 +1055,7 @@ private fun SwitchRow(
 ) {
     val ui = LocalOngakuUi.current
     val fade = if (enabled) 1f else 0.38f
-    Ruled(onClick = if (enabled) ({ onChange(!checked) }) else null) {
+    Ruled(label, onClick = if (enabled) ({ onChange(!checked) }) else null) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 IconLabel(icon, ui.r(role.role).copy(alpha = fade), label, ui.r(SkRole.LIST_TITLE).copy(alpha = fade), bold = true)
@@ -926,7 +1076,7 @@ private fun InfoRow(
     warn: Boolean = false,
 ) {
     val ui = LocalOngakuUi.current
-    Ruled {
+    Ruled(label) {
         Column {
             IconLabel(icon, ui.r(SkRole.ICON_VIEW), label, ui.r(SkRole.LIST_TITLE), bold = true)
             Text(value, Modifier.padding(start = gutter()), fontSize = NoteSize, color = if (warn) ui.c(ColorSlot.WARN) else ui.r(SkRole.LIST_SUBTITLE))
@@ -945,7 +1095,7 @@ private fun ValueRow(
 ) {
     val ui = LocalOngakuUi.current
     Row(
-        Modifier.fillMaxWidth().clickable(onClick = onClick).padding(start = Edge + 6.dp, end = Edge, top = ui.rowPaddingDp.dp, bottom = ui.rowPaddingDp.dp),
+        Modifier.fillMaxWidth().skFound(label).clickable(onClick = onClick).padding(start = Edge + 6.dp, end = Edge, top = ui.rowPaddingDp.dp, bottom = ui.rowPaddingDp.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         IconLabel(icon, ui.r(SkRole.ICON_MESSAGE), label, ui.r(SkRole.LIST_TITLE), Modifier.weight(1f))
@@ -968,7 +1118,7 @@ private fun SwatchRow(
 ) {
     val ui = LocalOngakuUi.current
     Row(
-        Modifier.fillMaxWidth().clickable(onClick = onClick).padding(start = Edge + 6.dp, end = Edge, top = ui.rowPaddingDp.dp, bottom = ui.rowPaddingDp.dp),
+        Modifier.fillMaxWidth().skFound(label).clickable(onClick = onClick).padding(start = Edge + 6.dp, end = Edge, top = ui.rowPaddingDp.dp, bottom = ui.rowPaddingDp.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
@@ -1018,7 +1168,7 @@ private fun SliderRow(
     onChange: (Int) -> Unit,
 ) {
     val ui = LocalOngakuUi.current
-    Column(Modifier.fillMaxWidth().padding(start = Edge + 6.dp, end = Edge, top = ui.rowPaddingDp.dp, bottom = ui.rowPaddingDp.dp)) {
+    Column(Modifier.fillMaxWidth().skFound(label).padding(start = Edge + 6.dp, end = Edge, top = ui.rowPaddingDp.dp, bottom = ui.rowPaddingDp.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconLabel(icon, ui.r(SkRole.ICON_VIEW), label, ui.r(SkRole.LIST_TITLE), Modifier.weight(1f))
             Text(valueLabel, fontSize = 13.sp, color = ui.c(ColorSlot.ACCENT))
@@ -1042,7 +1192,7 @@ private fun TokenRow(
 ) {
     val ui = LocalOngakuUi.current
     val fade = if (enabled) 1f else 0.38f
-    Ruled(onClick = if (enabled) onCopy else null) {
+    Ruled(sk("Token", "トークン").s, onClick = if (enabled) onCopy else null) {
         Column {
             IconLabel(SimpIcons.ContentCopy, ui.r(SkRole.ICON_SHARE).copy(alpha = fade), sk("Token", "トークン").s, ui.r(SkRole.LIST_TITLE).copy(alpha = fade), bold = true)
             Text(
@@ -1141,7 +1291,9 @@ private fun IconPreview() {
 
 // ---- labels ------------------------------------------------------------------------------------
 
-private fun weightLabel(w: Int) =
+private fun weightLabel(w: Int) = weightText(w).s
+
+internal fun weightText(w: Int): SkText =
     when (w) {
         100 -> sk("100 Thin", "100 極細")
         200 -> sk("200 Extra light", "200 特細")
@@ -1152,7 +1304,7 @@ private fun weightLabel(w: Int) =
         700 -> sk("700 Bold", "700 太")
         800 -> sk("800 Extra bold", "800 特太")
         else -> sk("900 Black", "900 極太")
-    }.s
+    }
 
 private fun quarterLabel(q: Int): String = "${q / 4}" + listOf("", ".25", ".5", ".75")[q % 4] + " dp"
 
@@ -1182,9 +1334,12 @@ private fun FilterPreview() {
     }
 }
 
-private fun borderLabel(dp: Int) = if (dp == 0) sk("0 dp — no borders", "0 dp — 線なし").s else "$dp dp"
+internal val NO_BORDERS = sk("0 dp — no borders", "0 dp — 線なし")
+internal val SQUARE_CORNERS = sk("0 dp — square", "0 dp — 直角")
 
-private fun cornerLabel(dp: Int) = if (dp == 0) sk("0 dp — square", "0 dp — 直角").s else "$dp dp"
+private fun borderLabel(dp: Int) = if (dp == 0) NO_BORDERS.s else "$dp dp"
+
+private fun cornerLabel(dp: Int) = if (dp == 0) SQUARE_CORNERS.s else "$dp dp"
 
 fun skHumanSize(bytes: Long): String =
     when {

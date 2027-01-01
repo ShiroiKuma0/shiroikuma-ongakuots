@@ -130,6 +130,22 @@ object SkGlyphs {
         })
     }
 
+    val Directory: ImageVector by lazy {
+        outline("SkDirectory", {
+            moveTo(3f, 7f)
+            arcTo(2f, 2f, 0f, false, true, 5f, 5f)
+            lineTo(9.5f, 5f)
+            lineTo(12f, 7.5f)
+            lineTo(19f, 7.5f)
+            arcTo(2f, 2f, 0f, false, true, 21f, 9.5f)
+            lineTo(21f, 17f)
+            arcTo(2f, 2f, 0f, false, true, 19f, 19f)
+            lineTo(5f, 19f)
+            arcTo(2f, 2f, 0f, false, true, 3f, 17f)
+            close()
+        })
+    }
+
     /** The › of a row that opens something, and the ⌄ of an open section. */
     val Chevron: ImageVector by lazy {
         outline("SkChevron", {

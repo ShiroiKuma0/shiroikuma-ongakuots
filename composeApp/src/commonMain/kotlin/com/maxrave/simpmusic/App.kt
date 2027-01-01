@@ -19,6 +19,8 @@
 
 package com.maxrave.simpmusic
 
+import com.maxrave.simpmusic.shiroikuma.SkLaunch
+import com.maxrave.simpmusic.shiroikuma.SkPlatformHosts
 import com.maxrave.simpmusic.ui.tips.TipLayer
 import com.maxrave.simpmusic.ui.tips.FeatureTipCoordinator
 import com.maxrave.simpmusic.shiroikuma.m3.AlertDialog
@@ -276,7 +278,9 @@ fun App(
     // LocalAppDialogOpen. (The banner waits for a running update check by itself.)
     val otherAppDialogOpen =
         shouldShowUpdateDialog || showNotificationPermissionDialog ||
-            showDesktopNotificationPermissionDialog || sleepTimerState.isDone
+            showDesktopNotificationPermissionDialog || sleepTimerState.isDone ||
+            // shiroikuma fork: the request for the access to all files counts as one of them.
+            SkLaunch.asking
     val showYouTubeSessionExpiredDialog = youTubeSessionExpired && !otherAppDialogOpen
     val appDialogOpen = otherAppDialogOpen || showYouTubeSessionExpiredDialog
     val tipCoordinator = koinInject<FeatureTipCoordinator>()
@@ -606,6 +610,8 @@ fun App(
         // the package name or the signing certificate is not its own — which is exactly what a fork
         // is. The gate, its screen, the certificate reader and the start-up check that fetched
         // F-Droid's signing keys are all removed: a removal, not a preference.
+        // shiroikuma fork: the share dialog, drawn over whatever is open, and the request for the access to all files.
+        SkPlatformHosts(dialogOpen = appDialogOpen)
         // Read inside AppTheme so MaterialTheme reflects the resolved scheme.
         val isLightScheme = MaterialTheme.colorScheme.background.luminance() > 0.5f
 

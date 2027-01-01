@@ -84,8 +84,8 @@ class OngakuUiState(
         update(incoming.copy(recent = (_ui.value.recent + incoming.recent).distinct().take(24)))
     }
 
-    /** Back to stock black-yellow, every slot and every metric. Recent colours survive. */
-    fun resetAll() = update(OngakuUi(recent = _ui.value.recent))
+    /** Back to stock black-yellow, every slot and every metric. What is no look survives: recent colours, the tag list, the share dialog's pills. */
+    fun resetAll() = update(OngakuUi(recent = _ui.value.recent, tagListPath = _ui.value.tagListPath, share = _ui.value.share))
 
     companion object {
         /** Must match `SkCarColors.KEY_PRIMARY` / `KEY_SECONDARY` in `:media3`. */

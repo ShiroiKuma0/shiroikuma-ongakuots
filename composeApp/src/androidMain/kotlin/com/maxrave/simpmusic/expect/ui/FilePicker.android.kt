@@ -19,21 +19,21 @@
 
 package com.maxrave.simpmusic.expect.ui
 
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
+import com.maxrave.simpmusic.shiroikuma.files.rememberFileChoice
+import com.maxrave.simpmusic.shiroikuma.files.rememberSaveChoice
+
+// shiroikuma fork: the family's one file dialog; Android's picker only where the access to all files is refused.
 
 @Composable
-actual fun filePickerResult(onResultUri: (String?) -> Unit): FilePickerLauncher {
-    val launcher =
-        rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-            onResultUri(uri?.toString())
-        }
+actual fun filePickerResult(
+    what: String,
+    onResultUri: (String?) -> Unit,
+): FilePickerLauncher {
+    // Any type: a converted playlist .json arrives with whatever MIME its source assigned it.
+    val ask = rememberFileChoice(kind = null, what = what) { onResultUri(it.toString()) }
     return object : FilePickerLauncher {
-        override fun launch() {
-            // Any type: a converted playlist .json arrives with whatever MIME its source assigned it.
-            launcher.launch(arrayOf("*/*"))
-        }
+        override fun launch() = ask()
     }
 }
 
@@ -41,17 +41,11 @@ actual fun filePickerResult(onResultUri: (String?) -> Unit): FilePickerLauncher 
 actual fun fileSaverResult(
     fileName: String,
     mimeType: String,
+    what: String,
     onResultUri: (String?) -> Unit,
 ): FilePickerLauncher {
-    val launcher =
-        rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(mimeType)) { uri ->
-            if (uri != null) {
-                onResultUri(uri.toString())
-            }
-        }
+    val ask = rememberSaveChoice(what, fileName, mimeType) { onResultUri(it.toString()) }
     return object : FilePickerLauncher {
-        override fun launch() {
-            launcher.launch(fileName)
-        }
+        override fun launch() = ask()
     }
 }

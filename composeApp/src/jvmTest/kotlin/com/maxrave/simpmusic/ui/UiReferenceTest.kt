@@ -104,17 +104,27 @@ import com.maxrave.simpmusic.ui.icon.Search
 import com.maxrave.simpmusic.ui.icon.SimpIcons
 import com.maxrave.simpmusic.ui.theme.AppTheme
 import com.maxrave.simpmusic.ui.theme.typo
+import com.maxrave.simpmusic.shiroikuma.OngakuUi
+import com.maxrave.simpmusic.shiroikuma.OngakuUiState
+import java.lang.reflect.Proxy
 import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.StandardCopyOption.ATOMIC_MOVE
 import java.nio.file.StandardOpenOption.CREATE_NEW
 import java.nio.file.StandardOpenOption.WRITE
 import java.util.Locale
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.add
 import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
+import org.koin.core.context.startKoin
+import org.koin.core.context.stopKoin
+import org.koin.dsl.module
 import org.jetbrains.skia.Bitmap
 import org.jetbrains.skia.EncodedImageFormat
 import org.jetbrains.skia.Image
@@ -163,6 +173,17 @@ class UiReferenceTest {
         val displayLocale = Locale.getDefault(Locale.Category.DISPLAY)
         val formatLocale = Locale.getDefault(Locale.Category.FORMAT)
         Locale.setDefault(Locale.ENGLISH)
+        // shiroikuma fork: AppTheme takes our theme from Koin. Switched off, the reference shows upstream's look.
+        val stored = OngakuUi.toJson(OngakuUi(enabled = false))
+        val dataStore = Proxy.newProxyInstance(
+            DataStoreManager::class.java.classLoader,
+            arrayOf(DataStoreManager::class.java),
+        ) { _, method, _ ->
+            if (method.name == "getString") flowOf(stored) else error("Unexpected call: ${method.name}")
+        } as DataStoreManager
+        val theme = OngakuUiState(dataStore)
+        runBlocking { withTimeout(10_000) { theme.ui.first { !it.enabled } } }
+        startKoin { modules(module { single { theme } }) }
         val manifest = try {
             val cases = referenceCases()
             buildJsonObject {
@@ -181,6 +202,7 @@ class UiReferenceTest {
                 })
             }
         } finally {
+            stopKoin()
             Locale.setDefault(locale)
             Locale.setDefault(Locale.Category.DISPLAY, displayLocale)
             Locale.setDefault(Locale.Category.FORMAT, formatLocale)

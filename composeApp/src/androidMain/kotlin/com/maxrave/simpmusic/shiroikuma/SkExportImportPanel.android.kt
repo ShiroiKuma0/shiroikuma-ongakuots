@@ -1,8 +1,5 @@
 package com.maxrave.simpmusic.shiroikuma
 
-import android.content.Intent
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -37,8 +34,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.documentfile.provider.DocumentFile
 import com.maxrave.simpmusic.shiroikuma.automation.ExportControl
+import com.maxrave.simpmusic.shiroikuma.files.SkFileKind
+import com.maxrave.simpmusic.shiroikuma.files.rememberDirectoryChoice
+import com.maxrave.simpmusic.shiroikuma.files.rememberFileChoice
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -81,22 +80,13 @@ actual fun SkExportImportPanel(
     }
 
     val pickDir =
-        rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
-            if (uri != null) {
-                runCatching {
-                    context.contentResolver.takePersistableUriPermission(
-                        uri,
-                        Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION,
-                    )
-                }
-                SkBackupDir.set(uri)
-                dirLabel = SkBackupDir.label()
-            }
+        rememberDirectoryChoice(sk("Where the backups of this app are kept", "このアプリの保存ファイルを置く場所").s, { SkBackupDir.uri() }) { uri ->
+            SkBackupDir.set(uri)
+            dirLabel = SkBackupDir.label()
         }
 
     val pickImport =
-        rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-            uri ?: return@rememberLauncherForActivityResult
+        rememberFileChoice(SkFileKind.BACKUP, sk("A backup of this app to import (ZIP)", "読み込むこのアプリの保存ファイル（ZIP）").s, { SkBackupDir.uri() }) { uri ->
             busy = true
             progress = sk("Reading the archive…", "アーカイブを読み込み中…").s
             scope.launch {
@@ -140,8 +130,7 @@ actual fun SkExportImportPanel(
             result = PanelResult(false, sk("Nothing to export", "書き出すものがありません").s, sk("No categories selected.", "項目が選ばれていません。").s)
             return
         }
-        val treeUri = SkBackupDir.uri()
-        if (treeUri == null) {
+        if (!SkBackupDir.isSet()) {
             result = PanelResult(false, sk("Export failed", "書き出しに失敗しました").s, sk("No backup directory set.", "保存先が設定されていません。").s)
             return
         }
@@ -155,26 +144,13 @@ actual fun SkExportImportPanel(
                 runCatching {
                     withContext(Dispatchers.IO) {
                         val name = SkBackup.timestampedName()
-                        val dir = DocumentFile.fromTreeUri(context, treeUri) ?: error(sk("The backup directory is unavailable.", "保存先を利用できません。").s)
-                        dir.findFile("$name.part")?.delete()
-                        // Written as .part and renamed only once closed: a killed export must never
-                        // leave behind something a later restore would take for a real backup.
-                        val part = dir.createFile("application/zip", "$name.part") ?: error(sk("Could not create the file.", "ファイルを作成できませんでした。").s)
-                        try {
-                            val count =
-                                context.contentResolver.openOutputStream(part.uri).use { out ->
-                                    requireNotNull(out) { sk("Could not write to the backup directory.", "保存先に書き込めませんでした。").s }
-                                    SkBackup.export(cats, out, ExportControl::isCancelled) { p ->
-                                        progress = sk("Category ${p.index}/${p.total} — ", "項目 ${p.index}/${p.total} — ").s + p.cat.title.s
-                                    }
+                        val written =
+                            SkBackupDir.write(name) { out ->
+                                SkBackup.export(cats, out, ExportControl::isCancelled) { p ->
+                                    progress = sk("Category ${p.index}/${p.total} — ", "項目 ${p.index}/${p.total} — ").s + p.cat.title.s
                                 }
-                            if (!part.renameTo(name)) error(sk("Could not finish writing $name.", "$name の書き込みを完了できませんでした。").s)
-                            val bytes = dir.findFile(name)?.length() ?: 0L
-                            Triple(name, bytes, count)
-                        } catch (e: Exception) {
-                            runCatching { part.delete() }
-                            throw e
-                        }
+                            }
+                        Triple(name, written.bytes, written.count)
                     }
                 }
             ExportControl.end()
@@ -235,7 +211,7 @@ actual fun SkExportImportPanel(
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(10.dp))
                     .border(1.5.dp, if (dirLabel == null) warn else accent, RoundedCornerShape(10.dp))
-                    .clickable { pickDir.launch(null) }
+                    .clickable { pickDir() }
                     .padding(horizontal = 12.dp, vertical = 10.dp),
             ) {
                 Column {
@@ -287,9 +263,7 @@ actual fun SkExportImportPanel(
                 }
                 Spacer(Modifier.weight(1f))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    SkPill(sk("Import", "読み込み").s, enabled = !busy, opens = true) {
-                        pickImport.launch(arrayOf("application/zip", "application/octet-stream", "*/*"))
-                    }
+                    SkPill(sk("Import", "読み込み").s, enabled = !busy, opens = true, onClick = pickImport)
                     SkPill(sk("Export", "書き出し").s, enabled = !busy && dirLabel != null, main = true) { runExport() }
                 }
             }

@@ -1,5 +1,19 @@
 package com.maxrave.simpmusic.shiroikuma
 
+import com.maxrave.simpmusic.shiroikuma.files.rememberFileChoice
+import com.maxrave.simpmusic.shiroikuma.files.rememberAccessPage
+import com.maxrave.simpmusic.shiroikuma.files.SkUi
+import com.maxrave.simpmusic.shiroikuma.files.SkTagStore
+import com.maxrave.simpmusic.shiroikuma.files.SkFiles
+import com.maxrave.simpmusic.shiroikuma.files.SkStartAccess
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import com.maxrave.simpmusic.shiroikuma.files.SkFileKind
+import java.io.OutputStream
+import com.maxrave.simpmusic.shiroikuma.m3.showToast
+import com.maxrave.simpmusic.shiroikuma.share.SkShareHost
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -82,8 +96,9 @@ actual object SkFonts {
 }
 
 /**
- * The backup folder — a SAF tree the user grants once. Device-local by design: it is a grant on this
- * install, so it is never itself part of an export.
+ * The backup directory: a real path, as the app's own file dialog gives it ("file://…"), or the
+ * tree Android's picker gave — before the app had a dialog of its own, or where the access to all
+ * files is refused. Device-local by design, so it is never itself part of an export.
  */
 actual object SkBackupDir {
     private const val PREFS = "ongakuots_backup"
@@ -96,6 +111,12 @@ actual object SkBackupDir {
             ?.let { runCatching { Uri.parse(it) }.getOrNull() }
 
     fun set(uri: Uri?) {
+        // A tree's grant has to be kept, or it is gone after a restart; a path needs none.
+        if (uri != null && !SkFiles.isPath(uri)) {
+            runCatching {
+                ctx().contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
+            }
+        }
         ctx()
             .getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             .edit()
@@ -103,63 +124,128 @@ actual object SkBackupDir {
             .apply()
     }
 
-    actual fun label(): String? {
-        val u = uri() ?: return null
-        val doc = runCatching { DocumentFile.fromTreeUri(ctx(), u) }.getOrNull()
-        return doc?.name ?: u.lastPathSegment ?: u.toString()
-    }
+    actual fun label(): String? = uri()?.let { SkFiles.label(it.toString()) }
 
     actual fun isSet(): Boolean = uri() != null
 
+    /** The directory as something to list and write in, whichever form its address has; null where it is out of reach. */
+    private fun open(at: Uri): DocumentFile? =
+        runCatching {
+            if (SkFiles.isPath(at)) File(at.path!!).takeIf { it.isDirectory && it.canWrite() }?.let { DocumentFile.fromFile(it) } else DocumentFile.fromTreeUri(ctx(), at)
+        }.getOrNull()
+
     actual suspend fun latest(): SkLatestBackup? =
         withContext(Dispatchers.IO) {
-            val u = uri() ?: return@withContext null
-            val dir = runCatching { DocumentFile.fromTreeUri(ctx(), u) }.getOrNull() ?: return@withContext null
+            val dir = uri()?.let { open(it) } ?: return@withContext null
             dir
                 .listFiles()
                 .filter { it.isFile && SkBackup.isBackupFileName(it.name.orEmpty()) }
                 .maxByOrNull { it.lastModified() }
                 ?.let { SkLatestBackup(it.name!!, it.length()) }
         }
+
+    class Written(
+        val path: String,
+        val bytes: Long,
+        val count: Int,
+    )
+
+    /**
+     * Writes the archive [name] into the directory; [fill] writes its content and says how many
+     * categories went in. Written as .part and renamed only once closed: a killed export must never
+     * leave behind something a later restore would take for a real backup.
+     */
+    suspend fun write(
+        name: String,
+        fill: suspend (OutputStream) -> Int,
+    ): Written {
+        val at = uri() ?: error("no-directory")
+        val dir = open(at) ?: error(sk("The backup directory is unavailable.", "保存先を利用できません。").s)
+        if (SkFiles.isPath(at)) {
+            val part = File(File(at.path!!), "$name.part")
+            val whole = File(File(at.path!!), name)
+            try {
+                val count = part.outputStream().use { fill(it) }
+                if (!part.renameTo(whole)) error(sk("Could not finish writing $name.", "$name の書き込みを完了できませんでした。").s)
+                return Written(whole.path, whole.length(), count)
+            } catch (e: Exception) {
+                runCatching { part.delete() }
+                throw e
+            }
+        }
+        dir.findFile("$name.part")?.delete()
+        val part = dir.createFile("application/zip", "$name.part") ?: error(sk("Could not create the file.", "ファイルを作成できませんでした。").s)
+        try {
+            val count =
+                ctx().contentResolver.openOutputStream(part.uri).use { out ->
+                    fill(requireNotNull(out) { sk("Could not write to the backup directory.", "保存先に書き込めませんでした。").s })
+                }
+            if (!part.renameTo(name)) error(sk("Could not finish writing $name.", "$name の書き込みを完了できませんでした。").s)
+            val whole = dir.findFile(name)
+            return Written(whole?.uri?.toString() ?: name, whole?.length() ?: 0L, count)
+        } catch (e: Exception) {
+            runCatching { part.delete() }
+            throw e
+        }
+    }
+}
+
+@Composable
+actual fun SkPlatformHosts(dialogOpen: Boolean) {
+    SkShareHost()
+    SkStartAccess(blocked = dialogOpen || SkLaunch.homeDialogOpen)
+}
+
+/** The file dialog's own rows on the UI page: the access it needs, and the tag list its search reads. */
+@Composable
+actual fun rememberSkFileSetup(): SkFileSetup? {
+    val context = LocalContext.current
+    var allowed by remember { mutableStateOf(SkFiles.allowed) }
+    val page =
+        rememberAccessPage {
+            allowed = it
+            if (it) SkUi.storeFilesRefused(false)
+        }
+    // the present state, also when it was changed outside the app
+    LifecycleResumeEffect(Unit) {
+        allowed = SkFiles.allowed
+        onPauseOrDispose { }
+    }
+    val choose =
+        rememberFileChoice(SkFileKind.ORG, sk("The tag list that all apps read", "すべてのアプリが読むタグ一覧").s) { picked ->
+            val file = SkFiles.directory(picked)
+            if (file != null) SkTagStore.store(file.path) else showToast(sk("Choose a file on this device.", "この端末のファイルを選んでください。").s)
+        }
+    return SkFileSetup(allowed.takeIf { SkFiles.askable }, { page(context) }, choose) { SkTagStore.store("") }
 }
 
 /**
  * "Import a font file…". The chosen file is copied into the app's own font store rather than being
- * referenced in place — a SAF grant on someone else's file does not survive a reboot, and a font the
+ * referenced in place — a file elsewhere can be moved or removed, and a font the
  * app cannot open after a restart is worse than no font at all.
  */
 @Composable
 actual fun rememberSkFontImporter(onImported: (String) -> Unit): () -> Unit {
     val callback by rememberUpdatedState(onImported)
-    val launcher =
-        rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-            uri ?: return@rememberLauncherForActivityResult
-            val context = ctx()
-            val name =
-                runCatching {
-                    DocumentFile.fromSingleUri(context, uri)?.name
-                }.getOrNull() ?: uri.lastPathSegment?.substringAfterLast('/') ?: "font.ttf"
-            val target = File(skFontsDir(), name)
-            val ok =
-                runCatching {
-                    context.contentResolver.openInputStream(uri).use { input ->
-                        requireNotNull(input)
-                        target.outputStream().use { input.copyTo(it) }
-                    }
-                    true
-                }.getOrElse {
-                    Logger.w("SkFonts", "Font import failed: ${it.message}")
-                    false
+    return rememberFileChoice(SkFileKind.FONT) { uri ->
+        val context = ctx()
+        val name = SkFiles.name(context, uri) ?: "font.ttf"
+        val target = File(skFontsDir(), name)
+        val ok =
+            runCatching {
+                context.contentResolver.openInputStream(uri).use { input ->
+                    requireNotNull(input)
+                    target.outputStream().use { input.copyTo(it) }
                 }
-            if (ok) {
-                SkFonts.invalidate()
-                callback(name)
+                true
+            }.getOrElse {
+                Logger.w("SkFonts", "Font import failed: ${it.message}")
+                false
             }
+        if (ok) {
+            SkFonts.invalidate()
+            callback(name)
         }
-    return {
-        launcher.launch(
-            arrayOf("font/ttf", "font/otf", "application/x-font-ttf", "application/font-sfnt", "*/*"),
-        )
     }
 }
 
@@ -196,3 +282,11 @@ actual fun rememberSkCopier(): (String, String) -> Unit {
         com.maxrave.simpmusic.shiroikuma.m3.showToast(sk("$label copied", "$label をコピーしました").s)
     }
 }
+
+private val LATIN_MARKS = Regex("[\\u0300-\\u036f]")
+
+// Taken apart to strip the Latin marks, then put together again, so that か does not find が.
+actual fun skFold(text: String): String =
+    java.text.Normalizer
+        .normalize(java.text.Normalizer.normalize(text, java.text.Normalizer.Form.NFKD).replace(LATIN_MARKS, ""), java.text.Normalizer.Form.NFC)
+        .lowercase(java.util.Locale.ROOT)

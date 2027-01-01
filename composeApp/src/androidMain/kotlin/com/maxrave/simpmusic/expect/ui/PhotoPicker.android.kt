@@ -19,51 +19,17 @@
 
 package com.maxrave.simpmusic.expect.ui
 
-import android.app.Activity
-import android.content.Intent
-import android.os.Build
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
-import com.maxrave.logger.Logger
+import com.maxrave.simpmusic.shiroikuma.files.SkFileKind
+import com.maxrave.simpmusic.shiroikuma.files.rememberFileChoice
+import com.maxrave.simpmusic.shiroikuma.sk
 
+// shiroikuma fork: the family's one file dialog, asking for a picture. The picture is read at once
+// and cropped into the app's own storage, so no lasting permission is taken for it.
 @Composable
 actual fun photoPickerResult(onResultUri: (String?) -> Unit): PhotoPickerLauncher {
-    val context = LocalContext.current
-    val resultLauncher =
-        rememberLauncherForActivityResult(
-            ActivityResultContracts.StartActivityForResult(),
-        ) { activityResult ->
-            if (activityResult.resultCode == Activity.RESULT_OK) {
-                Logger.d("ID", Build.ID.toString())
-                val intentRef = activityResult.data
-                val data = intentRef?.data
-                if (data != null) {
-                    val contentResolver = context.contentResolver
-
-                    val takeFlags: Int =
-                        Intent.FLAG_GRANT_READ_URI_PERMISSION or
-                            Intent.FLAG_GRANT_WRITE_URI_PERMISSION
-                    // Check for the freshest data.
-                    context.grantUriPermission(
-                        context.packageName,
-                        data,
-                        takeFlags,
-                    )
-                    contentResolver?.takePersistableUriPermission(data, takeFlags)
-                    val uri = data.toString()
-                    onResultUri(uri)
-                }
-            }
-        }
+    val ask = rememberFileChoice(SkFileKind.PICTURE, sk("A picture for the playlist’s cover", "プレイリストのカバーにする画像").s) { onResultUri(it.toString()) }
     return object : PhotoPickerLauncher {
-        override fun launch() {
-            val intent = Intent()
-            intent.type = "image/*"
-            intent.action = Intent.ACTION_OPEN_DOCUMENT
-            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            resultLauncher.launch(intent)
-        }
+        override fun launch() = ask()
     }
 }

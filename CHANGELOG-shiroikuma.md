@@ -12,6 +12,60 @@ upstream commit the build sits on, and `NNN` restarts at `+000` on every new pin
 `versionCode` is a plain number, one higher with every build; builds up to `+020` used
 `<upstream code> * 10000 + <build>` instead.
 
+## 2.9.0+2026-12-28.08-35.g98e410ac+004 — 2027-01-01
+
+### 白い熊 音楽乙
+
+- **UI page: a search field** above the chip index. It finds every heading, row, explanation and
+  option of the page, in English and Japanese at once, whichever is set. A tap on a hit unfolds the
+  section, scrolls to the item and lets it flash for about three seconds.
+- **Editor of a share pill**: violet is no longer among the colours offered; eight stay. A pill that
+  has it keeps it.
+- **Share dialog**: a mail with a fixed receiver shows the direct targets too, when it carries a file
+  or a text. The target gets the files, each with its own type, or without files the text, never the
+  address.
+- **Desktop reference test**: it runs again; it had no theme to draw with.
+
+## 2.9.0+2026-12-28.08-35.g98e410ac+003 — 2026-12-31
+
+### 白い熊 音楽乙
+
+- **The access to all files is asked for at the start**: as long as it is not granted, every start by
+  hand asks for it once, over the first screen, with “Grant” and “Not now”. It waits for other
+  dialogs, the lock screen and calls, and does not come when a link opens the app.
+- **UI page, section “File dialog”**: the row of the access always shows the present state.
+
+## 2.9.0+2026-12-28.08-35.g98e410ac+002 — 2026-12-31
+
+### 白い熊 音楽乙
+
+- **Our own share dialog** in place of the system's sheet, for every share of the app: links to
+  songs, albums, playlists, artists and podcasts, the listening room, share cards, lyrics, the
+  yearly review, the app log. Every app that takes what is shared is a pill; held and moved it finds
+  its place, held and let go it shows its menu. The order is kept.
+- **Direct targets**: a chat or a paired device inside another of our apps as a pill of its own, by
+  “Add…”.
+- **The editor of a pill**: name, icon (25 glyphs, any app's icon, any picture), colour with sliders
+  and a live preview, and the colour for frame and text too.
+- **UI page, section “Share dialog”**: resetting the arrangement, and the colours. Order, hidden
+  apps, direct targets and edits travel in the export, and “Reset all” leaves them alone, as it does
+  the tag list.
+
+## 2.9.0+2026-12-28.08-35.g98e410ac+001 — 2026-12-31
+
+### 白い熊 音楽乙
+
+- **Our own file dialog** in place of Android's picker, for everything the app saves, opens or
+  chooses: the backup and restore in Settings, the import of converted playlists, the picture of a
+  playlist's cover, the directory and the archive of Export / Import, a font file, the tag list. It
+  has the five looks of the list, the places menu, the scroll grip, and the search by name, tags and
+  regular expression in the open directory and all below it, with the filters above the results.
+- **Access to all files** is declared for it and granted on the phone; the dialog asks for it the
+  first time. Where it is refused, Android's picker is used as before.
+- **UI page, section “File dialog”**: the access, the tag list file that all apps share, and the
+  colours of the dialog, each settable.
+- The backup directory may be a real path. One chosen before, through Android's picker, keeps working.
+
 ## 2.9.0+2026-12-28.08-35.g98e410ac+000 — 2026-12-30
 
 ### 白い熊 音楽乙

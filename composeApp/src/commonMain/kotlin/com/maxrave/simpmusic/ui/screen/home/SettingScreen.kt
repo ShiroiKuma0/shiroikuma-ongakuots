@@ -675,6 +675,7 @@ fun SettingScreen(
                 )
             }.backup",
             "application/octet-stream",
+            sk("A backup of the app’s settings and library", "アプリの設定とライブラリのバックアップ").s,
         ) { uri ->
             uri?.let {
                 viewModel.backup(it.toKmpUri())
@@ -682,7 +683,7 @@ fun SettingScreen(
         }
 
     val restoreLauncher =
-        filePickerResult { uri ->
+        filePickerResult(sk("A backup to restore", "復元するバックアップ").s) { uri ->
             uri?.let {
                 viewModel.restore(it.toKmpUri())
             }
@@ -694,7 +695,7 @@ fun SettingScreen(
     val importViewModel: ImportViewModel = koinViewModel()
     val importState by importViewModel.importState.collectAsStateWithLifecycle()
     val importLauncher =
-        filePickerResult { uri ->
+        filePickerResult(sk("Converted playlists to import (JSON)", "読み込む変換済みプレイリスト（JSON）").s) { uri ->
             uri?.let {
                 importViewModel.import(it.toKmpUri())
             }
