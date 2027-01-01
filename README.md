@@ -9,12 +9,12 @@
 A fork of [SimpMusic](https://github.com/maxrave-dev/SimpMusic) with **major additions**: a full
 black-and-yellow UI in which every item has a colour of its own, settable in-app with fonts, sizes
 and shapes; pill buttons, outlined switches and colour-coded menu rows throughout; an app-language
-picker; external font import; a category-ZIP Export / Import; headless backup automation that can restore this app's data onto a
+picker; its own file dialog and share dialog; external font import; a category-ZIP Export / Import; headless backup automation that can restore this app's data onto a
 wiped phone; Android Auto in the house colours; and no telemetry at all.
 
 Installs **side-by-side** with the official SimpMusic (app id `shiroikuma.ongakuots`).
 
-**📥 Latest release: [`2.9.0+2026-12-28.08-35.g98e410ac+000`](https://github.com/ShiroiKuma0/shiroikuma-ongakuots/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-ongakuots/releases)
+**📥 Latest release: [`2.9.0+2026-12-28.08-35.g98e410ac+004`](https://github.com/ShiroiKuma0/shiroikuma-ongakuots/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-ongakuots/releases)
 
 </div>
 
@@ -23,11 +23,14 @@ Installs **side-by-side** with the official SimpMusic (app id `shiroikuma.ongaku
 ## 🎨 白い熊 音楽乙 UI — the whole look, settable
 
 One page holds everything the app's appearance is built from. It is a **folding accordion with a
-chip index on top**: twenty-one sections, each folded until you want it, each with a chip. Tap a
+chip index on top**: twenty-four sections, each folded until you want it, each with a chip. Tap a
 chip and its section unfolds and scrolls into view; long-press one and drag it, and the sections
 reorder to match. The order and what is open are remembered, and travel in the export.
 
-**Every item has a colour of its own.** 24 foundation colours and 56 item roles — a button's frame,
+**A search field finds any item of the page**, in English and Japanese at once, whichever is set. A
+tap on a hit unfolds its section, scrolls to the item and lets it flash.
+
+**Every item has a colour of its own.** 24 foundation colours and 100 item roles — a button's frame,
 label and ground, a dialog's ground, frame, title and text, both states of a switch, a menu's
 divider and each of its icon colours, a settings row's title and explanation — each in the section
 of the thing it paints, with a plain-language line saying what that is. A role follows the
@@ -70,6 +73,24 @@ errors, each as wide as its share; only what is on shows as tokens, one tap to t
 fold button opens every filter in place under the row — never a sheet, and live, with no Apply.
 Chips are held and carried to reorder them or to pin them in the row; held and let go, they say
 what they do. Your own playlists, YouTube playlists, the Library lists and the app log use it.
+
+---
+
+## 📂 Its own file dialog
+
+Saving, opening and choosing a directory happen in the app's own dialog instead of Android's picker:
+five looks of the list, a places menu, a scroll grip for long lists, and a search by name, tags or
+regular expression through the open directory and everything below it. It needs the access to all
+files, which the app asks for at the start; without it, Android's picker does the work.
+
+---
+
+## 📤 A share dialog you arrange
+
+Every share opens the app's own dialog, with one pill for each app that takes what you send. Hold a
+pill and move it, and the order stays; hide what you never use; give a pill another name, icon or
+colour. **Direct targets** go further: a chat or a paired device inside one of the sister apps gets a
+pill of its own.
 
 ---
 
@@ -123,7 +144,7 @@ its own glyphs** — the only honest way to choose a typeface.
 ## 💾 Export / Import — one ZIP, five categories
 
 A category archive holding everything the app lets you set: the UI theme, imported fonts, all app
-settings, the library and listening history, and (opt-in) the downloaded audio. Pick a folder once;
+settings, the library and listening history, and (opt-in) the downloaded audio. Pick a directory once;
 the panel shows the newest archive in it as it opens. Written `.part` and renamed only when closed,
 so a killed export never leaves something a later restore mistakes for a backup.
 
@@ -185,6 +206,7 @@ out of the app, which fetched its keys from the network at every start.
 | Buttons and menus | outlined pills, outlined switches, menu rows colour-coded by what they do | filled Material buttons, liquid glass |
 | Language picker | ten well-translated languages, 日本語 and English pinned; full Japanese | 28 languages of varying completeness |
 | Fonts | any imported file, previewed in its own glyphs | bundled Poppins |
+| Files and sharing | own file dialog and share dialog, with direct targets | Android's picker and share sheet |
 | Backup | category ZIP + headless automation + data door for a clean-phone restore | single backup/restore file |
 | Fork changes | each one a switch, revertible to upstream's behaviour | n/a |
 | Telemetry | **none** | opt-out crash reporting in the full build |
@@ -225,4 +247,4 @@ export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 ANDROID_HOME=$HOME/android-s
 
 Without a `keystore.properties` the release APK is unsigned; `./gradlew :androidApp:assembleDebug`
 needs no key. The `core` submodule is not optional — the `:common`, `:data`, `:domain`, service and
-media modules resolve out of it. See `CLAUDE.md` and `.claude/skills/build-apk` for the full pipeline.
+media modules resolve out of it. See `.claude/CLAUDE.md` for the full pipeline.
